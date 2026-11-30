@@ -149,7 +149,8 @@ export function DailyRecommendation({
                 className="absolute inset-0 z-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-inset"
               >
                 <Image
-                  src={recommendation.image}
+                  src={(isHome && recommendation.homeImage) || recommendation.image}
+                  unoptimized={Boolean(isHome && recommendation.homeImage)}
                   alt=""
                   fill
                   sizes={

@@ -101,6 +101,7 @@ function ShelfSection({
               <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
                   src={entry.image}
+                  unoptimized={entry.image.startsWith('/game-covers/')}
                   alt=""
                   fill
                   sizes="(max-width: 640px) 58vw, (max-width: 1024px) 40vw, 33vw"
@@ -184,7 +185,7 @@ export default async function HomePage({
       ? [
           {
             href: getLocalizedPath(locale, '/guides/google-snake-mods'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/google-snake-mods.webp',
             eyebrow: '热门攻略',
             title: 'Google Snake Mods',
             description:
@@ -193,7 +194,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/drive-mad-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/drive-mad.webp',
             eyebrow: '热门攻略',
             title: 'Drive Mad Walkthrough',
             description:
@@ -202,7 +203,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/quick-play-guide'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/quick-play-guide.webp',
             eyebrow: '场景攻略',
             title: '快速游玩指南',
             description:
@@ -211,7 +212,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/google-snake-level-editor'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/google-snake-level-editor.webp',
             eyebrow: '新攻略',
             title: 'Google Snake Level Editor',
             description: '查看编辑器入口、制作步骤和移动端限制。',
@@ -219,7 +220,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/big-tower-tiny-square-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/big-tower-tiny-square.webp',
             eyebrow: '关卡攻略',
             title: 'Big Tower Tiny Square',
             description: '从检查点、跳跃节奏和高塔路线开始。',
@@ -229,7 +230,7 @@ export default async function HomePage({
       : [
           {
             href: getLocalizedPath(locale, '/guides/google-snake-mods'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/google-snake-mods.webp',
             eyebrow: 'Popular guide',
             title: 'Google Snake Mods',
             description:
@@ -238,7 +239,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/drive-mad-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/drive-mad.webp',
             eyebrow: 'Popular guide',
             title: 'Drive Mad Walkthrough',
             description:
@@ -247,7 +248,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/quick-play-guide'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/quick-play-guide.webp',
             eyebrow: 'Play context',
             title: 'Quick Play Guide',
             description:
@@ -256,7 +257,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/google-snake-level-editor'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/google-snake-level-editor.webp',
             eyebrow: 'New guide',
             title: 'Google Snake Level Editor',
             description: 'Find the editor route, build steps, and mobile limits.',
@@ -264,7 +265,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/big-tower-tiny-square-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/big-tower-tiny-square.webp',
             eyebrow: 'Level guide',
             title: 'Big Tower Tiny Square',
             description: 'Use checkpoints, jump timing, and a safer tower route.',
@@ -277,7 +278,7 @@ export default async function HomePage({
       ? [
           {
             href: getLocalizedPath(locale, '/guides/big-tower-tiny-square-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/big-tower-tiny-square.webp',
             eyebrow: '平台跳跃',
             title: 'Big Tower Tiny Square',
             description:
@@ -286,7 +287,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/g-switch-2.webp',
             eyebrow: '重力跑酷',
             title: 'G-Switch 2',
             description:
@@ -305,7 +306,7 @@ export default async function HomePage({
       : [
           {
             href: getLocalizedPath(locale, '/guides/big-tower-tiny-square-walkthrough'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/big-tower-tiny-square.webp',
             eyebrow: 'Platform challenge',
             gameSlug: 'big-tower-tiny-square',
             title: 'Big Tower Tiny Square',
@@ -315,7 +316,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/og-gamehub.svg',
+            image: '/game-covers/g-switch-2.webp',
             eyebrow: 'Gravity runner',
             gameSlug: 'g-switch-2',
             title: 'G-Switch 2',
