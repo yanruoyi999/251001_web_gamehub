@@ -150,6 +150,7 @@ export function DailyRecommendation({
               >
                 <Image
                   src={recommendation.image}
+                  unoptimized={recommendation.image.startsWith('/game-covers/')}
                   alt=""
                   fill
                   sizes={

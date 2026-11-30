@@ -54,9 +54,18 @@ test.describe('Luma Game Hub smoke tests', () => {
     expect(layout.shelfOverflow.length).toBeGreaterThanOrEqual(3);
   });
 
-  test('recommendation thumbnails have named links in both languages', async ({ page }) => {
+  test('homepage covers and accessible recommendation links work in both languages', async ({ page }) => {
     for (const prefix of ['', '/en']) {
       await page.goto(prefix || '/');
+      const homeImages = page.locator('[data-recommendation-surface="home"] img, [data-catalog-shelf] img');
+      await expect(homeImages).toHaveCount(14);
+      const editorialCovers = page.locator('main img[src^="/game-covers/"]');
+      await expect(editorialCovers).toHaveCount(12);
+      const coverSources = await editorialCovers.evaluateAll(images =>
+        images.map(image => image.getAttribute('src'))
+      );
+      expect(new Set(coverSources).size).toBe(10);
+
       const cards = page.locator('[data-recommendation-card]');
       await expect(cards.first()).toBeVisible();
       for (const card of await cards.all()) {
