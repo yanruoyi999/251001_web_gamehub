@@ -11,6 +11,7 @@ export const dynamic = 'force-static';
 export const revalidate = 86_400;
 
 const TWO_PLAYER_PATH = '/games/2-player-unblocked';
+const TWO_PLAYER_COVER = '/game-covers/guide-keyboard-duels.webp';
 
 const copy = {
   en: {
@@ -241,11 +242,13 @@ export async function generateMetadata({
       type: 'website',
       locale: locale === 'zh' ? 'zh-CN' : 'en-US',
       alternateLocale: [locale === 'zh' ? 'en-US' : 'zh-CN'],
+      images: [TWO_PLAYER_COVER],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: content.metaTitle,
       description: content.metaDescription,
+      images: [TWO_PLAYER_COVER],
     },
   };
 }

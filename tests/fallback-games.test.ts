@@ -5,6 +5,7 @@ import { listFallbackGames } from '@/lib/games/fallback-list';
 import { searchFallbackGames } from '@/lib/games/fallback-search';
 import { ORIGINAL_EXPERIMENT_PAGE_SUMMARIES } from '@/lib/games/luma-original-experiment-pages';
 import { mockGames } from '@/lib/mock-games';
+import { getSeoLandingPages } from '@/lib/seo-landing-content';
 import {
   CORE_INDEXABLE_GAME_SLUGS,
   getLegacyGameDisposition,
@@ -42,6 +43,19 @@ describe('fallback game catalogue', () => {
       expect(cover).toBe('/game-covers/' + slug + '.webp');
       expect(existsSync('public' + cover)).toBe(true);
     }
+  });
+
+  it('uses a real editorial asset for every bilingual game guide', () => {
+    const guideSlugs = getSeoLandingPages().map(({ slug }) => slug);
+    guideSlugs.push('keyboard-only-browser-games', 'quick-play-guide', 'no-download-games');
+    for (const slug of guideSlugs) {
+      const cover = getGuideCover(slug);
+      expect(cover, slug).toMatch(/^\/game-covers\/.+\.webp$/);
+      expect(existsSync(`public${cover}`), slug).toBe(true);
+    }
+    expect(getGuideCover('9-card-golf-rules')).not.toBe(getGuideCover('golf-card-game-rules'));
+    expect(getGuideCover('three-player-spades')).not.toBe(getGuideCover('spades-scoring'));
+    expect(getGuideCover('google-snake-mods')).not.toBe(getGameCover('google-snake'));
   });
 
   it('ranks Google Snake for multi-token snake queries', () => {

@@ -78,7 +78,7 @@ export default async function GuidesPage({ params }: GuidesPageProps) {
   const pilotLinkClass = 'inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   const extraGuides = [
     {
-      href: getLocalizedPath(locale, '/guides/keyboard-only-browser-games'),
+      slug: 'keyboard-only-browser-games',
       title: locale === 'zh' ? '只用键盘玩的浏览器小游戏' : 'Keyboard-Only Browser Games',
       summary:
         locale === 'zh'
@@ -86,7 +86,7 @@ export default async function GuidesPage({ params }: GuidesPageProps) {
           : 'Choose no-mouse browser games by arrow keys, WASD, one-button play, or shared-keyboard multiplayer and fix common focus problems.',
     },
     {
-      href: getLocalizedPath(locale, '/guides/quick-play-guide'),
+      slug: 'quick-play-guide',
       title: locale === 'zh' ? '快速游玩指南' : 'Quick Play Guide',
       summary:
         locale === 'zh'
@@ -94,7 +94,7 @@ export default async function GuidesPage({ params }: GuidesPageProps) {
           : 'A practical guide for choosing quick online games that start fast, explain themselves clearly, and are easy to pause.',
     },
     {
-      href: getLocalizedPath(locale, '/guides/no-download-games'),
+      slug: 'no-download-games',
       title: locale === 'zh' ? '无需下载的在线小游戏' : 'No Download Games',
       summary:
         locale === 'zh'
@@ -139,23 +139,28 @@ export default async function GuidesPage({ params }: GuidesPageProps) {
       </ul>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {extraGuides.map((guide) => (
-          <Card key={guide.href} className="flex h-full flex-col justify-between border-primary/30">
-            <CardHeader>
-              <CardTitle className="text-2xl font-semibold text-foreground">
-                {guide.title}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-1 flex-col justify-between gap-6 text-sm text-muted-foreground">
-              <p>{guide.summary}</p>
-              <div className="mt-auto">
-                <Link href={guide.href} className="inline-flex items-center text-primary transition hover:text-primary/80" prefetch>
-                  {locale === 'zh' ? '阅读完整指南' : 'Read the full guide'} →
-                </Link>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+        {extraGuides.map((guide) => {
+          const cover = getGuideCover(guide.slug);
+          const href = getLocalizedPath(locale, `/guides/${guide.slug}`);
+          return (
+            <Card key={guide.slug} className="flex h-full flex-col justify-between border-primary/30">
+              {cover ? <EditorialCardImage src={cover} /> : null}
+              <CardHeader>
+                <CardTitle className="text-2xl font-semibold text-foreground">
+                  {guide.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col justify-between gap-6 text-sm text-muted-foreground">
+                <p>{guide.summary}</p>
+                <div className="mt-auto">
+                  <Link href={href} className="inline-flex items-center text-primary transition hover:text-primary/80" prefetch>
+                    {locale === 'zh' ? '阅读完整指南' : 'Read the full guide'} →
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
         {pages.map((page) => {
           const content = page.locales[locale] ?? page.locales.zh;
           const href = getLocalizedPath(locale, `/guides/${page.slug}`);

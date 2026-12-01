@@ -190,6 +190,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
     },
     datePublished: publicationDates.datePublished,
     dateModified: publicationDates.dateModified,
+    ...(cover ? { image: [buildAbsoluteUrl(cover)] } : {}),
     articleSection: 'Browser Games',
     keywords: page.keywords.join(', '),
     citation: [content.quickAnswerLink, ...(content.externalLinks ?? [])]
@@ -491,8 +492,6 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </div>
       </section>
 
-      {cover ? <EditorialCover src={cover} locale={locale} /> : null}
-
       {page.slug === DUOLINGO_POKEMON_GO_GUIDE.slug ? <PokemonGoQuestPlanner locale={locale} /> : null}
       {isCribbageGuide ? <CribbageScoringChart locale={locale} /> : null}
       {page.slug === 'farkle-scoring' ? <FarkleRollChecker locale={locale} /> : null}
@@ -558,6 +557,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           ) : null}
         </section>
       ) : null}
+
+      {cover ? <EditorialCover src={cover} locale={locale} guide /> : null}
 
       <section className="max-w-3xl space-y-4 text-base leading-relaxed text-foreground/90">
         {content.overview.map((paragraph, index) => (

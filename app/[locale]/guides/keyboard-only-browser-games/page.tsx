@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
-import {
-  buildAbsoluteUrl,
-  DEFAULT_OPEN_GRAPH_IMAGES,
-  DEFAULT_TWITTER_IMAGES,
-} from '@/lib/seo';
+import { getGuideCover } from '@/lib/games/cover-art';
+import { buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
 
 const PATH = '/guides/keyboard-only-browser-games';
+const cover = getGuideCover('keyboard-only-browser-games');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -197,13 +197,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       url: localizedPath,
       type: 'article',
-      images: DEFAULT_OPEN_GRAPH_IMAGES,
+      images: coverUrl,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: DEFAULT_TWITTER_IMAGES,
+      images: coverUrl,
     },
   };
 }
@@ -311,6 +311,7 @@ export default async function KeyboardOnlyBrowserGamesPage({ params }: PageProps
         </div>
       </section>
 
+      {cover ? <EditorialCover src={cover} locale={locale} guide /> : null}
       <section className="mx-auto mt-10 max-w-3xl space-y-4 text-base leading-7 text-foreground/90">
         <p>
           {isZh
