@@ -11,7 +11,7 @@ import { DailyRecommendation } from '@/components/retention/daily-recommendation
 import { SearchInput } from '@/components/game/search-input';
 import { HomeGameLink } from '@/components/game/home-game-link';
 import { PortalRail } from '@/components/layout/PortalRail';
-import { SNAKE_COVERS } from '@/lib/games/snake-cover-art';
+import { G_SWITCH_COVERS, SNAKE_COVERS } from '@/lib/games/gameplay-cover-paths';
 import { getSeoLandingPages } from '@/lib/seo-landing-content';
 
 type FaqItem = { question: string; answer: string };
@@ -288,7 +288,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/game-covers/g-switch-2.webp',
+            image: G_SWITCH_COVERS['g-switch-2'],
             eyebrow: '重力跑酷',
             title: 'G-Switch 2',
             description:
@@ -317,7 +317,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/game-covers/g-switch-2.webp',
+            image: G_SWITCH_COVERS['g-switch-2'],
             eyebrow: 'Gravity runner',
             gameSlug: 'g-switch-2',
             title: 'G-Switch 2',

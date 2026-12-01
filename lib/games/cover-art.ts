@@ -1,7 +1,7 @@
 import legacyGuideRedirects from './legacy-guide-redirects.json';
-import { SNAKE_COVERS } from './snake-cover-art';
+import { G_SWITCH_COVERS, SNAKE_COVERS } from './gameplay-cover-paths';
 
-const COVER_PATH_OVERRIDES = new Map(Object.entries(SNAKE_COVERS));
+const COVER_PATH_OVERRIDES = new Map(Object.entries({ ...SNAKE_COVERS, ...G_SWITCH_COVERS }));
 
 const GAME_COVER_SLUGS = new Set([
   'adam-and-eve-4',
@@ -72,6 +72,7 @@ const GUIDE_COVERS = new Map<string, string>([
     .map(([game, guide]) => [guide, game] as const),
   ['drive-mad-level-tips', 'drive-mad'],
   ['tunnel-rush-unblocked', 'tunnel-rush'],
+  ['g-switch-3', 'g-switch-3'],
   ['google-snake-mods', 'google-snake-mods'],
   ['google-snake-level-editor', 'google-snake-level-editor'],
   ['ovo-walkthrough', 'ovo'],

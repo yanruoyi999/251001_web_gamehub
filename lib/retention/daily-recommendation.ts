@@ -1,4 +1,4 @@
-import { SNAKE_COVERS } from '@/lib/games/snake-cover-art';
+import { SNAKE_COVERS } from '@/lib/games/gameplay-cover-paths';
 
 export type DailyRecommendationLocale = 'zh' | 'en';
 
