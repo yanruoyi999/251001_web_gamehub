@@ -1,3 +1,4 @@
+import { getGameCover } from '@/lib/games/cover-art';
 /**
  * Mock games data generated from an external iframe dataset.
  * Used for local development fallback before the database is wired up.
@@ -579,7 +580,7 @@ function buildMockGamesFromSample(entries: SampleGameEntry[]): MockGame[] {
         editorialDescriptionEn ??
         `Play “${englishTitle}”, a curated HTML5 mini game that runs instantly in your browser.`,
       iframeUrl,
-      thumbnailUrl: createSvgPlaceholder(englishTitle, color),
+      thumbnailUrl: getGameCover(slug) ?? createSvgPlaceholder(englishTitle, color),
       featured: index < FEATURED_COUNT,
       isNew: index < NEW_THRESHOLD,
       isHot: index % 3 === 0,

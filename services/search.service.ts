@@ -1,3 +1,4 @@
+import { getGameCover } from '@/lib/games/cover-art';
 import { db } from '@/lib/db';
 import {
   getDatabaseConnectionMetadata,
@@ -122,7 +123,9 @@ export class SearchService {
               titleEn: toOptionalString(hit.titleEn ?? hit.title_en),
               slug,
               status: toOptionalString(hit.status) ?? 'active',
-              thumbnailUrl: getLegacyGameDisposition(slug) ? '/og-gamehub.svg' : toOptionalString(hit.thumbnailUrl),
+              thumbnailUrl: getLegacyGameDisposition(slug)
+                ? getGameCover(slug) ?? '/og-gamehub.svg'
+                : toOptionalString(hit.thumbnailUrl),
               isNew: toOptionalBoolean(hit.isNew),
               isHot: toOptionalBoolean(hit.isHot),
               playCount: toOptionalNumber(hit.playCount),
@@ -232,7 +235,7 @@ export class SearchService {
 
     return {
       games: results.map(game => getLegacyGameDisposition(game.slug)
-        ? { ...game, thumbnailUrl: '/og-gamehub.svg' }
+        ? { ...game, thumbnailUrl: getGameCover(game.slug) ?? '/og-gamehub.svg' }
         : game),
       total: Number(count || 0),
       page: options.page,

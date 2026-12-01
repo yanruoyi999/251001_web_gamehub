@@ -1,3 +1,4 @@
+import { getGameCover } from '@/lib/games/cover-art';
 import type { MockGame } from '@/lib/mock-games';
 import { getLegacyGameDisposition } from './quality-policy';
 
@@ -54,7 +55,7 @@ export function publicLegacyGameDetail<T extends { slug: string }>(game: T) {
   return {
     ...game,
     iframeUrl: null,
-    thumbnailUrl: '/og-gamehub.svg',
+    thumbnailUrl: getGameCover(game.slug) ?? '/og-gamehub.svg',
     developerUrl: null,
     sourceUrl: null,
     sourcePageUrl: null,

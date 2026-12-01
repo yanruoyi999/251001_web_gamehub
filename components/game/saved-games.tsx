@@ -140,7 +140,7 @@ export function SavedGames({ locale }: SavedGamesProps) {
         return (
           <article
             key={game.slug}
-            className="overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+            className="relative overflow-hidden rounded-lg border border-border bg-card shadow-sm"
           >
             <Link
               href={href}
@@ -149,23 +149,18 @@ export function SavedGames({ locale }: SavedGamesProps) {
               <div className="relative aspect-[16/9] overflow-hidden bg-muted">
                 <Image
                   src={game.thumbnailUrl}
-                  alt={`${title} gameplay`}
+                  alt=""
                   fill
                   unoptimized
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-300 group-hover:scale-[1.03]"
                 />
               </div>
-            </Link>
-            <div className="flex items-center justify-between gap-3 p-4">
-              <h2 className="min-w-0 truncate text-base font-semibold text-foreground">
-                <Link
-                  href={href}
-                  className="hover:text-emerald-700 dark:hover:text-emerald-400"
-                >
-                  {title}
-                </Link>
+              <h2 className="truncate py-6 pl-4 pr-20 text-base font-semibold text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                {title}
               </h2>
+            </Link>
+            <div className="absolute bottom-4 right-4">
               <FavoriteToggleButton
                 gameId={game.id}
                 initialFavorite

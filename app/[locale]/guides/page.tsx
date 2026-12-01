@@ -1,3 +1,5 @@
+import { EditorialCardImage } from '@/components/game/editorial-cover';
+import { getGuideCover } from '@/lib/games/cover-art';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
@@ -159,9 +161,11 @@ export default async function GuidesPage({ params }: GuidesPageProps) {
           const href = getLocalizedPath(locale, `/guides/${page.slug}`);
           const EntryLink = page.documentNavigation ? 'a' : Link;
           const summary = content.overview[0] ?? '';
+          const cover = getGuideCover(page.slug);
 
           return (
             <Card key={page.slug} className="flex h-full flex-col justify-between">
+              {cover ? <EditorialCardImage src={cover} /> : null}
               <CardHeader>
                 <CardTitle className="text-2xl font-semibold text-foreground">
                   {content.heading}

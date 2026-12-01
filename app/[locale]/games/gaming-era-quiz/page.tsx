@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { GamingEraQuiz } from '@/components/game/gaming-era-quiz';
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { getGameCover } from '@/lib/games/cover-art';
 import { gamingEraQuiz } from '@/lib/games/gaming-era-quiz';
+import { buildAbsoluteUrl } from '@/lib/seo';
 
 const path = '/games/gaming-era-quiz';
+const cover = getGameCover('gaming-era-quiz');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 type PageProps = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({
@@ -25,7 +30,8 @@ export async function generateMetadata({
         'zh-CN': getLocalizedPath('zh', path),
       },
     },
-    openGraph: { title, description, url: canonical, type: 'website' },
+    openGraph: { title, description, url: canonical, type: 'website', images: coverUrl },
+    twitter: { card: 'summary_large_image', title, description, images: coverUrl },
   };
 }
 
@@ -46,6 +52,7 @@ export default async function GamingEraPage({ params }: PageProps) {
         {gamingEraQuiz.intro[locale]}
       </p>
       <GamingEraQuiz locale={locale} />
+      {cover ? <EditorialCover src={cover} locale={locale} /> : null}
     </article>
   );
 }

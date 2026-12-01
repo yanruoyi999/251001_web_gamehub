@@ -1,3 +1,5 @@
+import { EditorialCardImage } from '@/components/game/editorial-cover';
+import { getGameCover } from '@/lib/games/cover-art';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from '@/i18n/request';
@@ -139,9 +141,11 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
             {result.games.map((game: any) => {
               const displayTitle = locale === 'en' ? game.titleEn ?? game.title : game.title;
               const gameHref = getLocalizedPath(locale, `/games/${game.slug ?? game.id}`);
+              const cover = getGameCover(game.slug);
 
               return (
                 <Card key={game.id} className="flex h-full flex-col justify-between">
+                  {cover ? <EditorialCardImage src={cover} /> : null}
                   <CardHeader>
                     <CardTitle className="text-lg font-semibold text-gray-900">
                       <Link href={gameHref} className="hover:text-indigo-600">

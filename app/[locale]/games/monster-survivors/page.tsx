@@ -2,9 +2,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from '@/i18n/request';
 
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getLocalizedPath, locales } from '@/i18n/config';
-import { DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
+import { getGameCover } from '@/lib/games/cover-art';
+import { buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 interface MonsterSurvivorsPageProps {
@@ -12,6 +14,9 @@ interface MonsterSurvivorsPageProps {
 }
 
 export const dynamic = 'force-dynamic';
+
+const cover = getGameCover('monster-survivors');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
 export async function generateMetadata({ params }: MonsterSurvivorsPageProps): Promise<Metadata> {
   const { locale: localeParam } = await params;
@@ -47,13 +52,13 @@ export async function generateMetadata({ params }: MonsterSurvivorsPageProps): P
       description,
       url: canonical,
       type: 'website',
-      images: DEFAULT_OPEN_GRAPH_IMAGES,
+      images: coverUrl,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: DEFAULT_TWITTER_IMAGES,
+      images: coverUrl,
     },
   };
 }
@@ -160,6 +165,7 @@ export default async function MonsterSurvivorsPage({ params }: MonsterSurvivorsP
             </div>
           </div>
           <p className="mt-4 text-xs text-gray-500">{t('playSection.hint')}</p>
+          {cover ? <EditorialCover src={cover} locale={locale} /> : null}
         </CardContent>
       </Card>
 

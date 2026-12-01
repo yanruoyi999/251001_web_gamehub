@@ -169,6 +169,10 @@ test.describe('游戏浏览流程', () => {
     await tunnelRushLink.click();
     await expect(page).toHaveURL(/\/en\/games\/tunnel-rush$/);
     await expect(page.locator('[data-legacy-game-guide]')).toBeVisible();
+    const cover = page.locator('[data-editorial-cover] img');
+    await expect(cover).toHaveAttribute('src', '/game-covers/tunnel-rush.webp');
+    await cover.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/game-covers\/tunnel-rush\.webp$/);
   });
 
   test('旧镜像下架、同款攻略跳转与高流量攻略保留', async ({ page, request }) => {
@@ -239,7 +243,7 @@ test.describe('游戏浏览流程', () => {
       )
     );
 
-    const catalogueImage = page.locator('main img[src^="data:image/svg+xml"]').first();
+    const catalogueImage = page.locator('main img[src^="/game-covers/"]').first();
     await catalogueImage.scrollIntoViewIfNeeded();
     await expect.poll(() => catalogueImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 

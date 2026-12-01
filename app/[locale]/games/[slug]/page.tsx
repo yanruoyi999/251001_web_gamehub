@@ -1,3 +1,5 @@
+import { getGameCover } from '@/lib/games/cover-art';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
@@ -238,6 +240,8 @@ export async function generateMetadata({
     const content = getGameEditorialContent(slug, locale);
     if (!content) return {};
     const pathname = `/games/${slug}`;
+    const cover = getGameCover(slug);
+    const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
     return {
       title: content.title,
       description: content.summary,
@@ -245,7 +249,12 @@ export async function generateMetadata({
         canonical: getLocalizedPath(locale, pathname),
         languages: { 'zh-CN': pathname, 'en-US': getLocalizedPath('en', pathname) },
       },
-      openGraph: { title: content.title, description: content.summary, images: DEFAULT_OPEN_GRAPH_IMAGES },
+      openGraph: {
+        title: content.title,
+        description: content.summary,
+        images: coverUrl ? [coverUrl] : DEFAULT_OPEN_GRAPH_IMAGES,
+      },
+      twitter: { card: 'summary_large_image', images: coverUrl ? [coverUrl] : DEFAULT_TWITTER_IMAGES },
     };
   }
   if (legacy) return { robots: { index: false, follow: true } };
@@ -374,6 +383,7 @@ export default async function GamePage({ params }: GamePageProps) {
     const content = getGameEditorialContent(slug, locale);
     if (!content) notFound();
     const isZh = locale === 'zh';
+    const cover = getGameCover(slug);
     return (
       <article className="mx-auto max-w-3xl space-y-7 px-4 py-10" data-legacy-game-guide data-pvuv-public-path={getLocalizedPath(locale, `/games/${slug}`)}>
         <Link href={getLocalizedPath(locale, '/guides')} className="text-primary underline">
@@ -391,6 +401,7 @@ export default async function GamePage({ params }: GamePageProps) {
             </a>
           ) : null}
         </header>
+        {cover ? <EditorialCover src={cover} locale={locale} /> : null}
         {content.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">{isZh ? '操作' : 'Controls'}</h2>
@@ -1447,6 +1458,7 @@ export default async function GamePage({ params }: GamePageProps) {
                               {canUseNextImage(relatedGame.thumbnailUrl) ? (
                                 <Image
                                   src={relatedGame.thumbnailUrl}
+                                  unoptimized={relatedGame.thumbnailUrl.startsWith('/game-covers/')}
                                   alt={relatedTitle}
                                   fill
                                   sizes="80px"

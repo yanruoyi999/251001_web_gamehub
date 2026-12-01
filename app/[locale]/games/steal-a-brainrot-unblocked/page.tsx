@@ -3,17 +3,22 @@ import Link from 'next/link';
 import { ExternalLink, Gamepad2, ShieldCheck, Smartphone } from 'lucide-react';
 
 import { BrainrotReflexGame } from '@/components/game/brainrot-reflex-game';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import {
   BRAINROT_REFLEX_PATH,
   BRAINROT_REFLEX_PUBLISHED_AT,
   BRAINROT_REFLEX_UPDATED_AT,
 } from '@/lib/games/brainrot-reflex-seo';
+import { getGameCover } from '@/lib/games/cover-art';
 import { buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
 export const revalidate = 86_400;
+
+const cover = getGameCover('steal-a-brainrot-unblocked');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
 const OFFICIAL_ROBLOX_URL =
   'https://www.roblox.com/games/109983668079237/Steal-a-Brainrot';
@@ -211,11 +216,13 @@ export async function generateMetadata({
       url: canonical,
       type: 'website',
       locale: locale === 'zh' ? 'zh-CN' : 'en-US',
+      images: coverUrl,
     },
     twitter: {
       card: 'summary_large_image',
       title: content.metaTitle,
       description: content.metaDescription,
+      images: coverUrl,
     },
   };
 }
@@ -338,6 +345,7 @@ export default async function StealABrainrotUnblockedPage({
         </header>
 
         <BrainrotReflexGame locale={locale} />
+        {cover ? <EditorialCover src={cover} locale={locale} /> : null}
 
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           <article className="border-t-2 border-primary pt-4">

@@ -1,3 +1,4 @@
+import { getGameCover } from '@/lib/games/cover-art';
 import { assertReviewedCatalogueSource } from '@/lib/games/source-evidence';
 import { db } from '@/lib/db';
 import {
@@ -328,7 +329,7 @@ export class GameService {
       games: rows.map((row) => ({
         ...row,
         thumbnailUrl: options.publicCatalogue && getLegacyGameDisposition(row.slug)
-          ? '/og-gamehub.svg'
+          ? getGameCover(row.slug) ?? '/og-gamehub.svg'
           : row.thumbnailUrl,
         isFavorite: favoriteSet.has(row.id),
       })),

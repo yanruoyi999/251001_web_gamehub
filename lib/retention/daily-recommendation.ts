@@ -5,7 +5,6 @@ export interface DailyRecommendationEntry {
   gameId: number;
   slug: string;
   image: string;
-  homeImage?: string;
   title: Record<DailyRecommendationLocale, string>;
   description: Record<DailyRecommendationLocale, string>;
   eyebrow: Record<DailyRecommendationLocale, string>;
@@ -17,8 +16,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'google-snake',
     gameId: 80,
     slug: 'google-snake',
-    image: '/og-gamehub.svg',
-    homeImage: '/game-covers/google-snake.webp',
+    image: '/game-covers/google-snake.webp',
     title: { zh: 'Google Snake', en: 'Google Snake' },
     description: {
       zh: '了解转向、加速和得分节奏。',
@@ -44,8 +42,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'drive-mad',
     gameId: 57,
     slug: 'drive-mad',
-    image: '/og-gamehub.svg',
-    homeImage: '/game-covers/drive-mad.webp',
+    image: '/game-covers/drive-mad.webp',
     title: { zh: 'Drive Mad', en: 'Drive Mad' },
     description: {
       zh: '用更轻的油门和提前刹车处理翻车、桥梁与跳跃。',
@@ -58,8 +55,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'monkey-mart',
     gameId: 31,
     slug: 'monkey-mart',
-    image: '/og-gamehub.svg',
-    homeImage: '/game-covers/monkey-mart.webp',
+    image: '/game-covers/monkey-mart.webp',
     title: { zh: 'Monkey Mart', en: 'Monkey Mart' },
     description: {
       zh: '补货、收银并扩建摊位，保持商店循环顺畅。',
@@ -72,8 +68,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'cats-love-cake-2',
     gameId: 38,
     slug: 'cats-love-cake-2',
-    image: '/og-gamehub.svg',
-    homeImage: '/game-covers/cats-love-cake-2.webp',
+    image: '/game-covers/cats-love-cake-2.webp',
     title: { zh: 'Cats Love Cake 2', en: 'Cats Love Cake 2' },
     description: {
       zh: '控制弹跳节奏，绕开障碍并把角色安全送到蛋糕旁。',
@@ -86,8 +81,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'tunnel-rush',
     gameId: 189,
     slug: 'tunnel-rush',
-    image: '/og-gamehub.svg',
-    homeImage: '/game-covers/tunnel-rush.webp',
+    image: '/game-covers/tunnel-rush.webp',
     title: { zh: 'Tunnel Rush', en: 'Tunnel Rush' },
     description: {
       zh: '快速识别障碍开口，在高速隧道中保持路线稳定。',

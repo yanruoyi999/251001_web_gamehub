@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 
 import type { Locale } from '@/i18n/config';
 import type { OriginalExperimentPageDefinition } from '@/lib/games/luma-original-experiment-pages';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { getLocalizedPath } from '@/i18n/config';
+import { getGameCover } from '@/lib/games/cover-art';
 import { buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
@@ -23,6 +25,7 @@ export function OriginalExperimentPage({
   topLink,
 }: OriginalExperimentPageProps) {
   const content = page.copy;
+  const cover = getGameCover(page.slug);
   const localizedPath = getLocalizedPath(locale, page.path);
   const pageUrl = buildAbsoluteUrl(localizedPath);
   const localeTag = locale === 'zh' ? 'zh-CN' : 'en-US';
@@ -142,6 +145,8 @@ export function OriginalExperimentPage({
         <section aria-label={content.title} className="mb-10">
           {game}
         </section>
+
+        {cover ? <EditorialCover src={cover} locale={locale} /> : null}
 
         <aside className="border-y border-primary/25 bg-primary/5 px-4 py-5 text-sm leading-7 text-foreground sm:px-6">
           <strong className="font-semibold">{locale === 'zh' ? '来源与原创边界' : 'Source and originality note'}</strong>

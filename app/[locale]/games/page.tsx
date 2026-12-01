@@ -13,8 +13,10 @@ import {
 } from '@/components/ui/card';
 import { FavoriteToggleButton } from '@/components/game/favorite-toggle';
 import { CollapsibleGameFilters } from '@/components/game/collapsible-game-filters';
+import { EditorialCardImage } from '@/components/game/editorial-cover';
 import { CategoryService, GameService, TagService } from '@/services';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getGameCover } from '@/lib/games/cover-art';
 import { listFallbackGames } from '@/lib/games/fallback-list';
 import {
   getCatalogueUiCapabilities,
@@ -649,20 +651,26 @@ export default async function GamesPage({
           </p>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {GOVERNED_ORIGINAL_EXPERIMENTS.map((experiment) => (
-            <Link
-              key={experiment.slug}
-              href={getLocalizedPath(locale, `/games/${experiment.slug}`)}
-              className="rounded-lg border border-cyan-900/15 bg-cyan-50/70 p-3 transition hover:border-cyan-700/40 hover:bg-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-cyan-200/15 dark:bg-cyan-950/20"
-            >
-              <span className="block text-sm font-black text-foreground">
-                {locale === 'zh' ? experiment.titleZh : experiment.title}
-              </span>
-              <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                {locale === 'zh' ? experiment.descriptionZh : experiment.description}
-              </span>
-            </Link>
-          ))}
+          {GOVERNED_ORIGINAL_EXPERIMENTS.map((experiment) => {
+            const cover = getGameCover(experiment.slug);
+            return (
+              <Link
+                key={experiment.slug}
+                href={getLocalizedPath(locale, `/games/${experiment.slug}`)}
+                className="overflow-hidden rounded-lg border border-cyan-900/15 bg-cyan-50/70 transition hover:border-cyan-700/40 hover:bg-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-cyan-200/15 dark:bg-cyan-950/20"
+              >
+                {cover ? <EditorialCardImage src={cover} /> : null}
+                <span className="block p-3">
+                  <span className="block text-sm font-black text-foreground">
+                    {locale === 'zh' ? experiment.titleZh : experiment.title}
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                    {locale === 'zh' ? experiment.descriptionZh : experiment.description}
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -702,6 +710,7 @@ export default async function GamesPage({
                         src={thumbnailUrl}
                         alt={displayTitle}
                         fill
+                        unoptimized={thumbnailUrl.startsWith('/game-covers/')}
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
