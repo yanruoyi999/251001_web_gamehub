@@ -354,7 +354,6 @@ export default async function GuidePage({ params }: GuidePageProps) {
               : (locale === 'zh' ? '已对照来源核验' : 'Verified against source')}
           </span>
         </div>
-        {cover ? <EditorialCover src={cover} locale={locale} /> : null}
       </header>
 
       {isCrazyEights ? <CrazyEightsQuickRules locale={locale} /> : null}
@@ -491,6 +490,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           ) : null}
         </div>
       </section>
+
+      {cover ? <EditorialCover src={cover} locale={locale} /> : null}
 
       {page.slug === DUOLINGO_POKEMON_GO_GUIDE.slug ? <PokemonGoQuestPlanner locale={locale} /> : null}
       {isCribbageGuide ? <CribbageScoringChart locale={locale} /> : null}
