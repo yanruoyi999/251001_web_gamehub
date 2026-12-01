@@ -11,6 +11,7 @@ import { DailyRecommendation } from '@/components/retention/daily-recommendation
 import { SearchInput } from '@/components/game/search-input';
 import { HomeGameLink } from '@/components/game/home-game-link';
 import { PortalRail } from '@/components/layout/PortalRail';
+import { G_SWITCH_COVERS, SNAKE_COVERS } from '@/lib/games/gameplay-cover-paths';
 import { getSeoLandingPages } from '@/lib/seo-landing-content';
 
 type FaqItem = { question: string; answer: string };
@@ -185,7 +186,7 @@ export default async function HomePage({
       ? [
           {
             href: getLocalizedPath(locale, '/guides/google-snake-mods'),
-            image: '/game-covers/google-snake-mods.webp',
+            image: SNAKE_COVERS['google-snake-mods'],
             eyebrow: '热门攻略',
             title: 'Google Snake Mods',
             description:
@@ -212,7 +213,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/google-snake-level-editor'),
-            image: '/game-covers/google-snake-level-editor.webp',
+            image: SNAKE_COVERS['google-snake-level-editor'],
             eyebrow: '新攻略',
             title: 'Google Snake Level Editor',
             description: '查看编辑器入口、制作步骤和移动端限制。',
@@ -230,7 +231,7 @@ export default async function HomePage({
       : [
           {
             href: getLocalizedPath(locale, '/guides/google-snake-mods'),
-            image: '/game-covers/google-snake-mods.webp',
+            image: SNAKE_COVERS['google-snake-mods'],
             eyebrow: 'Popular guide',
             title: 'Google Snake Mods',
             description:
@@ -257,7 +258,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/guides/google-snake-level-editor'),
-            image: '/game-covers/google-snake-level-editor.webp',
+            image: SNAKE_COVERS['google-snake-level-editor'],
             eyebrow: 'New guide',
             title: 'Google Snake Level Editor',
             description: 'Find the editor route, build steps, and mobile limits.',
@@ -287,7 +288,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/game-covers/g-switch-2.webp',
+            image: G_SWITCH_COVERS['g-switch-2'],
             eyebrow: '重力跑酷',
             title: 'G-Switch 2',
             description:
@@ -316,7 +317,7 @@ export default async function HomePage({
           },
           {
             href: getLocalizedPath(locale, '/games/g-switch-2'),
-            image: '/game-covers/g-switch-2.webp',
+            image: G_SWITCH_COVERS['g-switch-2'],
             eyebrow: 'Gravity runner',
             gameSlug: 'g-switch-2',
             title: 'G-Switch 2',

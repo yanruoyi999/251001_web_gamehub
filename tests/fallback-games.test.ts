@@ -14,16 +14,26 @@ import {
 
 describe('fallback game catalogue', () => {
   it('ships a first-party cover for each retained catalogue entry', () => {
+    const updatedCoverPaths = new Map([
+      ['google-snake', '/game-covers/google-snake-gameplay.webp'],
+      ['g-switch-2', '/game-covers/g-switch-2-gravity-runner.webp'],
+      ['g-switch-3', '/game-covers/g-switch-3-clone-runners.webp'],
+    ]);
     for (const slug of CORE_INDEXABLE_GAME_SLUGS) {
       const disposition = getLegacyGameDisposition(slug);
       if (disposition !== 'editorial' && disposition !== 'redirect') continue;
       const cover = getGameCover(slug);
-      expect(cover).toBe('/game-covers/' + slug + '.webp');
+      expect(cover).toBe(updatedCoverPaths.get(slug) ?? '/game-covers/' + slug + '.webp');
       expect(existsSync('public' + cover)).toBe(true);
     }
     expect(getGuideCover('drive-mad-walkthrough')).toBe(getGameCover('drive-mad'));
     expect(getGuideCover('ovo-walkthrough')).toBe(getGameCover('ovo'));
+    expect(getGuideCover('g-switch-3')).toBe(getGameCover('g-switch-3'));
     expect(getGameCover('temple-run-2')).toBeUndefined();
+    expect(getGuideCover('google-snake-mods')).toBe('/game-covers/google-snake-mods-settings.webp');
+    expect(getGuideCover('google-snake-level-editor')).toBe('/game-covers/google-snake-level-editor-custom-board.webp');
+    expect(existsSync('public' + getGuideCover('google-snake-mods'))).toBe(true);
+    expect(existsSync('public' + getGuideCover('google-snake-level-editor'))).toBe(true);
   });
 
   it('ships a first-party cover for each original experiment', () => {
