@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getGuideCover } from '@/lib/games/cover-art';
+import { buildAbsoluteUrl } from '@/lib/seo';
 
 const PATH = '/guides/quick-play-guide';
+const cover = getGuideCover('quick-play-guide');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: localeParam } = await params;
@@ -28,11 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description,
       url: getLocalizedPath(locale, PATH),
       type: 'article',
+      images: coverUrl,
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
+      images: coverUrl,
     },
   };
 }
@@ -54,6 +61,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ? '这个页面帮助玩家选择启动快、规则清楚、容易暂停的在线小游戏。它适合通勤、学习间隙和等待时间。'
           : 'This page helps players choose online games that start quickly, explain themselves clearly, and are easy to pause. It is useful for commutes, study breaks, and waiting time.'}
       </p>
+      {cover ? <EditorialCover src={cover} locale={locale} /> : null}
       <section className="mt-10 space-y-6">
         <h2 className="text-2xl font-semibold">{isZh ? '选择标准' : 'Selection checklist'}</h2>
         <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
