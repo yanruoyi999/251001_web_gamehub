@@ -1,3 +1,5 @@
+import { EditorialCardImage } from '@/components/game/editorial-cover';
+import { getGameCover } from '@/lib/games/cover-art';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -189,10 +191,12 @@ export default async function TagPage({ params }: TagPageProps) {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {entry.games.map((game) => {
           const title = pickLocalizedLabel(locale, game.title, game.titleEn);
+          const cover = getGameCover(game.slug);
           const summary = pickLocalizedLabel(locale, game.description, game.descriptionEn);
 
           return (
             <Card key={game.slug} className="flex h-full flex-col justify-between">
+              {cover ? <EditorialCardImage src={cover} /> : null}
               <CardHeader>
                 <CardTitle className="text-xl font-semibold text-gray-900">
                   <Link href={getLocalizedPath(locale, `/games/${game.slug}`)} className="hover:text-indigo-600">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { getGameCover } from '@/lib/games/cover-art';
 import {
   NEW_EXPERIMENT_PAGE_DEFINITIONS,
   NEW_EXPERIMENT_PAGE_SUMMARIES,
@@ -1145,6 +1146,8 @@ export function buildOriginalExperimentMetadata(
   const content = page.locales[locale];
   const canonical = getLocalizedPath(locale, page.path);
   const index = page.indexable === true;
+  const cover = getGameCover(page.slug);
+  const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
   return {
     title: content.metaTitle,
@@ -1173,13 +1176,13 @@ export function buildOriginalExperimentMetadata(
       description: content.metaDescription,
       siteName: 'Luma Game Hub',
       locale: locale === 'zh' ? 'zh_CN' : 'en_US',
-      images: DEFAULT_OPEN_GRAPH_IMAGES,
+      images: coverUrl ? [coverUrl] : DEFAULT_OPEN_GRAPH_IMAGES,
     },
     twitter: {
       card: 'summary_large_image',
       title: content.metaTitle,
       description: content.metaDescription,
-      images: DEFAULT_TWITTER_IMAGES,
+      images: coverUrl ? [coverUrl] : DEFAULT_TWITTER_IMAGES,
     },
   };
 }

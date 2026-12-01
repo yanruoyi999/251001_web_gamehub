@@ -1,13 +1,39 @@
+import { existsSync } from 'node:fs';
+import { getGameCover, getGuideCover } from '@/lib/games/cover-art';
 import { describe, expect, it } from 'vitest';
 import { listFallbackGames } from '@/lib/games/fallback-list';
 import { searchFallbackGames } from '@/lib/games/fallback-search';
+import { ORIGINAL_EXPERIMENT_PAGE_SUMMARIES } from '@/lib/games/luma-original-experiment-pages';
 import { mockGames } from '@/lib/mock-games';
 import {
+  CORE_INDEXABLE_GAME_SLUGS,
+  getLegacyGameDisposition,
   isCoreIndexableGame,
   isGameUnderManualReview,
 } from '@/lib/games/quality-policy';
 
 describe('fallback game catalogue', () => {
+  it('ships a first-party cover for each retained catalogue entry', () => {
+    for (const slug of CORE_INDEXABLE_GAME_SLUGS) {
+      const disposition = getLegacyGameDisposition(slug);
+      if (disposition !== 'editorial' && disposition !== 'redirect') continue;
+      const cover = getGameCover(slug);
+      expect(cover).toBe('/game-covers/' + slug + '.webp');
+      expect(existsSync('public' + cover)).toBe(true);
+    }
+    expect(getGuideCover('drive-mad-walkthrough')).toBe(getGameCover('drive-mad'));
+    expect(getGuideCover('ovo-walkthrough')).toBe(getGameCover('ovo'));
+    expect(getGameCover('temple-run-2')).toBeUndefined();
+  });
+
+  it('ships a first-party cover for each original experiment', () => {
+    for (const { slug } of ORIGINAL_EXPERIMENT_PAGE_SUMMARIES) {
+      const cover = getGameCover(slug);
+      expect(cover).toBe('/game-covers/' + slug + '.webp');
+      expect(existsSync('public' + cover)).toBe(true);
+    }
+  });
+
   it('ranks Google Snake for multi-token snake queries', () => {
     const result = searchFallbackGames({ query: 'google snake', page: 1, limit: 5 });
 
@@ -110,6 +136,6 @@ describe('fallback game catalogue', () => {
       'https://szhong.4399.com/4399swf//upload_swf/ftp41/gamehwq/20221216/09/index.htm',
     );
     expect(game?.sourcePageUrl).toBe(game?.iframeUrl);
-    expect(game?.thumbnailUrl).toMatch(/^data:image\/svg\+xml/);
+    expect(game?.thumbnailUrl).toBe('/game-covers/monkey-mart.webp');
   });
 });

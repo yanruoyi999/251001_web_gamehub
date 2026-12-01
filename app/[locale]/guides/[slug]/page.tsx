@@ -1,3 +1,5 @@
+import { getGuideCover } from '@/lib/games/cover-art';
+import { EditorialCardImage, EditorialCover } from '@/components/game/editorial-cover';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -70,6 +72,8 @@ export async function generateMetadata({
   const content = page.locales[locale] ?? page.locales.zh;
   const publicationDates = getGuidePublicationDates(page);
   const basePath = getLocalizedPath(locale, `/guides/${page.slug}`);
+  const cover = getGuideCover(page.slug);
+  const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
   const description = buildContextualMetaDescription({
     description: content.metaDescription,
     fallback: content.subheading,
@@ -101,13 +105,13 @@ export async function generateMetadata({
       publishedTime: publicationDates.datePublished,
       modifiedTime: publicationDates.dateModified,
       tags: page.keywords,
-      images: DEFAULT_OPEN_GRAPH_IMAGES,
+      images: coverUrl ? [coverUrl] : DEFAULT_OPEN_GRAPH_IMAGES,
     },
     twitter: {
       card: 'summary_large_image',
       title: content.metaTitle,
       description,
-      images: DEFAULT_TWITTER_IMAGES,
+      images: coverUrl ? [coverUrl] : DEFAULT_TWITTER_IMAGES,
     },
     ...(page.indexable === false
       ? {
@@ -154,6 +158,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
     notFound();
   }
   const publisherPlay = publisherPlayLinks[page.slug];
+  const cover = getGuideCover(page.slug);
   const iphoneGuide = page.slug === 'best-free-iphone-games';
   const gameplayGuideHeading = locale === 'zh' ? '玩法攻略' : 'Gameplay guides';
 
@@ -486,6 +491,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </div>
       </section>
 
+      {cover ? <EditorialCover src={cover} locale={locale} /> : null}
+
       {page.slug === DUOLINGO_POKEMON_GO_GUIDE.slug ? <PokemonGoQuestPlanner locale={locale} /> : null}
       {isCribbageGuide ? <CribbageScoringChart locale={locale} /> : null}
       {page.slug === 'farkle-scoring' ? <FarkleRollChecker locale={locale} /> : null}
@@ -707,7 +714,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 key={item.slug}
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-[8px] border border-[#cbdccf] bg-white transition hover:-translate-y-0.5 hover:border-primary/50 dark:border-border dark:bg-card"
               >
-                {game?.thumbnailUrl?.startsWith('/game-screenshots/') ? (
+                {game?.thumbnailUrl.startsWith('/game-covers/') ? (
+                  <EditorialCardImage src={game.thumbnailUrl} />
+                ) : game?.thumbnailUrl.startsWith('/game-screenshots/') ? (
                   <Link
                     href={getLocalizedPath(locale, `/games/${item.slug}`)}
                     aria-label={iphoneGuide ? guideLabel : (locale === 'zh' ? `打开${gameTitle}` : `Open ${gameTitle}`)}
