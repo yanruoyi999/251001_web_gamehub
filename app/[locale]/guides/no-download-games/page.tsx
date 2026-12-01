@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EditorialCover } from '@/components/game/editorial-cover';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getGuideCover } from '@/lib/games/cover-art';
+import { buildAbsoluteUrl } from '@/lib/seo';
 
 const PATH = '/guides/no-download-games';
+const cover = getGuideCover('no-download-games');
+const coverUrl = cover ? buildAbsoluteUrl(cover) : undefined;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: localeParam } = await params;
@@ -22,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         locales.map((loc) => [loc === 'zh' ? 'zh-CN' : 'en-US', getLocalizedPath(loc, PATH)]),
       ),
     },
-    openGraph: { title, description, url: getLocalizedPath(locale, PATH), type: 'article' },
-    twitter: { card: 'summary', title, description },
+    openGraph: { title, description, url: getLocalizedPath(locale, PATH), type: 'article', images: coverUrl },
+    twitter: { card: 'summary_large_image', title, description, images: coverUrl },
   };
 }
 
@@ -48,6 +53,7 @@ export default async function NoDownloadGamesPage({ params }: { params: Promise<
           ? '无需下载游戏的核心价值是低门槛：玩家可以先试玩，再决定是否继续。好的浏览器游戏应该减少安装、注册和复杂教程带来的摩擦。'
           : 'The value of no-download games is low friction: players can test a game before committing. Good browser games reduce install prompts, sign-in walls, and long tutorials.'}
       </p>
+      {cover ? <EditorialCover src={cover} locale={locale} guide /> : null}
       <section className="mt-10 rounded-xl border bg-background p-6">
         <h2 className="text-2xl font-semibold">{isZh ? '检查清单' : 'Checklist'}</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-foreground">

@@ -1,5 +1,6 @@
 import legacyGuideRedirects from './legacy-guide-redirects.json';
 import { G_SWITCH_COVERS, SNAKE_COVERS } from './gameplay-cover-paths';
+import { GUIDE_COVER_SLUGS } from './guide-cover-slugs';
 
 const COVER_PATH_OVERRIDES = new Map(Object.entries({ ...SNAKE_COVERS, ...G_SWITCH_COVERS }));
 
@@ -77,6 +78,7 @@ const GUIDE_COVERS = new Map<string, string>([
   ['google-snake-level-editor', 'google-snake-level-editor'],
   ['ovo-walkthrough', 'ovo'],
   ['quick-play-guide', 'quick-play-guide'],
+  ...Object.entries(GUIDE_COVER_SLUGS),
 ]);
 
 function getCoverPath(slug: string) {
