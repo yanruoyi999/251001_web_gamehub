@@ -1,3 +1,5 @@
+import { SNAKE_COVERS } from '@/lib/games/snake-cover-art';
+
 export type DailyRecommendationLocale = 'zh' | 'en';
 
 export interface DailyRecommendationEntry {
@@ -16,7 +18,7 @@ export const DAILY_RECOMMENDATION_POOL: readonly DailyRecommendationEntry[] = [
     id: 'google-snake',
     gameId: 80,
     slug: 'google-snake',
-    image: '/game-covers/google-snake.webp',
+    image: SNAKE_COVERS['google-snake'],
     title: { zh: 'Google Snake', en: 'Google Snake' },
     description: {
       zh: '了解转向、加速和得分节奏。',

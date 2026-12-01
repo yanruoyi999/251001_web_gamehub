@@ -1,4 +1,7 @@
 import legacyGuideRedirects from './legacy-guide-redirects.json';
+import { SNAKE_COVERS } from './snake-cover-art';
+
+const COVER_PATH_OVERRIDES = new Map(Object.entries(SNAKE_COVERS));
 
 const GAME_COVER_SLUGS = new Set([
   'adam-and-eve-4',
@@ -75,11 +78,15 @@ const GUIDE_COVERS = new Map<string, string>([
   ['quick-play-guide', 'quick-play-guide'],
 ]);
 
+function getCoverPath(slug: string) {
+  return COVER_PATH_OVERRIDES.get(slug) ?? '/game-covers/' + slug + '.webp';
+}
+
 export function getGameCover(slug: string) {
-  return GAME_COVER_SLUGS.has(slug) ? '/game-covers/' + slug + '.webp' : undefined;
+  return GAME_COVER_SLUGS.has(slug) ? getCoverPath(slug) : undefined;
 }
 
 export function getGuideCover(slug: string) {
   const coverSlug = GUIDE_COVERS.get(slug);
-  return coverSlug ? '/game-covers/' + coverSlug + '.webp' : undefined;
+  return coverSlug ? getCoverPath(coverSlug) : undefined;
 }
