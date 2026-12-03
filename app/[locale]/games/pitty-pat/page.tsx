@@ -11,6 +11,12 @@ const title = 'Pitty Pat Card Game: Play Online & Learn the Rules';
 const description = 'Play a round of Pitty Pat against a bot, then use two practice hands to learn matching, flipping stock, and winning with a retained pair.';
 const canonical = buildAbsoluteUrl(`/en${PITTY_PAT_PATH}`);
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ locale: 'en' }];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   if ((await params).locale !== 'en') notFound();
   return {
