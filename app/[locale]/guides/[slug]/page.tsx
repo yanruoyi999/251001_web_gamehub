@@ -850,9 +850,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
             })}
             {isCrazyEights && locale === 'en' ? (
               <li>
-                <Link href="/en/games/pitty-pat" prefetch={false} className="inline-flex items-center text-primary transition hover:text-primary/80">
+                <a href="/en/games/pitty-pat" className="inline-flex items-center text-primary transition hover:text-primary/80">
                   Play Pitty Pat →
-                </Link>
+                </a>
               </li>
             ) : null}
           </ul>

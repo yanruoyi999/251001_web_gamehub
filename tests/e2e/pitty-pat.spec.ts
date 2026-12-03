@@ -37,6 +37,7 @@ test('Pitty Pat is an English-only, noindex trial linked from Crazy Eights', asy
   await page.getByRole('link', { name: 'Play Pitty Pat', exact: false }).click();
   await expect(page).toHaveURL(new RegExp(path + '$'));
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(path + '$'));
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Crazy Eights rules' })).toHaveAttribute('href', '/en/guides/crazy-eights-rules');
