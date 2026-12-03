@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { getSeoLandingPages } from '@/lib/seo-landing-content';
 import { mockGames } from '@/lib/mock-games';
 import {
@@ -19,6 +19,7 @@ import {
   BRAINROT_REFLEX_PATH,
   BRAINROT_REFLEX_UPDATED_AT,
 } from '@/lib/games/brainrot-reflex-seo';
+import { PITTY_PAT_PATH } from '@/lib/games/pitty-pat';
 import { buildAbsoluteUrl } from '@/lib/seo';
 import {
   getDatabaseConnectionMetadata,
@@ -29,6 +30,12 @@ export const dynamic = 'force-dynamic';
 
 const SITEMAP_DB_TIMEOUT_MS = 2000;
 const standaloneGamePaths = [
+  {
+    path: PITTY_PAT_PATH,
+    changeFrequency: 'monthly',
+    priority: 0.55,
+    locales: ['en'],
+  },
   {
     path: '/games/monster-survivors',
     changeFrequency: 'monthly',
@@ -61,6 +68,7 @@ const standaloneGamePaths = [
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
   priority: number;
   lastModified?: Date;
+  locales?: readonly Locale[];
 }>;
 
 interface SitemapGameEntry {
@@ -252,6 +260,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const game of standaloneGamePaths) {
+      if ('locales' in game && game.locales && !game.locales.some(allowed => allowed === locale)) continue;
       entries.push({
         url: buildAbsoluteUrl(getLocalizedPath(locale, game.path)),
         ...(game.lastModified ? { lastModified: game.lastModified } : {}),

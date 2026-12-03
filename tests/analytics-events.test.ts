@@ -89,6 +89,20 @@ describe('trackInteraction', () => {
     });
   });
 
+  it('keeps Pitty Pat interaction events out of the session recorder', () => {
+    const clarity = vi.fn();
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubGlobal('window', {
+      location: { hostname: 'www.lumagamehub.com', pathname: '/en/games/pitty-pat' },
+      clarity,
+    });
+    const properties = { game_slug: 'pitty_pat', outcome: 'player_win' };
+    trackInteraction('round_finish', properties);
+    expect(gaTrackEvent).toHaveBeenCalledExactlyOnceWith('round_finish', properties);
+    expect(vercelTrack).toHaveBeenCalledExactlyOnceWith('round_finish', properties);
+    expect(clarity).not.toHaveBeenCalled();
+  });
+
   it('isolates Clarity failures from navigation and controls', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubGlobal('window', {

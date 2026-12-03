@@ -805,7 +805,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       <ThreePlayerCardGameLinks slug={page.slug} locale={locale} />
 
-      {remainingRelatedPages.length > 0 ? (
+      {remainingRelatedPages.length > 0 || (isCrazyEights && locale === 'en') ? (
         <section className="mt-16 border-t border-border pt-10">
           <h2 className="text-2xl font-semibold text-foreground">
             {locale === 'zh' ? '相关主题' : 'Related Guides'}
@@ -848,6 +848,20 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 )}
               </li>;
             })}
+            {isCrazyEights && locale === 'en' ? (
+              <li>
+                <GuideIntentLink
+                  guideSlug={page.slug}
+                  action="open_pitty_pat"
+                  locale={locale}
+                  href="/en/games/pitty-pat"
+                  waitForInitialization
+                  className="inline-flex items-center text-primary transition hover:text-primary/80"
+                >
+                  Play Pitty Pat →
+                </GuideIntentLink>
+              </li>
+            ) : null}
           </ul>
         </section>
       ) : null}

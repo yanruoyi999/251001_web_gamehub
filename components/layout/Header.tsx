@@ -43,7 +43,9 @@ function LanguageSwitcher() {
       {options.map(item => (
         <Link
           key={item.code}
-          href={getLocalizedPath(item.code, pathWithoutLocale)}
+          href={getLocalizedPath(item.code, item.code === 'zh' && pathWithoutLocale === '/games/pitty-pat'
+            ? '/games'
+            : pathWithoutLocale)}
           className={clsx(
             'inline-flex min-h-11 items-center rounded-md px-2.5 py-1 text-sm font-medium transition-colors',
             item.code === activeLocale

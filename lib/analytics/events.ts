@@ -2,7 +2,7 @@
 
 import { track } from '@vercel/analytics';
 import { trackEvent } from '@/lib/gtag';
-import { shouldLoadProductionTelemetry } from '@/lib/analytics/runtime';
+import { shouldLoadProductionTelemetry, shouldRecordClarity } from '@/lib/analytics/runtime';
 
 type AnalyticsValue = string | number | boolean;
 type AnalyticsProperties = Record<string, AnalyticsValue | null | undefined>;
@@ -52,7 +52,7 @@ export function trackInteraction(
   }
   runTelemetrySafely(() => trackEvent(eventName, getGa4Properties(cleanedProperties), ...gaOptions));
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== 'undefined' && shouldRecordClarity(window.location?.pathname)) {
     const clarity = (window as WindowWithClarity).clarity;
     if (typeof clarity === 'function') {
       runTelemetrySafely(() => clarity('event', eventName));

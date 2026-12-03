@@ -11,3 +11,7 @@ export function shouldLoadProductionTelemetry(
 ) {
   return nodeEnv === 'production' && isFormalProductionHost(hostname);
 }
+
+export function shouldRecordClarity(pathname: string = '') {
+  return !/^\/(?:en\/|zh\/)?games\/pitty-pat\/?$/.test(pathname);
+}
