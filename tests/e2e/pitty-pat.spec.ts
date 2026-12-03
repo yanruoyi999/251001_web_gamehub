@@ -67,7 +67,8 @@ test('Pitty Pat is an indexable English-only page linked from Crazy Eights', asy
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(path + '$'));
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Crazy Eights rules' })).toHaveAttribute('href', '/en/guides/crazy-eights-rules');
-  await expect(page.locator('header a[href="/zh/games/pitty-pat"]')).toHaveCount(0);
+  const chineseLinks = page.getByRole('banner').getByRole('link', { name: '中文', includeHidden: true });
+  for (const link of await chineseLinks.all()) await expect(link).toHaveAttribute('href', '/games');
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
