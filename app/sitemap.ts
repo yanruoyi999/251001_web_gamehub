@@ -29,13 +29,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 const SITEMAP_DB_TIMEOUT_MS = 2000;
-const standaloneGamePaths: Array<{
-  path: string;
-  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
-  priority: number;
-  lastModified?: Date;
-  locales?: readonly Locale[];
-}> = [
+const standaloneGamePaths = [
   {
     path: PITTY_PAT_PATH,
     changeFrequency: 'monthly',
@@ -69,7 +63,13 @@ const standaloneGamePaths: Array<{
       ? [{ path: page.path, changeFrequency: 'monthly' as const, priority: 0.55 }]
       : [],
   ),
-];
+] satisfies Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  priority: number;
+  lastModified?: Date;
+  locales?: readonly Locale[];
+}>;
 
 interface SitemapGameEntry {
   slug: string;
@@ -260,7 +260,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const game of standaloneGamePaths) {
-      if (game.locales && !game.locales.includes(locale)) continue;
+      if ('locales' in game && game.locales && !game.locales.some(allowed => allowed === locale)) continue;
       entries.push({
         url: buildAbsoluteUrl(getLocalizedPath(locale, game.path)),
         ...(game.lastModified ? { lastModified: game.lastModified } : {}),

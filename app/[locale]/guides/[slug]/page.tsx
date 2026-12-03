@@ -850,9 +850,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
             })}
             {isCrazyEights && locale === 'en' ? (
               <li>
-                <a href="/en/games/pitty-pat" className="inline-flex items-center text-primary transition hover:text-primary/80">
+                <GuideIntentLink
+                  guideSlug={page.slug}
+                  action="open_pitty_pat"
+                  locale={locale}
+                  href="/en/games/pitty-pat"
+                  waitForInitialization
+                  className="inline-flex items-center text-primary transition hover:text-primary/80"
+                >
                   Play Pitty Pat →
-                </a>
+                </GuideIntentLink>
               </li>
             ) : null}
           </ul>

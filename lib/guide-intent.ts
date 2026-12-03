@@ -25,7 +25,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
   ['stuttgarter-meaning', new Set(['reveal_clue', 'first_correct', 'first_incorrect'])],
   ['word-chain-game-examples', new Set(['read_guide', 'practice_entry', 'browse_games'])],
   ['three-player-spades', new Set(['read_guide', 'browse_games'])],
-  ['crazy-eights-rules', new Set(['view_rules', 'open_round_example', 'print_quick_rules', 'read_related_guide'])],
+  ['crazy-eights-rules', new Set(['view_rules', 'open_round_example', 'print_quick_rules', 'read_related_guide', 'open_pitty_pat'])],
   ['gin-rummy-rules', new Set(['open_crazy_eights_rules'])],
   ['spit-card-game-rules', new Set(['open_crazy_eights_rules'])],
   ['euchre-strategy', new Set(['open_booray_rules', 'open_bid_euchre_rules'])],
