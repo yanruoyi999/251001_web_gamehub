@@ -9,7 +9,6 @@ import {
   type Card, type Move, type Round, type Seat,
 } from '@/lib/games/pitty-pat';
 
-const slug = 'pitty_pat';
 const symbols = { clubs: '♣', diamonds: '♦', hearts: '♥', spades: '♠' };
 const rankNames: Record<string, string> = { A: 'ace', J: 'jack', Q: 'queen', K: 'king' };
 
@@ -38,17 +37,21 @@ function description(round: Round) {
   return `Your turn. ${up} Play a matching rank.`;
 }
 
+function recordEvent(name: string, properties: Record<string, string | number>) {
+  trackInteraction(name, { game_slug: 'pitty_pat', ...properties }, { waitForInitialization: true });
+}
+
 function recordMove(before: Round, after: Round, move: Move) {
-  const properties = { game_slug: slug, player_count: 2, turn_index: before.turn };
+  const properties = { player_count: 2, turn_index: before.turn };
   if (before.seat === 0) {
-    if (move.type === 'flip') trackInteraction('card_draw', properties);
-    if (move.type === 'match') trackInteraction('pair_play', properties);
-    if (move.type === 'pass' || move.type === 'discard') trackInteraction('turn_end', { ...properties, action: move.type });
+    if (move.type === 'flip') recordEvent('card_draw', properties);
+    if (move.type === 'match') recordEvent('pair_play', properties);
+    if (move.type === 'pass' || move.type === 'discard') recordEvent('turn_end', { ...properties, action: move.type });
   }
   if (after.phase === 'won' || after.phase === 'drawn') {
     const outcome = after.phase === 'drawn' ? 'draw' : after.seat === 0 ? 'player_win' : 'bot_win';
-    trackInteraction('round_finish', { ...properties, outcome });
-    if (outcome !== 'draw') trackInteraction('round_win', { ...properties, outcome });
+    recordEvent('round_finish', { ...properties, outcome });
+    if (outcome !== 'draw') recordEvent('round_win', { ...properties, outcome });
   }
 }
 
@@ -63,8 +66,8 @@ export function PittyPatGame() {
     const next = dealRound();
     liveRound.current = next;
     setRound(next);
-    if (previous) trackInteraction('new_round', { game_slug: slug, player_count: 2 });
-    trackInteraction('game_start', { game_slug: slug, player_count: 2 });
+    if (previous) recordEvent('new_round', { player_count: 2 });
+    recordEvent('game_start', { player_count: 2 });
     status.current?.focus();
   }
 
@@ -91,7 +94,7 @@ export function PittyPatGame() {
   const finished = round?.phase === 'won' || round?.phase === 'drawn';
 
   return (
-    <section className="mt-8 rounded-2xl border border-border bg-card px-4 py-5 sm:p-6" aria-labelledby="pitty-table">
+    <section className="mt-8 rounded-2xl border border-border bg-card px-4 py-5 sm:p-6" aria-labelledby="pitty-table" data-clarity-mask="true">
       <h2 id="pitty-table" className="text-2xl font-semibold">Play against the bot</h2>
       <p ref={status} tabIndex={-1} className="mt-2 text-sm leading-relaxed text-muted-foreground" role="status">
         {round ? description(round) : 'Five cards each. Match the table card by rank to shed your cards.'}
@@ -154,7 +157,7 @@ export function PittyPatLessons() {
     lessonProgress.current = { lessonIndex: index, answers: [] };
     setLessonIndex(index);
     setAnswers([]);
-    trackInteraction('tutorial_step_view', { game_slug: slug, lesson_hand: index + 1, lesson_step: 1 });
+    recordEvent('tutorial_step_view', { lesson_hand: index + 1, lesson_step: 1 });
     lessonStatus.current?.focus();
   }
 
@@ -166,16 +169,16 @@ export function PittyPatLessons() {
     const selected = [...progress.answers, option];
     lessonProgress.current = { lessonIndex: index, answers: selected };
     setAnswers(selected);
-    trackInteraction('tutorial_answer', {
-      game_slug: slug, lesson_hand: index + 1, lesson_step: stepIndex + 1, outcome: correct ? 'correct' : 'incorrect',
+    recordEvent('tutorial_answer', {
+      lesson_hand: index + 1, lesson_step: stepIndex + 1, outcome: correct ? 'correct' : 'incorrect',
     });
     if (selected.length < activeLesson.steps.length) {
-      trackInteraction('tutorial_step_view', {
-        game_slug: slug, lesson_hand: index + 1, lesson_step: selected.length + 1,
+      recordEvent('tutorial_step_view', {
+        lesson_hand: index + 1, lesson_step: selected.length + 1,
       });
     } else if (index === 1) {
       const passed = activeLesson.steps.every((step, i) => step.correct === selected[i]);
-      trackInteraction('tutorial_finish', { game_slug: slug, outcome: passed ? 'independent_pass' : 'independent_retry_needed' });
+      recordEvent('tutorial_finish', { outcome: passed ? 'independent_pass' : 'independent_retry_needed' });
     }
     lessonStatus.current?.focus();
   }
@@ -186,7 +189,7 @@ export function PittyPatLessons() {
   const step = current?.steps[stepIndex];
 
   return (
-    <section className="mt-12" aria-labelledby="pitty-practice">
+    <section className="mt-12" aria-labelledby="pitty-practice" data-clarity-mask="true">
       <h2 className="text-2xl font-semibold" id="pitty-practice">Practice with two hands</h2>
       <p ref={lessonStatus} tabIndex={-1} className="mt-2 text-muted-foreground" role="status">
         {current ? `${current.title}${complete ? ' · Complete' : ` · Question ${stepIndex + 1}`}`

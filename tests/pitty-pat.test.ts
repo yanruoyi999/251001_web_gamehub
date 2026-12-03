@@ -62,7 +62,7 @@ describe('Pitty Pat', () => {
   });
 
   it('ends a blocked round without leaving a bot turn scheduled', () => {
-    const before = hand({ phase: 'flipped', consecutivePasses: 103 });
+    const before = hand({ up: nine, phase: 'flipped', stock: [], discards: [] });
     const drawn = playMove(before, 0, { type: 'pass' });
     expect(drawn.phase).toBe('drawn');
     expect(chooseBotMove(drawn)).toBeUndefined();

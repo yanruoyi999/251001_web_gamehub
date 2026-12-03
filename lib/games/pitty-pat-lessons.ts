@@ -29,7 +29,7 @@ export const pittyPatLessons = [
         explanation: 'It is Ivo’s turn. He has no nine, so he flips one stock card onto the table. It does not enter his hand.',
       },
       {
-        setup: 'Ivo has flipped 4♥. His hand is still 4♣, K♠, and K♦.',
+        setup: 'The table now shows 4♥. It is still Ivo’s turn. His hand holds 4♣, K♠, and K♦.',
         question: 'How does the turn end?',
         options: ['Play 4♣ and win immediately with the retained kings', 'Play 4♣, discard a king, then pass', 'Wait for Bea to decide whether to take 4♥'],
         correct: 0,

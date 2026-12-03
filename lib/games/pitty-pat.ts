@@ -1,3 +1,5 @@
+export const PITTY_PAT_PATH = '/games/pitty-pat';
+
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'] as const;
 const suits = ['clubs', 'diamonds', 'hearts', 'spades'] as const;
 
@@ -74,8 +76,11 @@ export function legalMoves(round: Round): Move[] {
 }
 
 function nextTurn(round: Round, consecutivePasses: number): Round {
-  // A blocked round must finish even if neither hand can match any circulating card.
-  if (consecutivePasses >= 104) return { ...round, phase: 'drawn', consecutivePasses };
+  if (consecutivePasses > 0) {
+    const ranksInPlay = new Set([round.up, ...round.stock, ...round.discards].map(card => card.rank));
+    const canMatch = round.hands.some(hand => hand.some(card => ranksInPlay.has(card.rank)));
+    if (!canMatch || consecutivePasses >= 104) return { ...round, phase: 'drawn', consecutivePasses };
+  }
   return {
     ...round,
     seat: round.seat === 0 ? 1 : 0,

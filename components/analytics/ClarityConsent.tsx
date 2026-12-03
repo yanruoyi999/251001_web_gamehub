@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
-import { isFormalProductionHost } from '@/lib/analytics/runtime';
+import { isFormalProductionHost, shouldRecordClarity } from '@/lib/analytics/runtime';
 
 declare global {
   interface Window {
@@ -50,6 +51,9 @@ function loadClarity(projectId: string) {
       const script = l.createElement(r) as HTMLScriptElement;
       script.async = true;
       script.src = `https://www.clarity.ms/tag/${i}`;
+      script.addEventListener('load', () => {
+        if (!shouldRecordClarity(window.location.pathname)) window.clarity?.('stop');
+      }, { once: true });
       const firstScript = l.getElementsByTagName(r)[0];
       firstScript.parentNode?.insertBefore(script, firstScript);
     })(window, document, 'script', projectId);
@@ -59,12 +63,20 @@ function loadClarity(projectId: string) {
 }
 
 export function ClarityConsent({ locale = 'en' }: ClarityConsentProps = {}) {
-  useEffect(() => {
-    if (!clarityProjectId || !isFormalProductionHost(window.location.hostname))
-      return;
+  const pathname = usePathname();
+  const initialized = useRef(false);
 
+  useLayoutEffect(() => {
+    if (!shouldRecordClarity(pathname)) window.clarity?.('stop');
+  }, [pathname]);
+
+  useEffect(() => {
+    if (initialized.current || !clarityProjectId || !isFormalProductionHost(window.location.hostname)
+      || !shouldRecordClarity(pathname)) return;
+
+    initialized.current = true;
     loadClarity(clarityProjectId);
-  }, []);
+  }, [pathname]);
 
   void locale;
   return null;

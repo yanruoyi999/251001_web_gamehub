@@ -2,20 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PittyPatGame, PittyPatLessons } from '@/components/game/pitty-pat-game';
+import { PITTY_PAT_PATH } from '@/lib/games/pitty-pat';
 import { buildAbsoluteUrl } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ locale: string }> };
 
 const title = 'Pitty Pat Card Game: Play Online & Learn the Rules';
 const description = 'Play a round of Pitty Pat against a bot, then use two practice hands to learn matching, flipping stock, and winning with a retained pair.';
-const canonical = buildAbsoluteUrl('/en/games/pitty-pat');
+const canonical = buildAbsoluteUrl(`/en${PITTY_PAT_PATH}`);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   if ((await params).locale !== 'en') notFound();
   return {
     title,
     description,
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
     alternates: { canonical, languages: {} },
     openGraph: { title, description, url: canonical, type: 'website', locale: 'en-US' },
   };
@@ -45,7 +46,7 @@ export default async function PittyPatPage({ params }: PageProps) {
           <li><strong>Flip if you cannot match.</strong> Turn one stock card face up onto the table and try that new rank. Pass if you still cannot match. The new face-up card stays on the table.</li>
           <li><strong>Discard after a match.</strong> Put a second card onto the table. It can be any rank. The table marks the first pair found in your starting hand and protects it from this free discard while both cards remain. You may still use either card to make a rank match.</li>
           <li><strong>End the round.</strong> You win as soon as your hand is empty or your only cards are your two retained starting cards. This check also happens immediately after a match, before a free discard.</li>
-          <li><strong>Recycle the pile.</strong> If the stock is empty, shuffle the older discards and keep the current table card out of that shuffle. The table redeals on request if it cannot flip another card or 104 turns pass in a row.</li>
+          <li><strong>Recycle the pile.</strong> If the stock is empty, shuffle the older discards and keep the current table card out of that shuffle. The table redeals on request if neither player can match any circulating card, if nothing can be flipped, or if 104 turns pass in a row.</li>
         </ol>
       </section>
 
