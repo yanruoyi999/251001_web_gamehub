@@ -33,12 +33,20 @@ const publicPages = new Set([
   '/guides/quick-play-guide',
 ]);
 
-export function hasPageCountPermission(): boolean {
+let defaultEnabled = false;
+let defaultRequest: Promise<boolean> | undefined;
+
+function readPageCountPreference() {
   try {
-    return localStorage.getItem(preference) === 'yes';
+    return localStorage.getItem(preference);
   } catch {
-    return false;
+    return 'no';
   }
+}
+
+export function hasPageCountPermission(): boolean {
+  const saved = readPageCountPreference();
+  return saved === 'yes' || (saved === null && defaultEnabled);
 }
 
 export function onPageCountGrant(countVisiblePage: () => void) {
@@ -56,10 +64,8 @@ export function onPageCountGrant(countVisiblePage: () => void) {
 }
 
 export function setPageCountPermission(allowed: boolean) {
-  if (allowed) {
-    localStorage.setItem(preference, 'yes');
-  } else {
-    localStorage.removeItem(preference);
+  localStorage.setItem(preference, allowed ? 'yes' : 'no');
+  if (!allowed) {
     localStorage.removeItem(visitorKey);
     localStorage.removeItem(sessionKey);
   }
@@ -104,6 +110,52 @@ function publicPath(pathname: string) {
   return page?.dataset.pvuvPublicPath === pathname;
 }
 
+function isCountablePage(routerPath: string) {
+  const { pathname, search, hash } = window.location;
+  return (
+    normalizePublicPathname(routerPath) === pathname &&
+    !search &&
+    !hash &&
+    publicPath(pathname)
+  );
+}
+
+async function fetchPageCountDefault(): Promise<boolean> {
+  try {
+    const response = await fetch('/api/pvuv-default', {
+      method: 'GET',
+      cache: 'no-store',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return false;
+
+    const result: unknown = await response.json();
+    defaultEnabled =
+      typeof result === 'object' &&
+      result !== null &&
+      'enabled' in result &&
+      result.enabled === true;
+    return defaultEnabled;
+  } catch {
+    return false;
+  }
+}
+
+export async function loadPageCountDefault(
+  routerPath?: string
+): Promise<boolean> {
+  if (
+    !canCountHere() ||
+    readPageCountPreference() !== null ||
+    (routerPath !== undefined && !isCountablePage(routerPath))
+  )
+    return false;
+  return (defaultRequest ??= fetchPageCountDefault());
+}
+
 // Only locally minted UUIDs may enter an event, even when existing storage is malformed.
 function readOrCreateId(key: string, lifetime: number, refresh: boolean) {
   const now = Date.now();
@@ -120,16 +172,13 @@ function readOrCreateId(key: string, lifetime: number, refresh: boolean) {
 }
 
 export function reportPageCount(routerPath: string) {
-  const { pathname, origin, search, hash } = window.location;
   if (
-    normalizePublicPathname(routerPath) !== pathname ||
-    search ||
-    hash ||
     !canCountHere() ||
     !hasPageCountPermission() ||
-    !publicPath(pathname)
+    !isCountablePage(routerPath)
   )
     return false;
+  const { pathname, origin } = window.location;
   try {
     const vid = readOrCreateId(visitorKey, 30 * 24 * 60 * 60 * 1000, false);
     const sid = readOrCreateId(sessionKey, 30 * 60 * 1000, true);

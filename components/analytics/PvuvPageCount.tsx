@@ -2,9 +2,11 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 import {
   canCountHere,
   hasPageCountPermission,
+  loadPageCountDefault,
   onPageCountGrant,
   reportPageCount,
   setPageCountPermission,
@@ -16,17 +18,33 @@ function PageCountListener() {
   const current = useRef({ key: '', sent: false });
   useEffect(() => {
     if (!pathname) return;
+    let active = true;
     const countVisiblePage = () => {
       const { pathname: path, search, hash } = window.location;
       const key = path + (search || hash ? '?' : '');
       if (current.current.key !== key) current.current = { key, sent: false };
+      const visit = current.current;
       if (
-        !current.current.sent &&
-        !search &&
-        !hash &&
-        document.visibilityState === 'visible'
-      ) {
-        current.current.sent = reportPageCount(pathname);
+        visit.sent ||
+        search ||
+        hash ||
+        document.visibilityState !== 'visible'
+      )
+        return;
+
+      visit.sent = reportPageCount(pathname);
+      if (!visit.sent) {
+        void loadPageCountDefault(pathname).then(enabled => {
+          if (
+            enabled &&
+            active &&
+            current.current === visit &&
+            !visit.sent &&
+            document.visibilityState === 'visible'
+          ) {
+            visit.sent = reportPageCount(pathname);
+          }
+        });
       }
     };
     const stopWatchingGrants = onPageCountGrant(countVisiblePage);
@@ -38,6 +56,7 @@ function PageCountListener() {
     window.addEventListener('popstate', countVisiblePage);
     document.addEventListener('visibilitychange', countVisiblePage);
     return () => {
+      active = false;
       stopWatchingGrants();
       navigation?.removeEventListener('currententrychange', countVisiblePage);
       window.removeEventListener('hashchange', countVisiblePage);
@@ -57,44 +76,72 @@ export function PvuvPageCount() {
 }
 
 export function PageCountPreference({ isZh }: { isZh: boolean }) {
-  const [allowed, setAllowed] = useState(false);
+  const [allowed, setAllowed] = useState<boolean | null>(null);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
+    let active = true;
     const update = () => {
-      setAllowed(hasPageCountPermission());
       setAvailable(canCountHere());
+      void loadPageCountDefault().then(() => {
+        if (!active) return;
+        setAllowed(hasPageCountPermission());
+      });
     };
     update();
     window.addEventListener('storage', update);
-    return () => window.removeEventListener('storage', update);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', update);
+    };
   }, []);
+  const savePreference = (allowed: boolean) => {
+    try {
+      setPageCountPermission(allowed);
+      setAllowed(allowed);
+      setError(false);
+    } catch {
+      setError(true);
+    }
+  };
+
+  const messages = isZh
+    ? {
+        unavailable: '当前浏览环境已停用 PVUV 统计。',
+        checking: '正在检查 PVUV 页面访问统计设置。',
+        on: 'PVUV 页面访问统计已开启。',
+        off: 'PVUV 页面访问统计已关闭。',
+      }
+    : {
+        unavailable: 'PVUV counting is disabled in this browsing context.',
+        checking: 'Checking the PVUV page counts setting.',
+        on: 'PVUV page counts are on.',
+        off: 'PVUV page counts are off.',
+      };
+  let status = messages.checking;
+  if (allowed !== null) status = allowed ? messages.on : messages.off;
+  if (available === false) status = messages.unavailable;
+
   return (
     <div className="mt-3 space-y-2">
-      <label className="inline-flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={allowed}
-          disabled={!available && !allowed}
-          onChange={e => {
-            try {
-              setPageCountPermission(e.target.checked);
-              setAllowed(hasPageCountPermission());
-              setError(false);
-            } catch {
-              setError(true);
-            }
-          }}
-        />
-        {isZh ? '允许 PVUV 页面访问统计' : 'Allow PVUV page counts'}
-      </label>
-      {available === false && (
-        <p>
-          {isZh
-            ? '当前浏览环境已停用 PVUV 统计。'
-            : 'PVUV counting is disabled in this browsing context.'}
-        </p>
-      )}
+      <p role="status">{status}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!available}
+          onClick={() => savePreference(true)}
+        >
+          {isZh ? '允许 PVUV 页面访问统计' : 'Allow PVUV page counts'}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => savePreference(false)}
+        >
+          {isZh ? '关闭 PVUV 页面访问统计' : 'Turn off PVUV page counts'}
+        </Button>
+      </div>
       {error && (
         <p role="status">
           {isZh

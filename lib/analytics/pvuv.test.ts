@@ -1,10 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  hasPageCountPermission,
-  onPageCountGrant,
-  reportPageCount,
-  setPageCountPermission,
-} from './pvuv';
+let pvuv: typeof import('./pvuv');
 
 const host = 'www.lumagamehub.com';
 const path = '/en/games';
@@ -14,18 +9,20 @@ function visit(url: string) {
   Object.assign(window, { location: new URL(url) });
 }
 function count() {
-  return reportPageCount(window.location.pathname);
+  return pvuv.reportPageCount(window.location.pathname);
 }
 
-describe('opt-in page counts', () => {
-  beforeEach(() => {
+describe('PVUV page counts', () => {
+  beforeEach(async () => {
+    vi.resetModules();
+    pvuv = await import('./pvuv');
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubGlobal('window', {});
     vi.stubGlobal('navigator', {});
     vi.stubGlobal('document', { querySelector: () => null });
     vi.stubGlobal('fetch', request);
     store.clear();
-    request.mockClear();
+    request.mockReset().mockResolvedValue(new Response(null, { status: 204 }));
     const storage = {
       getItem: (k: string) => store.get(k) ?? null,
       setItem: (k: string, v: string) => store.set(k, v),
@@ -45,7 +42,7 @@ describe('opt-in page counts', () => {
     window.addEventListener = events.addEventListener.bind(events);
     window.removeEventListener = events.removeEventListener.bind(events);
     const check = vi.fn();
-    const stop = onPageCountGrant(check);
+    const stop = pvuv.onPageCountGrant(check);
     const change = (
       key: string,
       newValue: string | null,
@@ -68,7 +65,7 @@ describe('opt-in page counts', () => {
   it('sends a real public page with only five documented fields after explicit consent', () => {
     expect(count()).toBe(false);
     expect(store.size).toBe(0);
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     expect(count()).toBe(true);
     expect(request).toHaveBeenCalledOnce();
     const [url, options] = request.mock.calls[0];
@@ -87,14 +84,98 @@ describe('opt-in page counts', () => {
       sid: expect.any(String),
     });
     expect(data.vid).not.toEqual(data.sid);
-    setPageCountPermission(false);
-    expect(store.size).toBe(0);
+    pvuv.setPageCountPermission(false);
+    expect(Object.fromEntries(store)).toEqual({ 'pvuv-permission-v1': 'no' });
     expect(count()).toBe(false);
   });
+  it('counts after a positive default without persisting a grant', async () => {
+    request.mockResolvedValueOnce(Response.json({ enabled: true }));
+
+    expect(count()).toBe(false);
+    await expect(pvuv.loadPageCountDefault(path)).resolves.toBe(true);
+    expect(request).toHaveBeenCalledExactlyOnceWith(
+      '/api/pvuv-default',
+      expect.objectContaining({
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        redirect: 'error',
+      })
+    );
+    expect(count()).toBe(true);
+    expect(request.mock.calls[1][0]).toBe('https://in.pvuv.ai/in');
+    expect(store.has('pvuv-permission-v1')).toBe(false);
+  });
+
+  it.each([
+    [Response.json({ enabled: false })],
+    [Response.json({ enabled: 'true' })],
+    [new Response('unavailable', { status: 503 })],
+  ])(
+    'fails closed for a negative, malformed or unavailable default',
+    async response => {
+      request.mockResolvedValueOnce(response);
+
+      await expect(pvuv.loadPageCountDefault(path)).resolves.toBe(false);
+      expect(count()).toBe(false);
+      expect(request).toHaveBeenCalledOnce();
+      expect(store.size).toBe(0);
+    }
+  );
+
+  it.each(['yes', 'no'])(
+    'skips the default lookup for a saved %s',
+    async preference => {
+      pvuv.setPageCountPermission(preference === 'yes');
+
+      await expect(pvuv.loadPageCountDefault(path)).resolves.toBe(false);
+      expect(request).not.toHaveBeenCalled();
+      expect(count()).toBe(preference === 'yes');
+    }
+  );
+
+  it('honours an explicit opt-out during a pending default request', async () => {
+    request.mockResolvedValueOnce(Response.json({ enabled: true }));
+    const pendingDefault = pvuv.loadPageCountDefault(path);
+    pvuv.setPageCountPermission(false);
+    await pendingDefault;
+
+    expect(count()).toBe(false);
+    expect(request).toHaveBeenCalledOnce();
+    expect(Object.fromEntries(store)).toEqual({ 'pvuv-permission-v1': 'no' });
+  });
+
+  it.each([
+    { doNotTrack: '1' },
+    { globalPrivacyControl: true },
+    { webdriver: true },
+  ])(
+    'skips the default lookup when the browser suppresses it %o',
+    async flags => {
+      vi.stubGlobal('navigator', flags);
+      await expect(pvuv.loadPageCountDefault(path)).resolves.toBe(false);
+      expect(request).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each([
+    '/en/games/saved',
+    '/en/search',
+    '/en/games/unresolved',
+    '/en/games?token=secret',
+    '/en/games#secret',
+  ])('skips the default lookup on an ineligible page %s', async pathname => {
+    visit('https://' + host + pathname);
+    await expect(
+      pvuv.loadPageCountDefault(window.location.pathname)
+    ).resolves.toBe(false);
+    expect(request).not.toHaveBeenCalled();
+  });
+
   it.each(['?token=secret', '#secret', '?qa=1', '?q=private'])(
     'skips query and fragment URLs %s',
     suffix => {
-      setPageCountPermission(true);
+      pvuv.setPageCountPermission(true);
       visit('https://' + host + path + suffix);
       expect(count()).toBe(false);
       expect(request).not.toHaveBeenCalled();
@@ -109,7 +190,7 @@ describe('opt-in page counts', () => {
     '/en/games/samurai/pdf',
     '/en/games/saved',
   ])('never sends %s', pathname => {
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     visit('https://' + host + pathname);
     expect(count()).toBe(false);
     expect(request).not.toHaveBeenCalled();
@@ -119,13 +200,13 @@ describe('opt-in page counts', () => {
     { globalPrivacyControl: true },
     { webdriver: true },
   ])('honours browser or QA suppression %o', flags => {
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     vi.stubGlobal('navigator', flags);
     expect(count()).toBe(false);
     expect(request).not.toHaveBeenCalled();
   });
   it('fails closed on preview hosts, preview builds, and blocked storage', () => {
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     visit('https://preview.vercel.app' + path);
     expect(count()).toBe(false);
     visit('https://' + host + path);
@@ -137,14 +218,14 @@ describe('opt-in page counts', () => {
         throw new Error('denied');
       },
     });
-    expect(hasPageCountPermission()).toBe(false);
+    expect(pvuv.hasPageCountPermission()).toBe(false);
     expect(count()).toBe(false);
     expect(request).not.toHaveBeenCalled();
   });
   it('reuses real IDs, rotates visits after 30 minutes and visitors after 30 days', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-11-01T00:00:00Z'));
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     function ids() {
       expect(count()).toBe(true);
       const data = JSON.parse(request.mock.lastCall![1].body);
@@ -160,7 +241,7 @@ describe('opt-in page counts', () => {
     expect(ids()[0]).not.toBe(first[0]);
   });
   it('requires a resolved catalogue page for dynamic slugs', () => {
-    setPageCountPermission(true);
+    pvuv.setPageCountPermission(true);
     visit('https://' + host + '/en/guides/scopa-card-game-rules');
     expect(count()).toBe(false);
     vi.stubGlobal('document', {
