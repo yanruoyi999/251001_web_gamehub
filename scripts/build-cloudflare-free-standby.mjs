@@ -6,7 +6,7 @@ const application = '.next/server/app';
 const sourceAssets = '.open-next/assets';
 const output = '.open-next/free-standby-assets';
 const pageOutput = join(output, snapshot);
-const routes = [
+const pilotRoutes = [
   '/', '/en', '/games/2-player-unblocked', '/en/games/2-player-unblocked',
   '/en/games/pitty-pat', '/en/games/spend-bill-gates-money',
   '/en/guides/google-snake-mods', '/en/guides/best-free-iphone-games',
@@ -17,6 +17,33 @@ const routes = [
   '/guides/robby-cross-the-road-for-brainrot-guide', '/guides/stuttgarter-meaning',
   '/guides/word-chain-game-examples',
 ];
+const planFile = process.argv[2];
+const plan = planFile
+  ? JSON.parse(await readFile(planFile, 'utf8'))
+  : pilotRoutes.map(path => ({ path }));
+const publicOrigin = 'https://www.lumagamehub.com';
+const renderOrigin = 'http://127.0.0.1:3285';
+const knownRoutes = new Set();
+
+async function renderPage(route, locale) {
+  const internalPath = locale === 'zh' ? '/zh' + (route.pathname === '/' ? '' : route.pathname) : route.pathname;
+  const url = new URL(internalPath + route.search, renderOrigin);
+  const html = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  if (!html.ok || !html.headers.get('Content-Type')?.startsWith('text/html')) {
+    throw new Error(`HTML render returned ${html.status}`);
+  }
+  const content = await html.text();
+  url.searchParams.set('_rsc', 'standby');
+  const rsc = await fetch(url, {
+    headers: { RSC: '1' },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!rsc.ok || !rsc.headers.get('Content-Type')?.startsWith('text/x-component')) {
+    throw new Error(`RSC render returned ${rsc.status}`);
+  }
+  return [content, Buffer.from(await rsc.arrayBuffer())];
+}
 
 await access(join(sourceAssets, '_next/static'));
 await rm(output, { force: true, recursive: true });
@@ -32,26 +59,63 @@ await writeFile(join(output, '_headers'), headers.replaceAll(fullPreviewOrigin, 
 
 const pages = Object.create(null);
 const missing = [];
-for (const route of routes) {
-  const locale = route === '/en' || route.startsWith('/en/') ? 'en' : 'zh';
-  const source = join(application, locale === 'en' ? route : route === '/' ? 'zh' : 'zh' + route);
-  const inputs = [source + '.html', source + '.rsc'];
-  try {
-    await Promise.all(inputs.map(input => access(input)));
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    missing.push(route);
+const rendered = [];
+for (const row of plan) {
+  const { path, redirect } = row;
+  const route = new URL(path, publicOrigin);
+  route.searchParams.sort();
+  const key = route.pathname + route.search;
+  const isGameFilter = route.pathname === '/en/games' && /^\?categoryId=[0-9]+$/.test(route.search);
+  if (route.origin !== publicOrigin || route.hash || key !== path || knownRoutes.has(key)
+      || !/^\/[a-z0-9/-]*$/.test(route.pathname) || (route.search && !isGameFilter)) {
+    throw new Error('Unexpected snapshot path ' + path);
+  }
+  knownRoutes.add(key);
+  if (redirect) {
+    if (![301, 308].includes(redirect.status) || !/^\/(en\/)?guides\/[a-z0-9-]+$/.test(redirect.location)) {
+      throw new Error('Unexpected standby redirect at ' + path);
+    }
+    pages[key] = { redirect };
     continue;
   }
+  const locale = route.pathname === '/en' || route.pathname.startsWith('/en/') ? 'en' : 'zh';
+  const source = join(application, locale === 'en' ? route.pathname : route.pathname === '/' ? 'zh' : 'zh' + route.pathname);
+  const inputs = [source + '.html', source + '.rsc'];
+  let html;
+  let flight;
+  try {
+    if (route.search) throw Object.assign(new Error('Query requires a separate render'), { code: 'ENOENT' });
+    [html, flight] = await Promise.all([readFile(inputs[0], 'utf8'), readFile(inputs[1])]);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    if (!planFile) {
+      missing.push({ path, reason: 'Missing build files' });
+      continue;
+    }
+    try {
+      [html, flight] = await renderPage(route, locale);
+      rendered.push(path);
+    } catch (failure) {
+      missing.push({ path, reason: failure.message });
+      continue;
+    }
+  }
 
-  const html = await readFile(inputs[0], 'utf8');
-  if (!html.includes('rel="canonical"') || !html.includes('https://www.lumagamehub.com')) {
-    throw new Error('Expected production canonical on ' + route);
+  const canonical = publicOrigin + (route.pathname === '/' ? '' : route.pathname);
+  if (!html.includes(`rel="canonical" href="${canonical}"`) || flight.length === 0) {
+    missing.push({ path, reason: 'Canonical or RSC payload verification failed' });
+    continue;
   }
   const file = String(Object.keys(pages).length);
-  await copyFile(inputs[0], join(pageOutput, file + '.html'));
-  await copyFile(inputs[1], join(pageOutput, file + '.rsc'));
-  pages[route] = { file, locale };
+  await writeFile(join(pageOutput, file + '.html'), html);
+  await writeFile(join(pageOutput, file + '.rsc'), flight);
+  pages[key] = { file, locale };
+}
+for (const { redirect } of Object.values(pages)) {
+  if (redirect && !pages[redirect.location]?.file) {
+    missing.push({ path: redirect.location, reason: 'Missing redirect destination' });
+  }
 }
 await writeFile('.open-next/free-standby-pages.json', JSON.stringify(pages, null, 2) + '\n');
-console.log(JSON.stringify({ pages: Object.keys(pages), missing }, null, 2));
+console.log(JSON.stringify({ pages: Object.keys(pages), rendered, missing }, null, 2));
+if (planFile && missing.length > 0) process.exitCode = 1;

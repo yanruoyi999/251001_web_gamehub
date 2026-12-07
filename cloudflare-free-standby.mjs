@@ -50,11 +50,17 @@ export default {
       return reply(request, 'Unknown preview path', 404);
     }
 
-    const page = Object.hasOwn(pages, pathname) ? pages[pathname] : null;
     const rsc = request.headers.get('RSC') === '1';
-    const dataQuery = rsc && searchParams.size === 1 && searchParams.has('_rsc');
-    if (!page || (searchParams.size > 0 && !dataQuery)) {
+    if (rsc) searchParams.delete('_rsc');
+    searchParams.sort();
+    const query = searchParams.toString();
+    const route = query ? pathname + '?' + query : pathname;
+    const page = Object.hasOwn(pages, route) ? pages[route] : null;
+    if (!page) {
       return reply(request, 'This route is unavailable in the static standby preview.', 503);
+    }
+    if (page.redirect) {
+      return reply(request, null, page.redirect.status, { Location: page.redirect.location });
     }
 
     return serveAsset(request, env, snapshot + page.file + (rsc ? '.rsc' : '.html'), {
