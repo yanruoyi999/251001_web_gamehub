@@ -18,6 +18,7 @@ if (!/^[a-f0-9]{40}$/.test(sha ?? '') || !/^[a-f0-9]{32}$/.test(account ?? '') |
 }
 const uuid = /^[a-f0-9-]{36}$/i;
 const api = `https://api.cloudflare.com/client/v4/accounts/${account}/workers/scripts/${worker}`;
+const previewAuthorization = staging ? `Basic ${Buffer.from(`luma:${password}`).toString('base64')}` : null;
 
 function wrangler(args) {
   const output = execFileSync('pnpm', ['exec', 'wrangler', ...args, ...config], {
@@ -67,7 +68,7 @@ async function site(path, authorize = staging) {
     headers: {
       'Cache-Control': 'no-cache',
       DNT: '1',
-      ...(authorize ? { Authorization: `Basic ${Buffer.from(`luma:${password}`).toString('base64')}` } : {}),
+      ...(authorize ? { Authorization: previewAuthorization } : {}),
     },
   });
 }
@@ -97,11 +98,20 @@ async function verifyStagingGame() {
   const origin = `https://${host}`;
   const browser = await webkit.launch();
   try {
-    const context = await browser.newContext({ httpCredentials: { username: 'luma', password, origin } });
-    await context.route(url => url.origin !== origin, route => route.abort());
+    const context = await browser.newContext();
+    await context.route('**/*', route => {
+      const request = route.request();
+      if (new URL(request.url()).origin !== origin) return route.abort();
+      return route.continue({ headers: { ...request.headers(), authorization: previewAuthorization } });
+    });
     const page = await context.newPage();
-    await page.goto(`${origin}/en/games/2-player-unblocked`, { waitUntil: 'domcontentloaded', timeout: 25000 });
-    await page.locator('[data-two-player-start]').click({ timeout: 15000 });
+    const response = await page.goto(`${origin}/en/games/2-player-unblocked`, {
+      waitUntil: 'domcontentloaded', timeout: 25000,
+    });
+    console.log(`Staging WebKit game page returned ${response?.status() ?? 'no response'}`);
+    if (!response?.ok()) throw new Error('Could not open the protected game page');
+    const start = page.locator('[data-two-player-start]');
+    await start.click({ timeout: 15000 });
     const frame = page.frameLocator('iframe[data-two-player-runtime="classic-pong-duel"]');
     await frame.locator('#board').waitFor({ state: 'visible', timeout: 15000 });
     console.log('Staging WebKit loaded the production Pong game runtime');
