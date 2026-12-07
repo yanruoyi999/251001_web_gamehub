@@ -1,4 +1,5 @@
 export const standbyHost = 'luma-free-standby-20261207.yanruoyi999.workers.dev';
+export const hybridHost = 'luma-hybrid-standby-20261207.yanruoyi999.workers.dev';
 export const snapshot = '/_standby-snapshot/';
 export const assetDirectories = [
   '_next/static', 'game-covers', 'game-screenshots', 'games-runtime',

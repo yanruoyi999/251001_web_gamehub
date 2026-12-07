@@ -1,10 +1,12 @@
 import { access, copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { assetDirectories, rootAssets, snapshot, standbyHost } from '../cloudflare-free-standby-routes.mjs';
+import { assetDirectories, hybridHost, rootAssets, snapshot, standbyHost } from '../cloudflare-free-standby-routes.mjs';
 
 const application = '.next/server/app';
 const sourceAssets = '.open-next/assets';
-const output = '.open-next/free-standby-assets';
+const [, , modeOrPlan, hybridPlan] = process.argv;
+const hybrid = modeOrPlan === '--hybrid';
+const output = hybrid ? '.open-next/hybrid-standby-assets' : '.open-next/free-standby-assets';
 const pageOutput = join(output, snapshot);
 const pilotRoutes = [
   '/', '/en', '/games/2-player-unblocked', '/en/games/2-player-unblocked',
@@ -17,7 +19,8 @@ const pilotRoutes = [
   '/guides/robby-cross-the-road-for-brainrot-guide', '/guides/stuttgarter-meaning',
   '/guides/word-chain-game-examples',
 ];
-const planFile = process.argv[2];
+const planFile = hybrid ? hybridPlan : modeOrPlan;
+if (hybrid && !planFile) throw new Error('Pass the route plan after --hybrid');
 const plan = planFile
   ? JSON.parse(await readFile(planFile, 'utf8'))
   : pilotRoutes.map(path => ({ path }));
@@ -51,11 +54,13 @@ await mkdir(pageOutput, { recursive: true });
 for (const name of [...assetDirectories, ...rootAssets]) {
   await cp(join(sourceAssets, name), join(output, name), { recursive: true });
 }
+if (hybrid) await cp(join(sourceAssets, 'BUILD_ID'), join(output, 'BUILD_ID'));
 
 const headers = await readFile(join(sourceAssets, '_headers'), 'utf8');
 const fullPreviewOrigin = 'https://luma-opennext-standby-20261207.yanruoyi999.workers.dev';
 if (!headers.includes(fullPreviewOrigin)) throw new Error('Generate the source preview headers before exporting');
-await writeFile(join(output, '_headers'), headers.replaceAll(fullPreviewOrigin, 'https://' + standbyHost));
+const host = hybrid ? hybridHost : standbyHost;
+await writeFile(join(output, '_headers'), headers.replaceAll(fullPreviewOrigin, 'https://' + host));
 
 const pages = Object.create(null);
 const missing = [];

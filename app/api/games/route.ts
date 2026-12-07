@@ -7,8 +7,8 @@ import {
 } from '@/lib/db/connection-policy';
 import { listFallbackGames } from '@/lib/games/fallback-list';
 import { getClientIp } from '@/lib/http/client-ip';
-import { sanitizeSearchQuery, validatePagination } from '@/lib/utils/validation';
-import type { CreateGameInput, ListGamesOptions } from '@/services/game.service';
+import { parseCatalogueRequest } from '@/lib/games/catalogue-request';
+import type { CreateGameInput } from '@/services/game.service';
 import { isLocalCatalogueMode } from '@/lib/games/catalog-mode';
 
 const DEFAULT_GAME_LIST_BACKEND_TIMEOUT_MS = 2500;
@@ -43,36 +43,6 @@ function shouldUsePublicCatalogueFallback() {
   );
 }
 
-function parseIntegerParam(value: string | null) {
-  if (!value) return undefined;
-  const parsed = Number(value);
-  return Number.isInteger(parsed) ? parsed : undefined;
-}
-
-function parseSortBy(value: string | null): ListGamesOptions['sortBy'] {
-  if (!value) return undefined;
-  return ['publishedAt', 'playCount', 'averageRating', 'title'].includes(value)
-    ? (value as ListGamesOptions['sortBy'])
-    : undefined;
-}
-
-function parseSortOrder(value: string | null): ListGamesOptions['sortOrder'] {
-  return value === 'asc' || value === 'desc' ? value : undefined;
-}
-
-function parseStatus(value: string | null): ListGamesOptions['status'] {
-  if (!value) return undefined;
-  return ['active', 'inactive', 'pending', 'all'].includes(value)
-    ? (value as ListGamesOptions['status'])
-    : undefined;
-}
-
-function parseBoolean(value: string | null) {
-  if (value === 'true') return true;
-  if (value === 'false') return false;
-  return undefined;
-}
-
 function localCatalogueResponse() {
   return NextResponse.json({ error: 'Not found' }, { status: 404 });
 }
@@ -90,30 +60,7 @@ function positiveIntegerArray(value: unknown): number[] | undefined {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const { page, limit } = validatePagination(
-    parseIntegerParam(searchParams.get('page')),
-    parseIntegerParam(searchParams.get('limit')),
-  );
-  const isAdmin = isAdminRequestAuthenticated(request);
-  const requestedStatus = parseStatus(searchParams.get('status'));
-
-  const listOptions: ListGamesOptions = {
-    page,
-    limit,
-    // Unauthenticated callers must never enumerate pending or archived content.
-    status: isAdmin ? requestedStatus : 'active',
-    publicCatalogue: !isAdmin,
-    categoryId: parseIntegerParam(searchParams.get('categoryId')),
-    tagId: parseIntegerParam(searchParams.get('tagId')),
-    search: sanitizeSearchQuery(searchParams.get('search') ?? '') || undefined,
-    sortBy: parseSortBy(searchParams.get('sortBy')),
-    sortOrder: parseSortOrder(searchParams.get('sortOrder')),
-    featured: parseBoolean(searchParams.get('featured')),
-    isNew: parseBoolean(searchParams.get('isNew')),
-    isHot: parseBoolean(searchParams.get('isHot')),
-    onlyFavorites: searchParams.get('favoritesOnly') === 'true',
-    favoriteGameIds: [],
-  };
+  const listOptions = parseCatalogueRequest(searchParams, isAdminRequestAuthenticated(request));
 
   if (shouldUsePublicCatalogueFallback()) {
     const localCatalogueMode = isLocalCatalogueMode();

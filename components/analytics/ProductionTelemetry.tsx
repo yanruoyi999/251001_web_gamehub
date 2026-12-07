@@ -11,6 +11,7 @@ import { GA_READY_EVENT, GA_TRACKING_ID } from '@/lib/gtag';
 
 const subscribeToHostname = () => () => undefined;
 const getServerTelemetryEnabled = () => false;
+const enableVercelTelemetry = process.env.NEXT_PUBLIC_LUMA_HOST_PLATFORM !== 'cloudflare';
 
 function getBrowserTelemetryEnabled() {
   return (
@@ -50,8 +51,12 @@ export function ProductionTelemetry() {
           </Suspense>
         </>
       ) : null}
-      <Analytics />
-      <SpeedInsights />
+      {enableVercelTelemetry ? (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      ) : null}
     </>
   );
 }
