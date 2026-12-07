@@ -5,6 +5,7 @@ import { GET as search } from '@/app/api/search/route';
 import { GET as saved } from '@/app/api/games/saved/route';
 import { serveLocalCatalogueApi } from '@/lib/games/local-catalogue-http';
 import { gamesPageRequest, parseGamesPageFilters } from '@/lib/games/games-page-filters';
+import { snapshotQuery } from '../cloudflare-free-standby-routes.mjs';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -42,4 +43,10 @@ it('keeps the catalogue HTML filter semantics when requesting the same results a
 it('uses the prerendered first page for default and unsupported filters', () => {
   const filters = parseGamesPageFilters(new URLSearchParams('page=-1&categoryId=0&featured=false&sortBy=title'), false);
   expect(gamesPageRequest(filters)).toBeNull();
+});
+
+it('ignores attribution for snapshot lookup and retains it in the incoming URL', () => {
+  const query = new URLSearchParams('utm_source=example&categoryId=7&gclid=value');
+  expect(snapshotQuery(query)).toBe('categoryId=7');
+  expect(query.get('utm_source')).toBe('example');
 });

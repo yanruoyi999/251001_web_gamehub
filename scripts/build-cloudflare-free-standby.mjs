@@ -139,11 +139,15 @@ for (const { redirect } of Object.values(pages)) {
     missing.push({ path: redirect.location, reason: 'Missing redirect destination' });
   }
 }
-await writeFile('.open-next/free-standby-pages.json', JSON.stringify(pages, null, 2) + '\n');
 if (production) {
   for (const route of ['/games', '/en/games', '/search', '/en/search']) {
     if (!pages[route]?.edgeBrowse) missing.push({ path: route, reason: 'Static browse build missing' });
   }
 }
 console.log(JSON.stringify({ pages: Object.keys(pages), rendered, missing }, null, 2));
-if (planFile && missing.length > 0) process.exitCode = 1;
+if (planFile && missing.length > 0) {
+  process.exitCode = 1;
+} else {
+  await writeFile(join(output, '.assetsignore'), '/_standby-snapshot/manifest.json\n');
+  await writeFile(join(pageOutput, 'manifest.json'), JSON.stringify(pages, null, 2) + '\n');
+}

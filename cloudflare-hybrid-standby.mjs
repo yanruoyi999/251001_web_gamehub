@@ -1,6 +1,7 @@
 import openNextWorker from './.open-next/worker.js';
 import { accessError, protectedResponse } from './cloudflare-preview-access.mjs';
-import { serveSnapshot } from './cloudflare-free-standby.mjs';
+import { serveSnapshot } from './cloudflare-snapshot.mjs';
+import pages from './.open-next/hybrid-standby-assets/_standby-snapshot/manifest.json';
 import { hybridHost } from './cloudflare-free-standby-routes.mjs';
 import { serveLocalCatalogueApi } from './lib/games/local-catalogue-http';
 
@@ -13,7 +14,7 @@ export default {
     const blocked = accessError(request, env, true, hybridHost);
     if (blocked) return blocked;
 
-    const staticResponse = await serveSnapshot(request, env);
+    const staticResponse = await serveSnapshot(request, env, pages);
     if (staticResponse) return staticResponse;
 
     if (env.GAME_CATALOG_MODE === 'local') {
