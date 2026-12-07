@@ -21,5 +21,27 @@
     "EDGE_BROWSE_SHELL": "1"
   },
   "observability": { "enabled": true, "head_sampling_rate": 0.1 },
-  "dev": { "ip": "127.0.0.1", "port": 3292 }
+  "dev": { "ip": "127.0.0.1", "port": 3292 },
+  "env": {
+    "ci": {
+      "name": "luma-ci-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "assets": {
+        "directory": ".open-next/production-candidate-assets",
+        "binding": "ASSETS",
+        "html_handling": "none",
+        "run_worker_first": true
+      },
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "luma-ci-staging" }
+      ],
+      "vars": {
+        "GAME_CATALOG_MODE": "local",
+        "CACHE_MODE": "local",
+        "EDGE_BROWSE_SHELL": "1",
+        "LUMA_CI_PREVIEW_HOST": "luma-ci-staging.yanruoyi999.workers.dev"
+      }
+    }
+  }
 }

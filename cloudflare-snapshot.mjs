@@ -15,7 +15,7 @@ async function serveAsset(request, env, finish, pathname, pageHeaders) {
   return finish(new Response(response.body, { status: response.status, headers }));
 }
 
-export function serveSnapshot(request, env, pages, { preview = true } = {}) {
+export function serveSnapshot(request, env, pages, { preview = true, hasSitemap = !preview } = {}) {
   const finish = response => preview ? protectedResponse(response, 'static-standby', request) : response;
   const reply = (body, status, headers) => finish(
     new Response(request.method === 'HEAD' ? null : body, { status, headers }),
@@ -24,7 +24,7 @@ export function serveSnapshot(request, env, pages, { preview = true } = {}) {
   if (preview && pathname === '/robots.txt') {
     return reply('User-agent: *\nDisallow: /\n', 200, { 'Content-Type': 'text/plain' });
   }
-  if (!preview && (pathname === '/robots.txt' || pathname === '/sitemap.xml')) {
+  if ((!preview && pathname === '/robots.txt') || (hasSitemap && pathname === '/sitemap.xml')) {
     const type = pathname === '/robots.txt' ? 'text/plain; charset=utf-8' : 'application/xml; charset=utf-8';
     return serveAsset(request, env, finish, pathname, { 'Content-Type': type });
   }

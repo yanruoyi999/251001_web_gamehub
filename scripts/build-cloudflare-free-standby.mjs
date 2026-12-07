@@ -28,12 +28,12 @@ const plan = planFile
   ? JSON.parse(await readFile(planFile, 'utf8'))
   : pilotRoutes.map(path => ({ path }));
 const publicOrigin = 'https://www.lumagamehub.com';
-const renderOrigin = 'http://127.0.0.1:3285';
+const renderOrigin = process.env.LUMA_RELEASE_RENDER_ORIGIN ?? 'http://127.0.0.1:3285';
 const knownRoutes = new Set();
 
 async function renderPage(route, locale) {
-  const internalPath = locale === 'zh' ? '/zh' + (route.pathname === '/' ? '' : route.pathname) : route.pathname;
-  const url = new URL(internalPath + route.search, renderOrigin);
+  const renderPath = locale === 'zh' ? '/zh' + (route.pathname === '/' ? '' : route.pathname) : route.pathname;
+  const url = new URL(renderPath + route.search, renderOrigin);
   const html = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
   if (!html.ok || !html.headers.get('Content-Type')?.startsWith('text/html')) {
     throw new Error(`HTML render returned ${html.status}`);
@@ -61,7 +61,7 @@ if (hybrid || production) await cp(join(sourceAssets, 'BUILD_ID'), join(output, 
 
 const headers = await readFile(join(sourceAssets, '_headers'), 'utf8');
 const fullPreviewOrigin = 'https://luma-opennext-standby-20261207.yanruoyi999.workers.dev';
-if (!headers.includes(fullPreviewOrigin)) throw new Error('Generate the source preview headers before exporting');
+if (!production && !headers.includes(fullPreviewOrigin)) throw new Error('Generate the source preview headers before exporting');
 const host = hybrid ? hybridHost : standbyHost;
 const targetHeaders = production
   ? headers.replaceAll(' ' + fullPreviewOrigin, '')
