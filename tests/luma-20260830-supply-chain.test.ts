@@ -90,7 +90,7 @@ describe('Luma 2026-08-30 governed supply chain', () => {
 
   it('links the four experiments from the required existing discovery surfaces', () => {
     const gamesHub = readFileSync(
-      path.join(process.cwd(), 'app/[locale]/games/page.tsx'),
+      path.join(process.cwd(), 'components/game/games-catalogue.tsx'),
       'utf8',
     );
     const keyboardGuide = readFileSync(

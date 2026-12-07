@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { GET } from '@/app/api/pvuv-default/route';
+import { cloudflarePvuvDefaultResponse } from '@/lib/analytics/pvuv-default';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -26,6 +27,20 @@ it.each([
     await expect(response.json()).resolves.toEqual({ enabled });
   }
 );
+
+it.each([
+  { country: 'US', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: undefined, production: true, path: 'www.lumagamehub.com', enabled: false },
+  { country: 'US', production: false, path: 'www.lumagamehub.com', enabled: false },
+  { country: 'US', production: true, path: 'luma-test.workers.dev', enabled: false },
+])('uses trusted Cloudflare geography for $path / $country', async ({ country, production, path, enabled }) => {
+  const request = Object.assign(new Request(`https://${path}/api/pvuv-default`, {
+    headers: { 'cf-ipcountry': 'US', 'x-vercel-ip-country': 'US' },
+  }), { cf: { country } });
+  const response = cloudflarePvuvDefaultResponse(request, production);
+  expect(response.headers.get('cache-control')).toBe('private, no-store');
+  await expect(response.json()).resolves.toEqual({ enabled });
+});
 
 it.each([
   ['luma-deploy.vercel.app', {}],

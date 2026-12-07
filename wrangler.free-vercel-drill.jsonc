@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "luma-free-standby-20261207",
+  "main": "cloudflare-vercel-drill-worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "LUMA_DRILL_HOST": "luma-free-standby-20261207.yanruoyi999.workers.dev"
+  },
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+}

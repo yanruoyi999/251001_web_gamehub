@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const sitemapPath = path.join(process.cwd(), 'app/sitemap.ts');
-const gamesPagePath = path.join(process.cwd(), 'app/[locale]/games/page.tsx');
+const gamesPagePath = path.join(process.cwd(), 'components/game/games-catalogue.tsx');
 const targetPath = '/games/spend-bill-gates-money';
 
 describe('Spend Bill Gates Money discovery', () => {
@@ -19,7 +19,7 @@ describe('Spend Bill Gates Money discovery', () => {
       'const { games, total, totalPages, page: currentPage } = list;',
     );
     const originalCardIndex = source.indexOf('Luma Original');
-    const catalogueGridIndex = source.indexOf('{games.length === 0 ?');
+    const catalogueGridIndex = source.indexOf(': games.length === 0 ?');
 
     expect(source).toContain('Luma 原创互动游戏');
     expect(source).toContain(

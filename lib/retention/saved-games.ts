@@ -2,6 +2,9 @@ import { getMockGameBySlug } from '@/lib/mock-games';
 import { DAILY_RECOMMENDATION_POOL } from '@/lib/retention/daily-recommendation';
 import { getLegacyGameDisposition } from '@/lib/games/quality-policy';
 
+const MAX_SAVED_SLUGS = 50;
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export interface SavedGameSummary {
   id: number;
   slug: string;
@@ -48,4 +51,13 @@ export function getSavedGameSummaries(slugs: readonly string[]) {
     .filter((slug, index, values) => values.indexOf(slug) === index)
     .map(slug => fromRecommendation(slug) ?? fromMockGame(slug))
     .filter((game): game is SavedGameSummary => Boolean(game));
+}
+
+export function getRequestedSavedGameSummaries(value: string | null) {
+  const slugs = (value ?? '')
+    .split(',')
+    .map(slug => slug.trim().toLowerCase())
+    .filter(slug => SLUG_PATTERN.test(slug))
+    .slice(0, MAX_SAVED_SLUGS);
+  return getSavedGameSummaries(slugs);
 }

@@ -45,3 +45,7 @@ next-env.d.ts
 .claude
 *.swp
 *.swo
+
+# Cloudflare local preview output
+/.open-next/
+/.wrangler/

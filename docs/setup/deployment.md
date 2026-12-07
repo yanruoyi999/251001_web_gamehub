@@ -57,3 +57,11 @@
 - 定期 `pnpm update --interactive` 检查依赖。
 - 结合 Roadmap，逐步完善端到端测试、负载监控与自动化备份。
 - 管理员密码建议使用 16 位以上随机字符串，并通过 1Password 等管理。
+
+## Cloudflare Workers production releases
+
+GitHub Actions builds the Cloudflare package from the current commit and regenerates the sitemap and page snapshots. A push to `codex/luma-cloudflare-ci` deploys to the password-protected `luma-ci-staging` Worker. A push to `main` deploys to `luma-production-candidate` after the existing CI and Cloudflare package checks pass. Pull requests build the Cloudflare package for review.
+
+The `cloudflare-production` and `cloudflare-staging` GitHub environments limit deployments to their respective branches, with an `Individual Workers Editor` token scoped to each Worker. The `CLOUDFLARE_ACCOUNT_ID`, `LUMA_GA4_ID`, `LUMA_CLARITY_ID`, and `LUMA_TYPEFORM_ID` repository variables supply the account and public build settings. The staging password lives in the staging environment secret.
+
+The release records the previous and new version IDs, then verifies the exact commit at `https://www.lumagamehub.com/.well-known/luma-release` for production. Version promotion preserves the existing routes and their Vercel fallback. `vercel.json` disables Git-triggered Vercel deployments on `main` while retaining PR previews and the existing fallback origin. The old Worker version can be restored from Cloudflare Deployments. To switch both hosts back to Vercel, remove their Worker route bindings in Cloudflare and verify the original Vercel origin is serving again.

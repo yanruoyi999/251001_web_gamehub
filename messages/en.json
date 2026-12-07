@@ -79,6 +79,8 @@
     }
   },
   "Games": {
+    "loading": "Loading games…",
+    "loadError": "Games could not load. Refresh the page to try again.",
     "title": "All Browser Games",
     "desc": "Browse the Luma Game Hub catalogue by keyword, category, tag, freshness, popularity, and rating.",
     "backToHome": "Back to Home",
@@ -131,6 +133,8 @@
     }
   },
   "Search": {
+    "loading": "Searching…",
+    "loadError": "Search results could not load. Refresh the page to try again.",
     "title": "Search Games",
     "subtitle": "Find browser games by title, genre, or play style.",
     "summary": {

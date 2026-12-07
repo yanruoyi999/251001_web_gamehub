@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - master
+      - codex/luma-cloudflare-ci
   pull_request:
 
 permissions:
@@ -156,3 +157,85 @@ jobs:
             runtime-quality-output.txt
             next-start.log
             /tmp/page-runtime-sampling.md
+
+  cloudflare-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GAME_CATALOG_MODE: local
+      CACHE_MODE: local
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_LUMA_HOST_PLATFORM: cloudflare
+      NEXT_PUBLIC_LUMA_EDGE_BROWSE: '1'
+      NEXT_PUBLIC_GA_ID: ${{ vars.LUMA_GA4_ID }}
+      NEXT_PUBLIC_GAMEHUB_CLARITY_PROJECT_ID: ${{ vars.LUMA_CLARITY_ID }}
+      NEXT_PUBLIC_GAMEHUB_TYPEFORM_FORM_ID: ${{ vars.LUMA_TYPEFORM_ID }}
+      LUMA_CI_RELEASE: ${{ github.ref_name == 'codex/luma-cloudflare-ci' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the Cloudflare Worker and snapshots
+        run: |
+          test -n "$NEXT_PUBLIC_GA_ID"
+          test -n "$NEXT_PUBLIC_GAMEHUB_CLARITY_PROJECT_ID"
+          test -n "$NEXT_PUBLIC_GAMEHUB_TYPEFORM_FORM_ID"
+          pnpm build:cloudflare-local
+          node scripts/build-cloudflare-release.mjs
+      - name: Verify the deployable bundle
+        run: pnpm exec wrangler versions upload --config wrangler.production-candidate.jsonc --minify --upload-source-maps=false --dry-run
+      - name: Save the exact build for deployment
+        if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'codex/luma-cloudflare-ci')
+        run: tar -czf "$RUNNER_TEMP/luma-worker.tar.gz" --exclude=.open-next/assets .open-next
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'codex/luma-cloudflare-ci')
+        with:
+          name: luma-worker-${{ github.sha }}
+          path: ${{ runner.temp }}/luma-worker.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  cloudflare-deploy:
+    needs: [build, cloudflare-build]
+    if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'codex/luma-cloudflare-ci')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ${{ github.ref_name == 'main' && 'cloudflare-production' || 'cloudflare-staging' }}
+    concurrency:
+      group: luma-cloudflare-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install WebKit for the staging gameplay check
+        if: github.ref_name == 'codex/luma-cloudflare-ci'
+        run: pnpm exec playwright install --with-deps webkit
+      - uses: actions/download-artifact@v4
+        with:
+          name: luma-worker-${{ github.sha }}
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/luma-worker.tar.gz"
+      - name: Deploy and verify the exact commit
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          LUMA_PREVIEW_PASSWORD: ${{ secrets.LUMA_PREVIEW_PASSWORD }}
+          RELEASE_TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+        run: node scripts/deploy-cloudflare-release.mjs "$RELEASE_TARGET"
