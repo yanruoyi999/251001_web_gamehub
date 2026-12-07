@@ -20,9 +20,9 @@ export function protectedResponse(response, mode, request) {
   return new Response(response.body, { status: response.status, headers });
 }
 
-export function accessError(request, env, allowLocal = false) {
+export function accessError(request, env, allowLocal = false, expectedHost = previewHost) {
   const { hostname } = new URL(request.url);
-  if (hostname !== previewHost && !(allowLocal && hostname === '127.0.0.1')) {
+  if (hostname !== expectedHost && !(allowLocal && hostname === '127.0.0.1')) {
     return protectedResponse(new Response('Unknown preview host', { status: 404 }), 'guard', request);
   }
   if (!isAuthorized(request, env.LUMA_PREVIEW_PASSWORD)) {

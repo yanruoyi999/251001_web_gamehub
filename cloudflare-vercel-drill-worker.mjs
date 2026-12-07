@@ -17,7 +17,7 @@ function vercelRequest(request) {
 
 export default {
   async fetch(request, env) {
-    const blocked = accessError(request, env);
+    const blocked = accessError(request, env, false, env.LUMA_DRILL_HOST);
     if (blocked) return blocked;
     const response = await fetch(vercelRequest(request), { cf: { cacheTtl: 0 } });
     return protectedResponse(response, 'vercel-drill-origin', request);
