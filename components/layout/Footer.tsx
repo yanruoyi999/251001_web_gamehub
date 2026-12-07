@@ -23,6 +23,10 @@ export function Footer({ locale }: FooterProps) {
       href: localizedPath('/privacy'),
       label: isZh ? '隐私与 Cookie' : 'Privacy & Cookies',
     },
+    {
+      href: localizedPath('/terms'),
+      label: isZh ? '使用条款与版权' : 'Terms & Content Rights',
+    },
   ];
 
   return (

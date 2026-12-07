@@ -42,6 +42,13 @@ describe('player-facing trust surfaces', () => {
     }
   });
 
+  it('gives readers the advertising privacy references and the existing page-count choice', () => {
+    const privacy = read('app/[locale]/privacy/page.tsx');
+    expect(privacy).toContain('https://policies.google.com/technologies/partner-sites');
+    expect(privacy).toContain('https://myadcenter.google.com/');
+    expect(privacy).toContain('PageCountPreference');
+  });
+
   it('uses first-party trust and support links in the footer', () => {
     const footer = read('components/layout/Footer.tsx');
 
@@ -51,6 +58,7 @@ describe('player-facing trust surfaces', () => {
     expect(footer).toContain("localizedPath('/about')");
     expect(footer).toContain("localizedPath('/contact')");
     expect(footer).toContain("localizedPath('/privacy')");
+    expect(footer).toContain("localizedPath('/terms')");
     expect(footer).toContain('Report a game or request removal');
   });
 });

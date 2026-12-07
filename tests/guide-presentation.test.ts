@@ -31,11 +31,11 @@ describe('guide presentation', () => {
 
     expect(page?.locales.en.quickAnswerLink).toMatchObject({
       href: 'https://googlesnakemods.com/',
-      label: 'Open Google Snake Mods',
+      label: 'Open the DarkSnakeGang community mod site',
     });
     expect(page?.locales.zh.quickAnswerLink).toMatchObject({
       href: 'https://googlesnakemods.com/',
-      label: '打开维护中的 Google Snake Mods 网页版',
+      label: '打开 DarkSnakeGang 社区模组网页',
     });
     expect(page?.locales.en.externalLinks?.map((link) => link.href)).not.toContain(
       'https://googlesnakemods.com/',

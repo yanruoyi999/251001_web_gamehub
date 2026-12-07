@@ -355,13 +355,13 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       'mobile friendly puzzle games',
       'touch friendly free games',
     ],
-    updatedAt: '2026-09-16T23:45:33Z',
+    updatedAt: '2026-12-07T00:00:00Z',
     relatedSlugs: ['best-browser-games-5-minute-break', 'games-to-play-when-bored', 'free-games-no-ads', 'drive-mad-level-tips'],
     locales: {
       en: {
         metaTitle: 'Best Free iPhone Games No Download | Safari Browser Picks',
         metaDescription:
-          'Best free iPhone games you can try in Safari or Chrome with no App Store download: tap controls, portrait fit, short sessions, and safe browser picks.',
+          'Play a free drawing game in your iPhone browser, check the Safari controls and local scores, or read four other games’ controls and strategies.',
         heading: 'Best Free iPhone Games With No Download',
         subheading: 'Play a drawing game in your browser, or read the controls and strategies for four other games.',
         quickPicks: [
@@ -379,7 +379,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         overview: [
           'This guide covers browser-play options, not an App Store ranking. Start with a short round and check the controls on your own device before relying on a game for a longer session.',
-          'The drawing game includes notes on the controls and local saving. The four gameplay guides below explain how their games work.',
+          'The drawing game includes notes on controls and local saving. The four gameplay guides below explain the controls and show where to start reading. Their card art illustrates game themes.',
         ],
         sections: [
           {
@@ -469,16 +469,16 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             question: 'Are these games also available on iPad?',
             answer:
-              'They can be opened in an iPad browser, but controls and layout still need to be checked on the live game.',
+              'On iPad, open Draw a Perfect Circle and try one round to check the canvas and score button. The four reading guides open as regular web pages.',
           },
         ],
-        ctaLabel: 'Play more mobile-friendly games',
+        ctaLabel: 'Browse the game catalogue',
         ctaDescription: 'Open the catalogue and test controls, orientation, and saving behavior on your own device.',
       },
       zh: {
         metaTitle: 'Best Free iPhone Games No Download | Safari 直接玩',
         metaDescription:
-          '精选无需下载的免费 iPhone 浏览器游戏,可在 Safari 或 Chrome 中试玩。对比触控、竖屏适配、短局体验和安全候选。',
+          '在 iPhone 浏览器里免费画圆，查看 Safari 触控和本地分数说明，或阅读另外四款游戏的操作和玩法攻略。',
         heading: 'Best Free iPhone Games: 无需下载的 Safari 小游戏',
         subheading: '直接在浏览器里画圆，或看另外四款游戏的操作和玩法攻略。',
         quickPicks: [
@@ -496,7 +496,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         overview: [
           '本页介绍浏览器试玩选项，不是 App Store 排名。先玩一小局，在自己的设备上确认操作，再决定是否继续。',
-          '画圆入口附有操作、存档和测试环境说明。下方四篇攻略介绍各款游戏的玩法。',
+          '画圆入口附有操作、存档和测试环境说明。下方四篇是玩法攻略，卡片是对应游戏主题的示意图。',
         ],
         sections: [
           {
@@ -583,10 +583,10 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
           {
             question: 'iPad 上体验如何？',
-            answer: '可以在 iPad 浏览器中打开，但仍需以实时游戏的布局和控制表现为准。',
+            answer: '在 iPad 上可以先打开画圆，试一局确认画布和计分按钮的布局。其余四篇是可在浏览器中阅读的攻略。',
           },
         ],
-        ctaLabel: '查看更多移动端友好游戏',
+        ctaLabel: '浏览完整游戏库',
         ctaDescription: '前往完整游戏库，并在自己的设备上检查操作、方向和存档行为。',
       },
     },
@@ -2316,8 +2316,8 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       'google snake game menu',
       'google snake unblocked',
     ],
-    updatedAt: '2026-09-15T00:00:00.000Z',
-    documentationCheckedAt: '2026-09-15',
+    updatedAt: '2026-12-07T00:00:00Z',
+    documentationCheckedAt: '2026-12-07',
     relatedSlugs: [
       'google-snake-level-editor',
       'best-browser-games-5-minute-break',
@@ -2339,7 +2339,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         sections: [
           {
             title: 'Google Snake Mods 2: Mod Menu, More Menu or Loader?',
-            body: 'Want the mod menu without installing a userscript? Start with the web version linked by DarkSnakeGang. Google hosts the standard game separately.',
+            body: 'This is an independent Luma Game Hub guide. DarkSnakeGang runs the community mod website, and Google hosts the standard Snake game separately. Start with the community web version if you want the mod menu in the browser.',
             bullets: [
               'Want the simplest current route: use the modded web version from the DarkSnakeGang project.',
               'Want mods inside the Google Search game: use the Google Snake Mod Loader userscript.',
@@ -2478,8 +2478,8 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         quickAnswerLink: {
           href: 'https://googlesnakemods.com/',
-          label: 'Open Google Snake Mods',
-          description: 'Opens the project-linked website in a new tab.',
+          label: 'Open the DarkSnakeGang community mod site',
+          description: 'Opens the community mod website in a new tab. Google’s standard game is linked separately.',
         },
         externalLinks: [
           {
@@ -2509,7 +2509,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         sections: [
           {
             title: '快速结论：用 Mod Menu 还是 Snake Mod Loader？',
-            body: '想直接打开模组菜单，不安装用户脚本？先用 DarkSnakeGang 项目链接的网页版。标准版可直接在 Google 打开。',
+            body: '这里是 Luma Game Hub 的独立攻略。DarkSnakeGang 运营社区模组网页，标准版由 Google 提供。想在浏览器里直接打开模组菜单，可先选社区网页版。',
             bullets: [
               '想要最简单的当前路径:用 DarkSnakeGang 项目的模组网页。',
               '想在 Google Search 的 Snake 游戏里加模组:用 Google Snake Mod Loader 用户脚本。',
@@ -2648,7 +2648,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         quickAnswerLink: {
           href: 'https://googlesnakemods.com/',
-          label: '打开维护中的 Google Snake Mods 网页版',
+          label: '打开 DarkSnakeGang 社区模组网页',
           description: '由维护者运行、内置模组面板的免下载网页版。',
         },
         externalLinks: [

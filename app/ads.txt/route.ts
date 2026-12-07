@@ -11,7 +11,7 @@ export function GET() {
   );
   const content = publisherId
     ? `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`
-    : '# Configure ADSENSE_PUBLISHER_ID after AdSense approval.\n';
+    : '# Google AdSense publisher ID is not configured for this site.\n';
 
   return new Response(content, {
     headers: {
