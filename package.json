@@ -10,6 +10,8 @@
     "dev": "next dev",
     "build": "next build && tsx scripts/verify-static-locale-html.ts",
     "start": "next start",
+    "build:cloudflare-local": "opennextjs-cloudflare build",
+    "preview:cloudflare-local": "NODE_ENV=production node cloudflare-preview-headers.cjs && opennextjs-cloudflare preview",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "format": "prettier --write .",
     "type-check": "tsc --noEmit --incremental false",
@@ -58,6 +60,7 @@
     "use-intl": "4.13.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
     "@playwright/test": "^1.55.1",
     "@types/node": "^20",
     "@types/react": "^19.2.0",
@@ -74,7 +77,8 @@
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.7.0",
     "typescript": "^5.4.0",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "4.171.0"
   },
   "pnpm": {
     "overrides": {

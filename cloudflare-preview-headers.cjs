@@ -1,0 +1,34 @@
+const { writeFile } = require('node:fs/promises');
+const path = require('node:path');
+const nextConfig = require('./next.config.js');
+
+function headerBlock(pattern, headers, replace = false) {
+  return [pattern, ...headers.flatMap(({ key, value }) => [
+    ...(replace ? [`  ! ${key}`] : []),
+    `  ${key}: ${value}`,
+  ])].join('\n');
+}
+
+async function writeStaticAssetHeaders() {
+  const rules = await nextConfig.headers();
+  const base = rules.find(({ source }) => source === '/(.*)');
+  const gameRuntime = rules.find(({ source }) => source === '/games-runtime/:path*');
+  if (!base || !gameRuntime) {
+    throw new Error('Expected the default and game runtime header rules in next.config.js');
+  }
+
+  const blocks = [
+    headerBlock('/*', base.headers),
+    headerBlock('/games-runtime/*', gameRuntime.headers, true),
+    ...rules.filter(({ source }) => source.startsWith('/og/'))
+      .map(({ source, headers }) => headerBlock(source, headers)),
+  ];
+  const destination = path.join(__dirname, '.open-next', 'assets', '_headers');
+  await writeFile(destination, `# Generated from next.config.js\n${blocks.join('\n\n')}\n`);
+  console.log(`Wrote ${blocks.length} static header rules`);
+}
+
+writeStaticAssetHeaders().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
