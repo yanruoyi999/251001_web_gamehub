@@ -462,9 +462,9 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
               'Most HTML5 games can open in either browser, but controls, audio prompts, and saved progress can differ. Test one short round before relying on a game for a longer session.',
           },
           {
-            question: 'Will the games remember my progress?',
+            question: 'Does Draw a Perfect Circle save my best score?',
             answer:
-              'Do not assume they will. Saving behavior varies by game and browser privacy settings. Test a short round first.',
+              'Draw a Perfect Circle saves your best score in this browser and shows it again after a refresh when browser storage is available. Clearing site data removes the score, and it does not carry over to another device.',
           },
           {
             question: 'Are these games also available on iPad?',
@@ -578,8 +578,8 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
               '多数 HTML5 游戏都可以打开,但触控、声音提示和存档行为可能不同。建议先玩一小局,确认自己的浏览器表现。',
           },
           {
-            question: '退出后下次还能接着玩吗？',
-            answer: '不要默认可以。存档由第三方游戏和浏览器隐私设置决定，建议先用一小局测试。',
+            question: '画圆会保存我的最高分吗？',
+            answer: '浏览器允许本地存储时，画圆会保存最高分，刷新后仍可查看。清除网站数据会删除最高分，换设备也不会同步。',
           },
           {
             question: 'iPad 上体验如何？',

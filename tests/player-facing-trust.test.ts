@@ -46,6 +46,8 @@ describe('player-facing trust surfaces', () => {
     const privacy = read('app/[locale]/privacy/page.tsx');
     expect(privacy).toContain('https://policies.google.com/technologies/partner-sites');
     expect(privacy).toContain('https://myadcenter.google.com/');
+    expect(privacy).toContain('prior visits to this site or other websites');
+    expect(privacy).toContain('先前访问本站或其他网站的记录');
     expect(privacy).toContain('PageCountPreference');
   });
 

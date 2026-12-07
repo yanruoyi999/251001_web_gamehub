@@ -45,6 +45,23 @@ describe('guide presentation', () => {
     expect(guidePageSource).toContain('https://www.google.com/fbx?fbx=snake_arcade');
   });
 
+  it('describes how the only playable iPhone guide entry saves its best score', () => {
+    const page = getSeoLandingPage('best-free-iphone-games');
+
+    expect(page?.locales.en.faqs).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        question: 'Does Draw a Perfect Circle save my best score?',
+        answer: expect.stringContaining('Clearing site data removes the score'),
+      }),
+    ]));
+    expect(page?.locales.zh.faqs).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        question: '画圆会保存我的最高分吗？',
+        answer: expect.stringContaining('清除网站数据会删除最高分'),
+      }),
+    ]));
+  });
+
   it('publishes three distinct source-checked Telemount images with a stable date', () => {
     const page = getSeoLandingPage('telemount-walkthrough');
     const screenshots = page?.locales.en.screenshots ?? [];

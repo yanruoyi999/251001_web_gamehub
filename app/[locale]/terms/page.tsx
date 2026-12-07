@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: TermsPageProps): Promise<Meta
   const locale = requestedLocale === 'zh' ? 'zh' : 'en';
 
   return {
-    title: locale === 'zh' ? '使用条款与内容权利 - Luma Game Hub' : 'Terms of Use and Content Rights - Luma Game Hub',
+    title: locale === 'zh' ? '使用条款与内容权利' : 'Terms of Use and Content Rights',
     description: locale === 'zh'
       ? '了解 Luma Game Hub 的原创内容、第三方链接、游戏投稿和版权反馈方式。'
       : 'Learn how Luma Game Hub handles original work, third-party links, game submissions, and rights reports.',

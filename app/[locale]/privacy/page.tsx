@@ -117,8 +117,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
           </p>
           <p className="mt-3 text-gray-700">
             {isZh
-              ? '您可以在 Google 的广告中心管理 Google 广告个性化。页面访问统计由本页上方的「可选页面访问统计」设置单独控制。'
-              : 'Manage Google ad personalization in My Ad Center. Page counts have their own setting under Optional page counts above.'}
+              ? '在允许个性化广告时，Google 和第三方广告供应商可根据您先前访问本站或其他网站的记录投放广告。您可以在 Google 广告中心关闭 Google 广告个性化。页面访问统计由本页上方的「可选页面访问统计」设置单独控制。'
+              : 'When ad personalization is allowed, Google and third-party ad vendors may serve ads based on your prior visits to this site or other websites. You can turn off Google ad personalization in My Ad Center. Page counts have their own setting under Optional page counts above.'}
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-6 text-sm text-gray-600">
             <li>
