@@ -44,7 +44,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
       <div className="prose prose-indigo max-w-none">
         <p className="text-sm text-gray-500">
-          {isZh ? '最后更新：2026年12月4日' : 'Last updated: December 4, 2026'}
+          {isZh ? '最后更新：2026年12月7日' : 'Last updated: December 7, 2026'}
         </p>
 
         <section className="mt-8 space-y-3" id="page-counts">
@@ -112,9 +112,26 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
           </p>
           <p className="mt-3 text-gray-700">
             {isZh
-              ? '如果 Luma Game Hub 启用 Google AdSense 或其他广告服务，广告合作伙伴可能使用 Cookie 或类似技术来投放、衡量和限制广告频次。广告不会被放在错误页、空内容页或会明显干扰游戏和导航的位置。'
-              : 'If Luma Game Hub enables Google AdSense or other advertising services, advertising partners may use cookies or similar technologies to serve, measure, and limit ad frequency. Ads should not be placed on error pages, empty-content pages, or positions that clearly interfere with gameplay or navigation.'}
+              ? 'Google AdSense 需要通过站点审核并完成适用的隐私配置才会启用。启用后，Google 和广告供应商可能使用 Cookie、Web 信标、IP 地址或其他标识符，在浏览器中存取信息，用于展示和衡量广告、限制频次及防止滥用。广告个性化会按照适用的同意要求和您的选择处理。'
+              : 'Google AdSense can be enabled after site approval and applicable privacy setup. When enabled, Google and ad vendors may use cookies, web beacons, IP addresses, or other identifiers to store or access information in your browser, serve and measure ads, limit their frequency, and prevent abuse. Personalized advertising is subject to applicable consent requirements and your choices.'}
           </p>
+          <p className="mt-3 text-gray-700">
+            {isZh
+              ? '在允许个性化广告时，Google 和第三方广告供应商可根据您先前访问本站或其他网站的记录投放广告。您可以在 Google 广告中心关闭 Google 广告个性化。页面访问统计由本页上方的「可选页面访问统计」设置单独控制。'
+              : 'When ad personalization is allowed, Google and third-party ad vendors may serve ads based on your prior visits to this site or other websites. You can turn off Google ad personalization in My Ad Center. Page counts have their own setting under Optional page counts above.'}
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm text-gray-600">
+            <li>
+              <a href="https://myadcenter.google.com/" className="text-indigo-600 underline">
+                {isZh ? 'Google 广告中心' : 'Google My Ad Center'}
+              </a>
+            </li>
+            <li>
+              <a href="https://policies.google.com/technologies/partner-sites" className="text-indigo-600 underline">
+                {isZh ? 'Google 如何使用合作网站的数据' : 'How Google uses data from partner sites'}
+              </a>
+            </li>
+          </ul>
           <p className="mt-3 text-sm text-gray-600">
             {isZh ? '了解更多：' : 'Learn more:'}{' '}
             <a
@@ -146,8 +163,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
             <li>
               <strong>Google AdSense</strong>:{' '}
               {isZh
-                ? '在获得批准并启用后，用于展示、衡量和管理广告。广告 Cookie 和个性化广告设置由 Google 及用户浏览器/账号偏好控制。'
-                : 'If approved and enabled, for serving, measuring, and managing ads. Advertising cookies and personalized ad settings are controlled by Google and by user browser/account preferences.'} -{' '}
+                ? '在获得批准并启用后，用于展示、衡量和管理广告。广告数据的使用和可用选择见上方「Cookie 和广告 Cookie」。'
+                : 'If approved and enabled, for serving, measuring, and managing ads. See Cookies and Advertising Cookies above for data use and available choices.'} -{' '}
               <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? 'Google 广告技术说明' : 'Google advertising technologies'}
               </a>

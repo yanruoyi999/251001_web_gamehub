@@ -31,11 +31,11 @@ describe('guide presentation', () => {
 
     expect(page?.locales.en.quickAnswerLink).toMatchObject({
       href: 'https://googlesnakemods.com/',
-      label: 'Open Google Snake Mods',
+      label: 'Open the DarkSnakeGang community mod site',
     });
     expect(page?.locales.zh.quickAnswerLink).toMatchObject({
       href: 'https://googlesnakemods.com/',
-      label: '打开维护中的 Google Snake Mods 网页版',
+      label: '打开 DarkSnakeGang 社区模组网页',
     });
     expect(page?.locales.en.externalLinks?.map((link) => link.href)).not.toContain(
       'https://googlesnakemods.com/',
@@ -43,6 +43,23 @@ describe('guide presentation', () => {
     expect(page?.embedGame).toBeUndefined();
     expect(page?.retiredMirrorPlayer).toBe(true);
     expect(guidePageSource).toContain('https://www.google.com/fbx?fbx=snake_arcade');
+  });
+
+  it('describes how the only playable iPhone guide entry saves its best score', () => {
+    const page = getSeoLandingPage('best-free-iphone-games');
+
+    expect(page?.locales.en.faqs).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        question: 'Does Draw a Perfect Circle save my best score?',
+        answer: expect.stringContaining('Clearing site data removes the score'),
+      }),
+    ]));
+    expect(page?.locales.zh.faqs).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        question: '画圆会保存我的最高分吗？',
+        answer: expect.stringContaining('清除网站数据会删除最高分'),
+      }),
+    ]));
   });
 
   it('publishes three distinct source-checked Telemount images with a stable date', () => {
