@@ -4,9 +4,12 @@ import { assetDirectories, hybridHost, rootAssets, snapshot, standbyHost } from 
 
 const application = '.next/server/app';
 const sourceAssets = '.open-next/assets';
-const [, , modeOrPlan, hybridPlan] = process.argv;
+const [, , modeOrPlan, configuredPlan] = process.argv;
 const hybrid = modeOrPlan === '--hybrid';
-const output = hybrid ? '.open-next/hybrid-standby-assets' : '.open-next/free-standby-assets';
+const production = modeOrPlan === '--production';
+const output = production
+  ? '.open-next/production-candidate-assets'
+  : hybrid ? '.open-next/hybrid-standby-assets' : '.open-next/free-standby-assets';
 const pageOutput = join(output, snapshot);
 const pilotRoutes = [
   '/', '/en', '/games/2-player-unblocked', '/en/games/2-player-unblocked',
@@ -19,8 +22,8 @@ const pilotRoutes = [
   '/guides/robby-cross-the-road-for-brainrot-guide', '/guides/stuttgarter-meaning',
   '/guides/word-chain-game-examples',
 ];
-const planFile = hybrid ? hybridPlan : modeOrPlan;
-if (hybrid && !planFile) throw new Error('Pass the route plan after --hybrid');
+const planFile = hybrid || production ? configuredPlan : modeOrPlan;
+if ((hybrid || production) && !planFile) throw new Error('Pass the route plan after the build mode');
 const plan = planFile
   ? JSON.parse(await readFile(planFile, 'utf8'))
   : pilotRoutes.map(path => ({ path }));
@@ -54,13 +57,26 @@ await mkdir(pageOutput, { recursive: true });
 for (const name of [...assetDirectories, ...rootAssets]) {
   await cp(join(sourceAssets, name), join(output, name), { recursive: true });
 }
-if (hybrid) await cp(join(sourceAssets, 'BUILD_ID'), join(output, 'BUILD_ID'));
+if (hybrid || production) await cp(join(sourceAssets, 'BUILD_ID'), join(output, 'BUILD_ID'));
 
 const headers = await readFile(join(sourceAssets, '_headers'), 'utf8');
 const fullPreviewOrigin = 'https://luma-opennext-standby-20261207.yanruoyi999.workers.dev';
 if (!headers.includes(fullPreviewOrigin)) throw new Error('Generate the source preview headers before exporting');
 const host = hybrid ? hybridHost : standbyHost;
-await writeFile(join(output, '_headers'), headers.replaceAll(fullPreviewOrigin, 'https://' + host));
+const targetHeaders = production
+  ? headers.replaceAll(' ' + fullPreviewOrigin, '')
+  : headers.replaceAll(fullPreviewOrigin, 'https://' + host);
+await writeFile(join(output, '_headers'), targetHeaders);
+
+if (production) {
+  for (const name of ['robots.txt', 'sitemap.xml']) {
+    const response = await fetch(new URL('/' + name, renderOrigin), {
+      redirect: 'manual', signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(`Cannot capture production ${name}: HTTP ${response.status}`);
+    await writeFile(join(output, name), Buffer.from(await response.arrayBuffer()));
+  }
+}
 
 const pages = Object.create(null);
 const missing = [];
@@ -114,7 +130,9 @@ for (const row of plan) {
   const file = String(Object.keys(pages).length);
   await writeFile(join(pageOutput, file + '.html'), html);
   await writeFile(join(pageOutput, file + '.rsc'), flight);
-  pages[key] = { file, locale };
+  const edgeBrowse = !route.search && /^\/(?:en\/)?(?:games|search)$/.test(route.pathname)
+    && /data-edge-browse="(?:games|search)"/.test(html);
+  pages[key] = { file, locale, ...(edgeBrowse ? { edgeBrowse } : {}) };
 }
 for (const { redirect } of Object.values(pages)) {
   if (redirect && !pages[redirect.location]?.file) {
@@ -122,5 +140,10 @@ for (const { redirect } of Object.values(pages)) {
   }
 }
 await writeFile('.open-next/free-standby-pages.json', JSON.stringify(pages, null, 2) + '\n');
+if (production) {
+  for (const route of ['/games', '/en/games', '/search', '/en/search']) {
+    if (!pages[route]?.edgeBrowse) missing.push({ path: route, reason: 'Static browse build missing' });
+  }
+}
 console.log(JSON.stringify({ pages: Object.keys(pages), rendered, missing }, null, 2));
 if (planFile && missing.length > 0) process.exitCode = 1;

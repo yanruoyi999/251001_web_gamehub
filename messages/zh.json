@@ -79,6 +79,8 @@
     }
   },
   "Games": {
+    "loading": "正在加载游戏…",
+    "loadError": "无法加载游戏列表。请刷新页面重试。",
     "title": "全部浏览器游戏",
     "desc": "按关键词、分类、标签、新品、热门和评分筛选 Luma Game Hub 游戏库。",
     "backToHome": "返回首页",
@@ -131,6 +133,8 @@
     }
   },
   "Search": {
+    "loading": "正在搜索…",
+    "loadError": "无法加载搜索结果。请刷新页面重试。",
     "title": "搜索游戏",
     "subtitle": "按标题、类型或玩法关键词查找浏览器游戏。",
     "summary": {

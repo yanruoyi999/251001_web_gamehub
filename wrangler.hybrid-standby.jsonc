@@ -20,7 +20,8 @@
   ],
   "vars": {
     "GAME_CATALOG_MODE": "local",
-    "CACHE_MODE": "local"
+    "CACHE_MODE": "local",
+    "EDGE_BROWSE_SHELL": "1"
   },
   "observability": { "enabled": true, "head_sampling_rate": 1 },
   "dev": {

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 
 const gamesPageSource = await readFile(
-  new URL('../app/[locale]/games/page.tsx', import.meta.url),
+  new URL('../components/game/games-catalogue.tsx', import.meta.url),
   'utf8',
 );
 const collapsibleSource = await readFile(

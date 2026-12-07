@@ -34,9 +34,9 @@ describe('curated shelf UI refresh contracts', () => {
   });
 
   it('keeps the game grid ahead of the Luma Original banner', async () => {
-    const games = await read('app/[locale]/games/page.tsx');
+    const games = await read('components/game/games-catalogue.tsx');
     expect(games).toContain('grid grid-cols-2');
-    expect(games.indexOf('{games.length === 0')).toBeLessThan(
+    expect(games.indexOf(': games.length === 0')).toBeLessThan(
       games.indexOf('lumaOriginalCopy.badge')
     );
     expect(games).toContain('<h2 className="text-base font-black text-foreground sm:text-lg">');

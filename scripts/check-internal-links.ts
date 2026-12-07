@@ -49,6 +49,10 @@ const guideSlugs = new Set(guides.map((guide) => guide.slug));
 const gameSlugs = new Set(mockGames.map((game) => game.slug));
 const gamesBySlug = new Map(mockGames.map((game) => [game.slug, game]));
 const pageFiles = walkPages(path.join(process.cwd(), 'app'));
+const catalogueViews = new Map([
+  [path.join('app', '[locale]', 'games', 'page.tsx'), ['GamesCatalogue', 'games-catalogue.tsx']],
+  [path.join('app', '[locale]', 'search', 'page.tsx'), ['SearchResults', 'search-results.tsx']],
+]);
 
 for (const guide of guides) {
   const internalLinkCount =
@@ -101,8 +105,12 @@ for (const pageFile of pageFiles) {
     source.includes("from '../[slug]/page'") && source.includes('<GamePage ')
     ? readFileSync(path.resolve(path.dirname(pageFile), '../[slug]/page.tsx'), 'utf8')
     : '';
+  const view = catalogueViews.get(relativePath);
+  const viewSource = view && source.includes(`<${view[0]} `)
+    ? readFileSync(path.join(process.cwd(), 'components', 'game', view[1]), 'utf8')
+    : '';
 
-  const explicitNavigationCount = countInternalNavigation(`${source}\n${delegatedSource}`);
+  const explicitNavigationCount = countInternalNavigation(`${source}\n${delegatedSource}\n${viewSource}`);
   const inheritedCount = inheritedNavigationCredit(relativePath);
   const renderedNavigationCount = explicitNavigationCount + inheritedCount;
 

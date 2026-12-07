@@ -4,6 +4,7 @@ import { GET as games } from '@/app/api/games/route';
 import { GET as search } from '@/app/api/search/route';
 import { GET as saved } from '@/app/api/games/saved/route';
 import { serveLocalCatalogueApi } from '@/lib/games/local-catalogue-http';
+import { gamesPageRequest, parseGamesPageFilters } from '@/lib/games/games-page-filters';
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -26,4 +27,19 @@ it.each([
 it('only handles the catalogue read endpoints', () => {
   expect(serveLocalCatalogueApi(new Request('https://www.lumagamehub.com/api/games', { method: 'POST' }))).toBeUndefined();
   expect(serveLocalCatalogueApi(new Request('https://www.lumagamehub.com/api/favorites'))).toBeUndefined();
+});
+
+it('keeps the catalogue HTML filter semantics when requesting the same results at the edge', async () => {
+  const filters = parseGamesPageFilters(new URLSearchParams('page=2&search=snake&isHot=1&sortBy=title'), false);
+  const endpoint = gamesPageRequest(filters);
+  expect(endpoint).toBe('/api/games?page=2&search=snake&isHot=true&limit=12');
+
+  vi.stubEnv('GAME_CATALOG_MODE', 'local');
+  const request = new NextRequest('https://www.lumagamehub.com' + endpoint);
+  expect(await serveLocalCatalogueApi(request)?.json()).toEqual(await (await games(request)).json());
+});
+
+it('uses the prerendered first page for default and unsupported filters', () => {
+  const filters = parseGamesPageFilters(new URLSearchParams('page=-1&categoryId=0&featured=false&sortBy=title'), false);
+  expect(gamesPageRequest(filters)).toBeNull();
 });

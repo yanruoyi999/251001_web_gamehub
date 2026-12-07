@@ -37,7 +37,7 @@ describe('Spend Bill Gates Money SEO v1.2', () => {
     const dailyRecommendations = readSource(
       'lib/retention/daily-recommendation.ts',
     );
-    const games = readSource('app/[locale]/games/page.tsx');
+    const games = readSource('components/game/games-catalogue.tsx');
     const home = readSource('app/[locale]/page.tsx');
 
     expect(layout).toContain('SpendBillGatesMoneyContextLinks');
