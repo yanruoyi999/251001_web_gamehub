@@ -1,5 +1,9 @@
 const { writeFile } = require('node:fs/promises');
 const path = require('node:path');
+// The runtime iframe has an opaque origin in Safari, so add only the exact test origin.
+if (process.env.LUMA_WORKER_PREVIEW === '1') {
+  process.env.VERCEL_URL = 'luma-opennext-standby-20261207.yanruoyi999.workers.dev';
+}
 const nextConfig = require('./next.config.js');
 
 function headerBlock(pattern, headers, replace = false) {
