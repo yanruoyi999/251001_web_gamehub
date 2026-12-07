@@ -1,4 +1,4 @@
-const { writeFile } = require('node:fs/promises');
+const { copyFile, mkdir, writeFile } = require('node:fs/promises');
 const path = require('node:path');
 // The runtime iframe has an opaque origin in Safari, so add only the exact test origin.
 if (process.env.LUMA_WORKER_PREVIEW === '1') {
@@ -27,7 +27,14 @@ async function writeStaticAssetHeaders() {
     ...rules.filter(({ source }) => source.startsWith('/og/'))
       .map(({ source, headers }) => headerBlock(source, headers)),
   ];
-  const destination = path.join(__dirname, '.open-next', 'assets', '_headers');
+  const assets = path.join(__dirname, '.open-next', 'assets');
+  const prerender = path.join(__dirname, '.next', 'server', 'app', 'en', 'games');
+  const previewArtifacts = path.join(assets, 'cdn-cgi', 'luma-preview');
+  await mkdir(previewArtifacts, { recursive: true });
+  await Promise.all(['html', 'rsc'].map(extension =>
+    copyFile(path.join(prerender, `pitty-pat.${extension}`), path.join(previewArtifacts, `pitty-pat.${extension}`))
+  ));
+  const destination = path.join(assets, '_headers');
   await writeFile(destination, `# Generated from next.config.js\n${blocks.join('\n\n')}\n`);
   console.log(`Wrote ${blocks.length} static header rules`);
 }

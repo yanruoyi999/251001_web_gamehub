@@ -36,6 +36,28 @@ export default {
       if (staticShareAliases.has(source)) url.searchParams.set('url', `${source}.png`);
     }
 
+    // OpenNext's preview has no writable cache. The English-only route has
+    // dynamicParams disabled, so its prebuilt HTML and RSC need to be served intact.
+    if (url.pathname === '/en/games/pitty-pat') {
+      const isRsc = request.headers.get('rsc') === '1';
+      const filename = isRsc ? 'pitty-pat.rsc' : 'pitty-pat.html';
+      const staticResponse = await env.ASSETS.fetch(
+        new Request(`https://assets.local/cdn-cgi/luma-preview/${filename}`, { method: request.method }),
+      );
+      if (staticResponse.ok) {
+        const responseHeaders = new Headers(staticResponse.headers);
+        responseHeaders.set('Content-Type', isRsc ? 'text/x-component' : 'text/html; charset=utf-8');
+        responseHeaders.set('Content-Language', 'en');
+        responseHeaders.set('Vary', 'RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding');
+        return protectedResponse(
+          new Response(staticResponse.body, { status: staticResponse.status, headers: responseHeaders }),
+          'opennext',
+          request,
+        );
+      }
+      await staticResponse.body?.cancel();
+    }
+
     const response = await openNextWorker.fetch(new Request(url, safeRequest), env, context);
     return protectedResponse(response, 'opennext', request);
   },
