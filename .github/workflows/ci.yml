@@ -14,8 +14,4 @@ jobs:
     steps:
       - run: 'true'
 
-  cloudflare-build:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Expected failure
-        run: exit 1
+# Only the baseline check is emitted in the missing-check fixture.
