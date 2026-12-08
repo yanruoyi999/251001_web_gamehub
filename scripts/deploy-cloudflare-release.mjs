@@ -87,6 +87,7 @@ async function verifySite() {
   }
   for (const [path, marker] of [['/', 'form.typeform.com'], ['/en', 'form.typeform.com'],
     ['/en/search?q=snake', 'data-edge-browse="search"'], ['/api/search?q=snake', 'google-snake'],
+    ['/api/search?q=Country%20Shape%20Quiz', 'country-shape-quiz'],
     ['/sitemap.xml', '<loc>https://www.lumagamehub.com/en</loc>']]) {
     const response = await site(path);
     if (!response.ok || response.headers.has('x-vercel-id') || !(await response.text()).includes(marker) ||
