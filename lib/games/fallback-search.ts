@@ -1,4 +1,6 @@
 import { mockGames } from '@/lib/mock-games';
+import { getGameCover } from '@/lib/games/cover-art';
+import { getOriginalExperimentPage, ORIGINAL_EXPERIMENT_PAGE_SUMMARIES } from '@/lib/games/luma-original-experiment-pages';
 import { shouldPromoteGameInCollections } from '@/lib/games/quality-policy';
 import { sanitizeSearchQuery, validatePagination } from '@/lib/utils/validation';
 
@@ -9,15 +11,52 @@ export interface FallbackSearchOptions {
 }
 
 type MockGame = (typeof mockGames)[number];
+type SearchableGame = Pick<MockGame,
+  'id' | 'title' | 'titleEn' | 'slug' | 'description' | 'descriptionEn' | 'categories' | 'tags' |
+  'featured' | 'isNew' | 'isHot'
+> & {
+  aliases?: string[];
+  developerName: string | null;
+  thumbnailUrl: string | null;
+};
+
+const catalogueGames = mockGames.filter(shouldPromoteGameInCollections);
+const catalogueSlugs = new Set(catalogueGames.map(({ slug }) => slug));
+const originalGames = ORIGINAL_EXPERIMENT_PAGE_SUMMARIES.flatMap((page, index): SearchableGame[] => {
+  if (page.pageType !== 'game' || !('indexable' in page && page.indexable) || catalogueSlugs.has(page.slug)) {
+    return [];
+  }
+
+  const { locales: { en, zh } } = getOriginalExperimentPage(page.slug, 'en');
+  return [{
+    // Search links use the slug. Negative IDs keep result keys distinct from catalogue IDs.
+    id: -(index + 1),
+    slug: page.slug,
+    title: zh.title,
+    titleEn: en.title,
+    description: zh.metaDescription,
+    descriptionEn: en.metaDescription,
+    aliases: [page.keyword, ...en.keywords, ...zh.keywords],
+    thumbnailUrl: getGameCover(page.slug) ?? null,
+    categories: [],
+    tags: [],
+    developerName: null,
+    featured: false,
+    isHot: false,
+    isNew: false,
+  }];
+});
+const searchableGames: SearchableGame[] = [...catalogueGames, ...originalGames];
 
 function normalizeText(value: string | null | undefined) {
   return (value ?? '').toLowerCase();
 }
 
-function buildSearchCorpus(game: MockGame) {
+function buildSearchCorpus(game: SearchableGame) {
   const title = normalizeText([game.title, game.titleEn].filter(Boolean).join(' '));
   const description = normalizeText([game.description, game.descriptionEn].filter(Boolean).join(' '));
   const taxonomy = normalizeText([
+    ...(game.aliases ?? []),
     ...game.categories.map((category) => `${category.name} ${category.nameEn}`),
     ...game.tags.map((tag) => `${tag.name} ${tag.nameEn}`),
   ].join(' '));
@@ -32,7 +71,7 @@ function buildSearchCorpus(game: MockGame) {
   };
 }
 
-function scoreGame(game: MockGame, normalizedQuery: string, tokens: string[]) {
+function scoreGame(game: SearchableGame, normalizedQuery: string, tokens: string[]) {
   const corpus = buildSearchCorpus(game);
 
   if (!tokens.every((token) => corpus.all.includes(token))) {
@@ -54,9 +93,9 @@ function scoreGame(game: MockGame, normalizedQuery: string, tokens: string[]) {
     if (corpus.developer.includes(token)) score += 2;
   }
 
-  if (shouldPromoteGameInCollections(game) && game.featured) score += 4;
-  if (shouldPromoteGameInCollections(game) && game.isHot) score += 3;
-  if (shouldPromoteGameInCollections(game) && game.isNew) score += 1;
+  if (game.featured) score += 4;
+  if (game.isHot) score += 3;
+  if (game.isNew) score += 1;
 
   return score;
 }
@@ -70,8 +109,7 @@ export function searchFallbackGames({ query, page = 1, limit = 20 }: FallbackSea
     return { games: [], total: 0, page: safePage, limit: safeLimit, source: 'fallback' as const };
   }
 
-  const rows = mockGames
-    .filter((game) => shouldPromoteGameInCollections(game))
+  const rows = searchableGames
     .map((game) => ({ game, score: scoreGame(game, normalizedQuery, tokens) }))
     .filter(({ score }) => score > 0)
     .sort((a, b) =>
@@ -87,8 +125,8 @@ export function searchFallbackGames({ query, page = 1, limit = 20 }: FallbackSea
       slug: game.slug,
       status: 'active',
       thumbnailUrl: game.thumbnailUrl,
-      isNew: shouldPromoteGameInCollections(game) && game.isNew,
-      isHot: shouldPromoteGameInCollections(game) && game.isHot,
+      isNew: game.isNew,
+      isHot: game.isHot,
     }));
 
   const total = rows.length;
