@@ -30,6 +30,45 @@ it('only handles the catalogue read endpoints', () => {
   expect(serveLocalCatalogueApi(new Request('https://www.lumagamehub.com/api/favorites'))).toBeUndefined();
 });
 
+it.each(['Country Shape Quiz', 'country shape', 'country outline quiz', '看轮廓猜国家', '国家轮廓测验'])(
+  'finds the indexed original game for %s in both local search routes', async (query) => {
+    vi.stubEnv('GAME_CATALOG_MODE', 'local');
+    const params = new URLSearchParams({ q: query });
+    const request = new NextRequest(`https://www.lumagamehub.com/api/search?${params}`);
+    const response = await serveLocalCatalogueApi(request)?.json();
+
+    expect(response).toEqual(await (await search(request)).json());
+    expect(response.games.filter(({ slug }: { slug: string }) => slug === 'country-shape-quiz')).toEqual([
+      expect.objectContaining({ title: '看轮廓猜国家', titleEn: 'Country Shape Quiz' }),
+    ]);
+  },
+);
+
+it('retains existing results and leaves held originals out of the fallback search', async () => {
+  const request = (query: string) =>
+    new Request(`https://www.lumagamehub.com/api/search?${new URLSearchParams({ q: query, limit: '1' })}`);
+  expect(await serveLocalCatalogueApi(request('snake'))?.json()).toMatchObject({
+    games: [expect.objectContaining({ slug: 'google-snake' })],
+    page: 1,
+    limit: 1,
+  });
+  expect(await serveLocalCatalogueApi(request('word ladder game'))?.json()).toMatchObject({ games: [], total: 0 });
+  expect(await serveLocalCatalogueApi(request('unmatched-test-search'))?.json()).toMatchObject({ games: [], total: 0 });
+});
+
+it('keeps fallback totals and ordering consistent across pages', async () => {
+  const searchPage = async (page: number, limit: number) =>
+    serveLocalCatalogueApi(new Request(`https://www.lumagamehub.com/api/search?q=game&page=${page}&limit=${limit}`))?.json();
+  const first = await searchPage(1, 1);
+  const second = await searchPage(2, 1);
+  const combined = await searchPage(1, 2);
+
+  expect(combined.total).toBeGreaterThanOrEqual(2);
+  expect([first.total, second.total]).toEqual([combined.total, combined.total]);
+  expect(second.page).toBe(2);
+  expect([...first.games, ...second.games]).toEqual(combined.games);
+});
+
 it('keeps the catalogue HTML filter semantics when requesting the same results at the edge', async () => {
   const filters = parseGamesPageFilters(new URLSearchParams('page=2&search=snake&isHot=1&sortBy=title'), false);
   const endpoint = gamesPageRequest(filters);
