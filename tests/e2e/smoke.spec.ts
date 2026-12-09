@@ -58,8 +58,8 @@ test.describe('Luma Game Hub smoke tests', () => {
     for (const prefix of ['', '/en']) {
       await page.goto(prefix || '/');
       const site = 'https://www.lumagamehub.com';
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + (prefix || '/'));
-      for (const [language, path] of [['zh-CN', '/'], ['en', '/en'], ['x-default', '/en']]) {
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + prefix);
+      for (const [language, path] of [['zh-CN', ''], ['en', '/en'], ['x-default', '/en']]) {
         await expect(page.locator(`link[hreflang="${language}"]`)).toHaveAttribute('href', site + path);
       }
       const homeImages = page.locator('[data-recommendation-surface="home"] img, [data-catalog-shelf] img');
