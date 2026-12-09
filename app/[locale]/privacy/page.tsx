@@ -44,14 +44,14 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
       <div className="prose prose-indigo max-w-none">
         <p className="text-sm text-gray-500">
-          {isZh ? '最后更新：2026年12月7日' : 'Last updated: December 7, 2026'}
+          {isZh ? '最后更新：2026年12月9日' : 'Last updated: December 9, 2026'}
         </p>
 
         <section className="mt-8 space-y-3" id="page-counts">
           <h2 className="text-2xl font-semibold">{isZh ? '可选页面访问统计' : 'Optional page counts'}</h2>
           <p>{isZh
-            ? '如果您尚未选择，网站会根据托管服务商 Vercel 从 IP 地址推断的国家或地区决定是否默认开启统计。仅识别为美国的访问默认开启，其余地区及无法识别地区的访问默认关闭。您可以随时在下方更改设置。'
-            : 'If you have not made a choice, we use the country or region our hosting provider Vercel estimates from your IP address. Page counts are on by default for visits identified as coming from the United States and off by default for other or unknown locations. You can change your setting below at any time.'}</p>
+            ? '如果您尚未选择，我们会使用处理本次访问的托管服务商（主要为 Cloudflare，备用为 Vercel）根据 IP 地址推断的国家或地区。仅识别为美国的访问默认开启统计，其余地区及无法识别地区的访问默认关闭。您可以随时在下方更改设置。'
+            : 'If you have not made a choice, we use the country or region estimated from your IP address by the hosting provider serving your visit (Cloudflare, or Vercel when backup hosting is used). Page counts are on by default for visits identified as coming from the United States and off by default for other or unknown locations. You can change your setting below at any time.'}</p>
           <p>{isZh
             ? '开启后，选定的公开页面会将页面地址和保存在浏览器中的两个随机标识发送给 PVUV.ai。访客标识有效期为 30 天；若连续 30 分钟没有统计到新页面，会话标识到期。过期标识会在下次统计页面时替换。带查询参数或锚点的页面会跳过。PVUV.ai 会收到 IP 地址与浏览器请求头，以估算地区和评估流量质量；它还可根据 TLS/HTTP 连接特征计算带密钥的哈希值。关闭此设置会在此浏览器中保存您的选择，并清除这两个本地标识。开启「请勿跟踪」或全球隐私控制信号也会停止统计。'
             : 'When counting is on, selected public pages send PVUV.ai the page address and two random identifiers stored in this browser. The visitor ID expires after 30 days, and the session ID after 30 minutes without a counted page. Expired IDs are replaced on the next counted page. Pages with a query or fragment are skipped. PVUV.ai receives your IP address and browser headers to estimate your location and assess traffic. It can also compute a keyed hash from TLS/HTTP connection details. Turning this off saves your choice in this browser and clears both local IDs. Do Not Track and Global Privacy Control also stop counting.'}</p>
@@ -154,6 +154,24 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700">
             <li>
+              <strong>Cloudflare</strong>:{' '}
+              {isZh
+                ? '用于主要网站托管、内容分发和安全防护。Cloudflare 处理网络请求，并根据 IP 地址提供近似地区信息。'
+                : 'Our primary provider for hosting, content delivery, and security. Cloudflare processes web requests and provides approximate location information based on IP addresses.'}{' '}
+              <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
+                {isZh ? 'Cloudflare 隐私政策' : 'Cloudflare Privacy Policy'}
+              </a>
+            </li>
+            <li>
+              <strong>Vercel</strong>:{' '}
+              {isZh
+                ? '在使用备用托管时，Vercel 处理网络请求，并根据 IP 地址提供近似地区信息。'
+                : 'When backup hosting is used, Vercel processes web requests and provides approximate location information based on IP addresses.'}{' '}
+              <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
+                {isZh ? 'Vercel 隐私政策' : 'Vercel Privacy Policy'}
+              </a>
+            </li>
+            <li>
               <strong>Google Analytics</strong>:{' '}
               {isZh ? '用于网站分析、流量来源、页面访问和基础站内行为衡量' : 'For website analytics, traffic sources, page views, and basic site behavior measurement'} -{' '}
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
@@ -194,7 +212,9 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
             </li>
             <li>
               <strong>Upstash Redis</strong>:{' '}
-              {isZh ? '用于缓存和速率限制' : 'For caching and rate limiting'} -{' '}
+              {isZh
+                ? '仅在相关部署配置为使用此服务时，用于缓存和速率限制。'
+                : 'Used for caching and rate limiting when a deployment is configured to use this service.'}{' '}
               <a href="https://upstash.com/docs/general/legal/privacy" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? 'Upstash 隐私政策' : 'Upstash Privacy Policy'}
               </a>
