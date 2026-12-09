@@ -7,7 +7,7 @@ import {
   NEW_EXPERIMENT_PAGE_SUMMARIES,
   type NewExperimentSlug,
 } from '@/lib/games/luma-original-experiment-pages-20260830';
-import { DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES, buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES, buildAbsoluteUrl } from '@/lib/seo';
 
 export const ORIGINAL_EXPERIMENT_PUBLISHED_AT = '2026-08-26T00:00:00.000Z';
 export const ORIGINAL_EXPERIMENT_UPDATED_AT = '2026-08-30T00:00:00.000Z';
@@ -1163,11 +1163,7 @@ export function buildOriginalExperimentMetadata(
     },
     alternates: {
       canonical: buildAbsoluteUrl(canonical),
-      languages: {
-        'zh-CN': buildAbsoluteUrl(getLocalizedPath('zh', page.path)),
-        'en-US': buildAbsoluteUrl(getLocalizedPath('en', page.path)),
-        'x-default': buildAbsoluteUrl(getLocalizedPath('en', page.path)),
-      },
+      languages: buildLanguageAlternates(page.path),
     },
     openGraph: {
       type: 'website',

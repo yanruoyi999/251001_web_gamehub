@@ -21,7 +21,8 @@ for (const locale of ['en', 'zh'] as const) {
     await expect(page).toHaveURL(new RegExp(`${prefix}/games/word-ladder$`));
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.lumagamehub.com${prefix}/games/word-ladder`, { timeout: 20_000 });
-    await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/games/word-ladder');
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/games/word-ladder');
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/games/word-ladder');
     await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/games/word-ladder');
 
     const game = page.getByRole('region', { name: /Word Ladder puzzle|英文单词字梯游戏/ });

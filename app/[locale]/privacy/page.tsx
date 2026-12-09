@@ -1,8 +1,9 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import { Metadata } from 'next';
 import { PageCountPreference } from '@/components/analytics/PvuvPageCount';
 import Link from 'next/link';
 
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 
 interface PrivacyPageProps {
   params: Promise<{ locale: string }>;
@@ -19,15 +20,7 @@ export async function generateMetadata({ params }: PrivacyPageProps): Promise<Me
       : 'Learn how Luma Game Hub collects, uses, and protects personal information, analytics data, and advertising cookies.',
     alternates: {
       canonical: getLocalizedPath(locale, '/privacy'),
-      languages: {
-        ...Object.fromEntries(
-          locales.map((loc) => [
-            loc === 'zh' ? 'zh-CN' : 'en-US',
-            getLocalizedPath(loc, '/privacy'),
-          ]),
-        ),
-        'x-default': '/en/privacy',
-      },
+      languages: buildLanguageAlternates('/privacy'),
     },
   };
 }

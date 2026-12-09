@@ -4,9 +4,9 @@ import { getTranslations } from '@/i18n/request';
 
 import { EditorialCover } from '@/components/game/editorial-cover';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 import { getGameCover } from '@/lib/games/cover-art';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 interface MonsterSurvivorsPageProps {
@@ -40,12 +40,7 @@ export async function generateMetadata({ params }: MonsterSurvivorsPageProps): P
         : ['Monster Survivors', 'survival game', 'free online game', 'browser action game'],
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, '/games/monster-survivors'),
-        ]),
-      ),
+      languages: buildLanguageAlternates('/games/monster-survivors'),
     },
     openGraph: {
       title,

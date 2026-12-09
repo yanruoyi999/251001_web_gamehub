@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EditorialCover } from '@/components/game/editorial-cover';
-import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getLocalizedPath, type Locale } from '@/i18n/config';
 import { getGuideCover } from '@/lib/games/cover-art';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 
 const PATH = '/guides/no-download-games';
 const cover = getGuideCover('no-download-games');
@@ -23,9 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description,
     alternates: {
       canonical: getLocalizedPath(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((loc) => [loc === 'zh' ? 'zh-CN' : 'en-US', getLocalizedPath(loc, PATH)]),
-      ),
+      languages: buildLanguageAlternates(PATH),
     },
     openGraph: { title, description, url: getLocalizedPath(locale, PATH), type: 'article', images: coverUrl },
     twitter: { card: 'summary_large_image', title, description, images: coverUrl },

@@ -32,7 +32,7 @@ for (const prefix of ['/en', '']) {
     await expect(page.getByRole('heading', { level: 1, name: zh ? 'Scopa 纸牌规则与计分' : 'Scopa Card Game Rules and Scoring' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`^https?://[^/]+${url}$`));
-    await expect(page.locator(`link[hreflang="${zh ? 'en-US' : 'zh-CN'}"]`)).toHaveAttribute('href',
+    await expect(page.locator(`link[hreflang="${zh ? 'en' : 'zh-CN'}"]`)).toHaveAttribute('href',
       new RegExp(`^https?://[^/]+${zh ? '/en' : ''}/guides/${slug}$`));
     await expect(page.locator('main a[href="https://www.pagat.com/fishing/scopa.html"]').first()).toBeAttached();
 

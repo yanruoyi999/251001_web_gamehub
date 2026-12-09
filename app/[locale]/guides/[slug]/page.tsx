@@ -35,6 +35,7 @@ import {
 import { mockGames } from '@/lib/mock-games';
 import { getGuidePresentation } from '@/lib/guide-presentation';
 import {
+  buildLanguageAlternates,
   DEFAULT_OPEN_GRAPH_IMAGES,
   DEFAULT_TWITTER_IMAGES,
   buildAbsoluteUrl,
@@ -90,12 +91,7 @@ export async function generateMetadata({
     keywords: page.keywords,
     alternates: {
       canonical: basePath,
-      languages: Object.fromEntries(
-        locales.map(loc => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, `/guides/${page.slug}`),
-        ])
-      ),
+      languages: buildLanguageAlternates(`/guides/${page.slug}`),
     },
     openGraph: {
       title: content.metaTitle,

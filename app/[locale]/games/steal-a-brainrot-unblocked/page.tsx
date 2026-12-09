@@ -11,7 +11,7 @@ import {
   BRAINROT_REFLEX_UPDATED_AT,
 } from '@/lib/games/brainrot-reflex-seo';
 import { getGameCover } from '@/lib/games/cover-art';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
@@ -204,11 +204,7 @@ export async function generateMetadata({
           ],
     alternates: {
       canonical,
-      languages: {
-        'zh-CN': getLocalizedPath('zh', BRAINROT_REFLEX_PATH),
-        'en-US': getLocalizedPath('en', BRAINROT_REFLEX_PATH),
-        'x-default': getLocalizedPath('en', BRAINROT_REFLEX_PATH),
-      },
+      languages: buildLanguageAlternates(BRAINROT_REFLEX_PATH),
     },
     openGraph: {
       title: content.metaTitle,

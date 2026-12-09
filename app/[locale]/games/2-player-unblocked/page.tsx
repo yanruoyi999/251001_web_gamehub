@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { TwoPlayerCollectionPlayer } from '@/components/game/two-player-collection-player';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { TWO_PLAYER_GAMES } from '@/lib/games/two-player-unblocked';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
@@ -225,11 +225,7 @@ export async function generateMetadata({
         : ['双人浏览器游戏', '双人键盘游戏', '两个人玩的网页游戏', '无需下载双人游戏'],
     alternates: {
       canonical,
-      languages: {
-        'zh-CN': getLocalizedPath('zh', TWO_PLAYER_PATH),
-        'en-US': getLocalizedPath('en', TWO_PLAYER_PATH),
-        'x-default': getLocalizedPath('en', TWO_PLAYER_PATH),
-      },
+      languages: buildLanguageAlternates(TWO_PLAYER_PATH),
     },
     robots: {
       index: true,

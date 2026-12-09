@@ -20,7 +20,7 @@ describe('Garbage card game rules', () => {
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, slug }) });
       expect(metadata.robots).toBeUndefined();
       expect(metadata.alternates?.canonical).toBe(paths[locale]);
-      expect(metadata.alternates?.languages).toEqual({ 'zh-CN': paths.zh, 'en-US': paths.en });
+      expect(metadata.alternates?.languages).toEqual({ 'zh-CN': paths.zh, en: paths.en, 'x-default': paths.en });
       expect(urls.filter(url => url === buildAbsoluteUrl(paths[locale]))).toHaveLength(1);
     }
     expect(urls).not.toContain(buildAbsoluteUrl('/zh' + paths.zh));

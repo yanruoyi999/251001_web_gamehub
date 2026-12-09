@@ -39,12 +39,13 @@ import {
   shouldPromoteGameInCollections,
 } from '@/lib/games/quality-policy';
 import {
+  buildLanguageAlternates,
   DEFAULT_OPEN_GRAPH_IMAGES,
   DEFAULT_TWITTER_IMAGES,
   buildAbsoluteUrl,
   buildContextualMetaDescription,
 } from '@/lib/seo';
-import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getLocalizedPath, type Locale } from '@/i18n/config';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 import {
   getCatalogueUiCapabilities,
@@ -247,7 +248,7 @@ export async function generateMetadata({
       description: content.summary,
       alternates: {
         canonical: getLocalizedPath(locale, pathname),
-        languages: { 'zh-CN': pathname, 'en-US': getLocalizedPath('en', pathname) },
+        languages: buildLanguageAlternates(pathname),
       },
       openGraph: {
         title: content.title,
@@ -340,12 +341,7 @@ export async function generateMetadata({
           ],
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        locales.map(loc => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, `/games/${game.slug}`),
-        ])
-      ),
+      languages: buildLanguageAlternates(`/games/${game.slug}`),
     },
     robots: noIndex
       ? {

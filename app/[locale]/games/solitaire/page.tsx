@@ -1,9 +1,10 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from '@/i18n/request';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 const SOLITAIRE_SCREENSHOT = '/game-screenshots/solitaire.png';
 
@@ -35,12 +36,7 @@ export async function generateMetadata({ params }: SolitairePageProps): Promise<
         : ['Solitaire', 'classic solitaire online', 'free online solitaire', 'card game', 'browser game'],
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, '/games/solitaire'),
-        ]),
-      ),
+      languages: buildLanguageAlternates('/games/solitaire'),
     },
     openGraph: {
       title,

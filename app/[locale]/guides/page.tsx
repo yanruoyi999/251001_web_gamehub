@@ -10,7 +10,7 @@ import { OKISHIMA_1336_GUIDE } from '@/lib/okishima-1336-guide-content';
 import { PUSOY_DOS_GUIDE } from '@/lib/pusoy-dos-guide-content';
 import { SCOPA_GUIDE } from '@/lib/scopa-guide-content';
 import { getSeoLandingPages } from '@/lib/seo-landing-content';
-import { DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
+import { buildLanguageAlternates, DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
@@ -39,12 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         : ['game guides', 'browser games', 'best free iphone games', 'games to play when bored'],
     alternates: {
       canonical: basePath,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, '/guides'),
-        ]),
-      ),
+      languages: buildLanguageAlternates('/guides'),
     },
     openGraph: {
       title: heading,

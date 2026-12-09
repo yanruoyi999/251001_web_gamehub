@@ -13,6 +13,7 @@ import {
   pickLocalizedLabel,
 } from '@/lib/game-taxonomy';
 import {
+  buildLanguageAlternates,
   DEFAULT_OPEN_GRAPH_IMAGES,
   DEFAULT_TWITTER_IMAGES,
   buildAbsoluteUrl,
@@ -76,12 +77,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
         : [`${label} games`, 'free online games', 'browser games', 'no download games'],
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, `/games/category/${entry.item.slug}`),
-        ]),
-      ),
+      languages: buildLanguageAlternates(`/games/category/${entry.item.slug}`),
     },
     openGraph: {
       title,

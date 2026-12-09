@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EditorialCover } from '@/components/game/editorial-cover';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
-import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
+import { getLocalizedPath, type Locale } from '@/i18n/config';
 import { getGuideCover } from '@/lib/games/cover-art';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 
 const PATH = '/guides/quick-play-guide';
 const cover = getGuideCover('quick-play-guide');
@@ -24,9 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description,
     alternates: {
       canonical: getLocalizedPath(locale, PATH),
-      languages: Object.fromEntries(
-        locales.map((loc) => [loc === 'zh' ? 'zh-CN' : 'en-US', getLocalizedPath(loc, PATH)]),
-      ),
+      languages: buildLanguageAlternates(PATH),
     },
     openGraph: {
       title,

@@ -37,7 +37,7 @@ for (const language of languages) {
       `https://www.lumagamehub.com${path}`
     );
     for (const [locale, prefix] of [
-      ['en-US', '/en'],
+      ['en', '/en'],
       ['zh-CN', ''],
     ]) {
       await expect(page.locator(`link[hreflang="${locale}"]`)).toHaveAttribute(

@@ -18,7 +18,7 @@ describe('President card game rules', () => {
       expect(metadata.robots).toEqual({ index: false, follow: true });
       expect(metadata.alternates).toEqual({
         canonical: paths[locale],
-        languages: { 'zh-CN': paths.zh, 'en-US': paths.en },
+        languages: { 'zh-CN': paths.zh, en: paths.en, 'x-default': paths.en },
       });
     }
   });

@@ -37,7 +37,7 @@ test('Nine Card Golf exposes rules in both languages and explains only after sco
   await expect(page.getByRole('heading', { level: 1, name: /九张 Golf/ })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`^https?://[^/]+/guides/${slug}$`));
-  await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', new RegExp(`/en/guides/${slug}$`));
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', new RegExp(`/en/guides/${slug}$`));
   await practice.getByRole('spinbutton').first().fill('30');
   await practice.getByRole('button', { name: '核对答案' }).first().click();
   await expect(practice.getByRole('status').first()).toContainText('正确。合计：30');
