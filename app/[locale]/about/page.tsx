@@ -1,7 +1,8 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;
@@ -18,15 +19,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
       : 'Learn about Luma Game Hub - Curated free online gaming platform, play instantly without downloads',
     alternates: {
       canonical: getLocalizedPath(locale, '/about'),
-      languages: {
-        ...Object.fromEntries(
-          locales.map((loc) => [
-            loc === 'zh' ? 'zh-CN' : 'en-US',
-            getLocalizedPath(loc, '/about'),
-          ]),
-        ),
-        'x-default': '/en/about',
-      },
+      languages: buildLanguageAlternates('/about'),
     },
   };
 }

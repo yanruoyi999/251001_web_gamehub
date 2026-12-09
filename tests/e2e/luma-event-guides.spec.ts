@@ -17,7 +17,7 @@ test('both event guides are linked from the localized homepage and link back', a
         .getAttribute('href');
       expect(canonical && new URL(canonical).pathname).toBe(path);
       const alternate = await page
-        .locator('link[hreflang="' + (prefix ? 'zh-CN' : 'en-US') + '"]')
+        .locator('link[hreflang="' + (prefix ? 'zh-CN' : 'en') + '"]')
         .getAttribute('href');
       expect(alternate && new URL(alternate).pathname).toBe(
         (prefix ? '' : '/en') + '/guides/' + slug

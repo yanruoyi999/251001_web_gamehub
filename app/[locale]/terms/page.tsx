@@ -1,6 +1,7 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 
 type TermsPageProps = {
   params: Promise<{ locale: string }>;
@@ -17,13 +18,7 @@ export async function generateMetadata({ params }: TermsPageProps): Promise<Meta
       : 'Learn how Luma Game Hub handles original work, third-party links, game submissions, and rights reports.',
     alternates: {
       canonical: getLocalizedPath(locale, '/terms'),
-      languages: {
-        ...Object.fromEntries(locales.map((language) => [
-          language === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(language, '/terms'),
-        ])),
-        'x-default': '/en/terms',
-      },
+      languages: buildLanguageAlternates('/terms'),
     },
   };
 }

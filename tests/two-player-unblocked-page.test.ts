@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
+import { generateMetadata } from '@/app/[locale]/games/2-player-unblocked/page';
 
 const pagePath = path.join(
   process.cwd(),
@@ -9,7 +10,7 @@ const pagePath = path.join(
 );
 
 describe('2 Player Unblocked Games dedicated landing page', () => {
-  it('ships bilingual SEO, canonical locale metadata, collection schema, and the playable collection first', () => {
+  it('ships bilingual SEO, canonical locale metadata, collection schema, and the playable collection first', async () => {
     expect(existsSync(pagePath)).toBe(true);
     if (!existsSync(pagePath)) return;
 
@@ -25,7 +26,15 @@ describe('2 Player Unblocked Games dedicated landing page', () => {
     expect(source).toContain("'@type': 'ItemList'");
     expect(source).toContain("'@type': 'FAQPage'");
     expect(source).toContain("'@type': 'BreadcrumbList'");
-    expect(source).toContain("'x-default': getLocalizedPath('en', TWO_PLAYER_PATH)");
+    const { alternates } = await generateMetadata({ params: Promise.resolve({ locale: 'en' }) });
+    expect(alternates).toEqual({
+      canonical: '/en/games/2-player-unblocked',
+      languages: {
+        'zh-CN': '/games/2-player-unblocked',
+        en: '/en/games/2-player-unblocked',
+        'x-default': '/en/games/2-player-unblocked',
+      },
+    });
     expect(source).toContain('serializeJsonLd');
 
     const playerPosition = source.indexOf('<TwoPlayerCollectionPlayer');

@@ -7,7 +7,7 @@ import {
   LUMA_SNAKE_3D_OG_IMAGE,
   LUMA_SNAKE_3D_PATH,
 } from '@/lib/games/luma-snake-3d-seo';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
@@ -192,11 +192,7 @@ export async function generateMetadata({ params }: Snake3DPageProps): Promise<Me
     },
     alternates: {
       canonical,
-      languages: {
-        'zh-CN': getLocalizedPath('zh', LUMA_SNAKE_3D_PATH),
-        'en-US': getLocalizedPath('en', LUMA_SNAKE_3D_PATH),
-        'x-default': getLocalizedPath('en', LUMA_SNAKE_3D_PATH),
-      },
+      languages: buildLanguageAlternates(LUMA_SNAKE_3D_PATH),
     },
     openGraph: {
       title: content.metaTitle,

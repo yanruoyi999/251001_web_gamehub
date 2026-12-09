@@ -1,7 +1,8 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getLocalizedPath, locales } from '@/i18n/config';
+import { getLocalizedPath } from '@/i18n/config';
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
@@ -18,15 +19,7 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
       : 'Contact Luma Game Hub team - Feedback, partnerships, technical support',
     alternates: {
       canonical: getLocalizedPath(locale, '/contact'),
-      languages: {
-        ...Object.fromEntries(
-          locales.map((loc) => [
-            loc === 'zh' ? 'zh-CN' : 'en-US',
-            getLocalizedPath(loc, '/contact'),
-          ]),
-        ),
-        'x-default': '/en/contact',
-      },
+      languages: buildLanguageAlternates('/contact'),
     },
   };
 }

@@ -5,7 +5,7 @@ import { EditorialCover } from '@/components/game/editorial-cover';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { getGuideCover } from '@/lib/games/cover-art';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
@@ -185,12 +185,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : ['keyboard only browser games', 'browser games no mouse', 'games with arrow keys no download', 'WASD browser games', 'keyboard games for laptop'],
     alternates: {
       canonical: localizedPath,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, PATH),
-        ]),
-      ),
+      languages: buildLanguageAlternates(PATH),
     },
     openGraph: {
       title,

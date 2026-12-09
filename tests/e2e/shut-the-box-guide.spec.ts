@@ -41,7 +41,7 @@ for (const locale of ['en', 'zh'] as const) {
       `https://www.lumagamehub.com${path}`
     );
     for (const [language, route] of [
-      ['en-US', '/en'],
+      ['en', '/en'],
       ['zh-CN', ''],
     ])
       await expect(

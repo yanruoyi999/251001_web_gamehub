@@ -14,6 +14,7 @@ import {
   shouldIndexTagEntry,
 } from '@/lib/game-taxonomy';
 import {
+  buildLanguageAlternates,
   DEFAULT_OPEN_GRAPH_IMAGES,
   DEFAULT_TWITTER_IMAGES,
   buildAbsoluteUrl,
@@ -72,12 +73,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
         : [`${label} games`, 'free browser games', 'online game collection', 'instant play games'],
     alternates: {
       canonical,
-      languages: Object.fromEntries(
-        locales.map((loc) => [
-          loc === 'zh' ? 'zh-CN' : 'en-US',
-          getLocalizedPath(loc, `/games/tag/${entry.item.slug}`),
-        ]),
-      ),
+      languages: buildLanguageAlternates(`/games/tag/${entry.item.slug}`),
     },
     robots: indexable
       ? undefined

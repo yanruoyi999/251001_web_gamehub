@@ -18,7 +18,7 @@ for (const locale of ['en', 'zh'] as const) {
       'href',
       `https://www.lumagamehub.com${path}`
     );
-    await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute(
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
       'href',
       `https://www.lumagamehub.com/en/guides/${slug}`
     );

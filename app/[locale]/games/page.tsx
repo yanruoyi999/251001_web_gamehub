@@ -8,7 +8,7 @@ import {
   shouldUseCatalogueDatabase,
 } from '@/lib/games/catalog-mode';
 import { mockGames } from '@/lib/mock-games';
-import { DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
+import { buildLanguageAlternates, DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/lib/seo';
 import {
   getDatabaseConnectionMetadata,
   shouldSkipSupabaseDirectInServerless,
@@ -152,15 +152,7 @@ export async function generateMetadata({
       : 'Browse free browser games on Luma Game Hub by category, tag, and popularity. Start playing without a download.',
     alternates: {
       canonical,
-      languages: {
-        ...Object.fromEntries(
-          locales.map(loc => [
-            loc === 'zh' ? 'zh-CN' : 'en-US',
-            getLocalizedPath(loc, '/games'),
-          ])
-        ),
-        'x-default': '/en/games',
-      },
+      languages: buildLanguageAlternates('/games'),
     },
     openGraph: {
       title: isZh ? '免费在线小游戏大全' : 'Free Browser Games',

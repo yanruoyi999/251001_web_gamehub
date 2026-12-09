@@ -9,7 +9,7 @@ import {
   SPEND_BILL_GATES_MONEY_PUBLISHED_AT,
   SPEND_BILL_GATES_MONEY_UPDATED_AT,
 } from '@/lib/games/spend-bill-gates-money-seo';
-import { buildAbsoluteUrl } from '@/lib/seo';
+import { buildLanguageAlternates, buildAbsoluteUrl } from '@/lib/seo';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
 
 export const dynamic = 'force-static';
@@ -225,11 +225,7 @@ export async function generateMetadata({
           ],
     alternates: {
       canonical,
-      languages: {
-        'zh-CN': getLocalizedPath('zh', SPEND_BILL_GATES_MONEY_PATH),
-        'en-US': getLocalizedPath('en', SPEND_BILL_GATES_MONEY_PATH),
-        'x-default': getLocalizedPath('en', SPEND_BILL_GATES_MONEY_PATH),
-      },
+      languages: buildLanguageAlternates(SPEND_BILL_GATES_MONEY_PATH),
     },
     openGraph: {
       title: content.metaTitle,

@@ -1,3 +1,4 @@
+import { buildLanguageAlternates } from '@/lib/seo';
 import { DocumentShell, documentMetadata, documentViewport } from '@/components/layout/document-shell';
 import type { Metadata } from 'next';
 import { ReactNode } from 'react';
@@ -39,12 +40,6 @@ export async function generateMetadata({
 
   const t = await getTranslations({ locale: typedLocale, namespace: 'home' });
   const canonical = getLocalizedPath(typedLocale);
-  const languageLinks = Object.fromEntries(
-    locales.map(availableLocale => [
-      availableLocale === 'zh' ? 'zh-CN' : 'en-US',
-      getLocalizedPath(availableLocale),
-    ])
-  );
   const ogLocale = typedLocale === 'zh' ? 'zh-CN' : 'en-US';
 
   return {
@@ -53,7 +48,7 @@ export async function generateMetadata({
     description: t('description'),
     alternates: {
       canonical,
-      languages: languageLinks,
+      languages: buildLanguageAlternates(),
     },
     openGraph: {
       ...documentMetadata.openGraph,
@@ -61,9 +56,7 @@ export async function generateMetadata({
       description: t('description'),
       url: canonical,
       locale: ogLocale,
-      alternateLocale: Object.keys(languageLinks).filter(
-        language => language !== ogLocale
-      ),
+      alternateLocale: [typedLocale === 'zh' ? 'en-US' : 'zh-CN'],
     },
   };
 }

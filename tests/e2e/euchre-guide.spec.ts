@@ -14,7 +14,8 @@ for (const locale of ['en', 'zh'] as const) {
     }
     await expect(page.locator('main time')).toHaveAttribute('datetime', EUCHRE_GUIDE.updatedAt);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.lumagamehub.com${path}`);
-    await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/guides/euchre-strategy');
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/guides/euchre-strategy');
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/en/guides/euchre-strategy');
     await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', 'https://www.lumagamehub.com/guides/euchre-strategy');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     for (const exercise of EUCHRE_EXAMPLES) await expect(page.getByRole('heading', { name: exercise.title[locale], exact: true })).toBeVisible();

@@ -17,7 +17,7 @@ describe('Booray guide discovery', () => {
       expect(metadata.robots).toBeUndefined();
       expect(metadata.alternates).toEqual({
         canonical: paths[locale],
-        languages: { 'zh-CN': paths.zh, 'en-US': paths.en },
+        languages: { 'zh-CN': paths.zh, en: paths.en, 'x-default': paths.en },
       });
       expect(urls.filter(url => url === buildAbsoluteUrl(paths[locale]))).toHaveLength(1);
     }

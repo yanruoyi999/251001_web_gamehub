@@ -1,3 +1,5 @@
+import { getLocalizedPath } from '@/i18n/config';
+
 const FALLBACK_APP_URL = 'https://www.lumagamehub.com';
 export const DEFAULT_OG_IMAGE = '/og-gamehub.svg';
 export const DEFAULT_OG_IMAGE_ALT = 'Luma Game Hub showcases curated free browser games';
@@ -107,4 +109,10 @@ export function buildAbsoluteUrl(pathname: string = '/'): string {
   const base = getSiteBaseUrl();
   const normalizedPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
   return new URL(normalizedPath, base).toString();
+}
+
+/** Use only for routes that have both public language variants. */
+export function buildLanguageAlternates(pathname = '/') {
+  const en = getLocalizedPath('en', pathname);
+  return { 'zh-CN': getLocalizedPath('zh', pathname), en, 'x-default': en };
 }
