@@ -244,6 +244,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           LUMA_PREVIEW_PASSWORD: ${{ secrets.LUMA_PREVIEW_PASSWORD }}
+          ADSENSE_PUBLISHER_ID: ${{ vars.LUMA_ADSENSE_PUBLISHER_ID }}
           RELEASE_TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         run: node scripts/deploy-cloudflare-release.mjs "$RELEASE_TARGET"
       - name: Notify IndexNow for the verified production release
