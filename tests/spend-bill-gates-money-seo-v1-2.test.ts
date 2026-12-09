@@ -72,17 +72,22 @@ describe('Spend Bill Gates Money SEO v1.2', () => {
     expect(robots).toContain("sitemap: [`${siteUrl}/sitemap.xml`]");
   });
 
-  it('keeps IndexNow verification and adds a formal-domain workflow', () => {
-    const workflow = readSource('.github/workflows/indexnow.yml');
+  it('keeps the IndexNow key and notifies only after the verified production release', () => {
+    const recovery = readSource('.github/workflows/indexnow.yml');
+    const release = readSource('.github/workflows/ci.yml');
     const indexNow = readSource('lib/indexnow.ts');
 
     expect(exists('public/9140751f1bbe87e8c99a338470f94cbc.txt')).toBe(
       true,
     );
     expect(indexNow).toContain('https://api.indexnow.org/indexnow');
-    expect(workflow).toContain('Wait for the formal-domain release');
-    expect(workflow).toContain('/en/games/spend-bill-gates-money');
-    expect(workflow).toContain('pnpm seo:indexnow');
+    expect(recovery).toContain('workflow_dispatch:');
+    expect(recovery).toContain("github.ref == 'refs/heads/main'");
+    expect(recovery).toContain('scripts/indexnow_release.py manual --sha');
+    expect(recovery).not.toContain('/en/games/spend-bill-gates-money');
+    expect(release).toMatch(
+      /scripts\/indexnow_release\.py capture --snapshot[\s\S]*scripts\/deploy-cloudflare-release\.mjs[\s\S]*scripts\/indexnow_release\.py publish --sha/,
+    );
   });
 
   it('creates one legitimate GitHub reference and an execution record', () => {

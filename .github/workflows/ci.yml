@@ -183,6 +183,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Check release IndexNow selection
+        run: python3 -B -m unittest discover -s tests -p test_indexnow_release.py
       - name: Build the Cloudflare Worker and snapshots
         run: |
           test -n "$NEXT_PUBLIC_GA_ID"
@@ -232,6 +234,11 @@ jobs:
           name: luma-worker-${{ github.sha }}
           path: ${{ runner.temp }}
       - run: tar -xzf "$RUNNER_TEMP/luma-worker.tar.gz"
+      - name: Record the live sitemap before deploying
+        if: github.ref_name == 'main'
+        id: indexnow-baseline
+        continue-on-error: true
+        run: python3 -B scripts/indexnow_release.py capture --snapshot "$RUNNER_TEMP/luma-indexnow-before.json"
       - name: Deploy and verify the exact commit
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -239,3 +246,7 @@ jobs:
           LUMA_PREVIEW_PASSWORD: ${{ secrets.LUMA_PREVIEW_PASSWORD }}
           RELEASE_TARGET: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
         run: node scripts/deploy-cloudflare-release.mjs "$RELEASE_TARGET"
+      - name: Notify IndexNow for the verified production release
+        if: github.ref_name == 'main' && steps.indexnow-baseline.outcome == 'success'
+        continue-on-error: true
+        run: python3 -B scripts/indexnow_release.py publish --sha "$GITHUB_SHA" --snapshot "$RUNNER_TEMP/luma-indexnow-before.json"
