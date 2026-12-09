@@ -8,6 +8,7 @@ import { webkit } from '@playwright/test';
 const target = process.argv[2];
 if (target !== 'production' && target !== 'staging') throw new Error('Pass production or staging');
 const staging = target === 'staging';
+const publisherId = staging ? '' : (process.env.ADSENSE_PUBLISHER_ID ?? '').trim().replace(/^ca-/, '');
 const worker = staging ? 'luma-ci-staging' : 'luma-production-candidate';
 const host = staging ? 'luma-ci-staging.yanruoyi999.workers.dev' : 'www.lumagamehub.com';
 const config = ['--config', 'wrangler.production-candidate.jsonc', ...(staging ? ['--env', 'ci'] : [])];
@@ -78,6 +79,12 @@ async function verifySite() {
   if (!release.ok || (await release.text()).trim() !== sha || release.headers.has('x-vercel-id')) {
     throw new Error('The public Worker did not report the expected commit');
   }
+  if (publisherId) {
+    const ads = await site('/ads.txt');
+    if (!ads.ok || (await ads.text()).trim() !== `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0`) {
+      throw new Error('Production ads.txt did not contain the configured AdSense publisher');
+    }
+  }
   if (staging) {
     const locked = await site('/en', false);
     const asset = await site('/favicon.ico', false);
@@ -131,7 +138,8 @@ try {
   if (temp) await writeFile(secrets[1], JSON.stringify({ LUMA_PREVIEW_PASSWORD: password }), { mode: 0o600 });
   requireCurrentHead();
   const output = wrangler(['versions', 'upload', '--minify', '--upload-source-maps=false',
-    '--var', `LUMA_RELEASE_SHA:${sha}`, '--tag', sha, '--message', `GitHub Actions ${sha}`, ...secrets]);
+    '--var', `LUMA_RELEASE_SHA:${sha}`, '--tag', sha, '--message', `GitHub Actions ${sha}`,
+    ...(publisherId ? ['--var', `ADSENSE_PUBLISHER_ID:${publisherId}`] : []), ...secrets]);
   version = /(?:Worker Version ID|Version ID):\s*([a-f0-9-]{36})/i.exec(output)?.[1];
   if (!version) throw new Error('Wrangler did not report a Worker version ID');
   previous = await readActiveVersion();
