@@ -29,8 +29,9 @@ function readExplicitUrls(args: string[]): string[] {
 async function main() {
   const urls = readExplicitUrls(process.argv.slice(2));
   const result = await submitIndexNow(urls);
+  const status = result.status === 202 ? 'received, key validation pending' : 'received';
   // eslint-disable-next-line no-console
-  console.info(`IndexNow accepted ${result.submitted} URL(s) with HTTP ${result.status}.`);
+  console.info(`IndexNow ${status}: ${result.submitted} URL(s), HTTP ${result.status}. Search indexing is unverified.`);
 }
 
 main().catch((error) => {
