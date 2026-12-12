@@ -10,6 +10,7 @@ import {
   getCategoryEntries,
   getTagEntries,
   getTagEntry,
+  getTaxonomyGameLink,
   pickLocalizedLabel,
   shouldIndexTagEntry,
 } from '@/lib/game-taxonomy';
@@ -132,7 +133,7 @@ export default async function TagPage({ params }: TagPageProps) {
       itemListElement: entry.games.slice(0, 24).map((game, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: buildAbsoluteUrl(getLocalizedPath(locale, `/games/${game.slug}`)),
+        url: buildAbsoluteUrl(getTaxonomyGameLink(locale, game.slug).href),
         name: pickLocalizedLabel(locale, game.title, game.titleEn),
       })),
     },
@@ -186,6 +187,7 @@ export default async function TagPage({ params }: TagPageProps) {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {entry.games.map((game) => {
+          const link = getTaxonomyGameLink(locale, game.slug);
           const title = pickLocalizedLabel(locale, game.title, game.titleEn);
           const cover = getGameCover(game.slug);
           const summary = pickLocalizedLabel(locale, game.description, game.descriptionEn);
@@ -195,7 +197,7 @@ export default async function TagPage({ params }: TagPageProps) {
               {cover ? <EditorialCardImage src={cover} /> : null}
               <CardHeader>
                 <CardTitle className="text-xl font-semibold text-gray-900">
-                  <Link href={getLocalizedPath(locale, `/games/${game.slug}`)} className="hover:text-indigo-600">
+                  <Link href={link.href} className="hover:text-indigo-600">
                     {title}
                   </Link>
                 </CardTitle>
@@ -216,10 +218,10 @@ export default async function TagPage({ params }: TagPageProps) {
                   ))}
                 </div>
                 <Link
-                  href={getLocalizedPath(locale, `/games/${game.slug}`)}
+                  href={link.href}
                   className="mt-auto inline-flex text-sm font-medium text-indigo-600 hover:text-indigo-500"
                 >
-                  {locale === 'zh' ? '打开游戏详情' : 'Open game details'} →
+                  {link.label} →
                 </Link>
               </CardContent>
             </Card>
