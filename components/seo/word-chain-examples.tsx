@@ -10,6 +10,7 @@ export function WordChainExamples({ locale }: { locale: Locale }) {
   return (
     <section
       id="word-chain-practice"
+      data-instant-scroll
       aria-labelledby="word-chain-heading"
       className="mb-10 max-w-5xl scroll-mt-24"
     >

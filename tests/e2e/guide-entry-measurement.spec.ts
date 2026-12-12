@@ -18,6 +18,10 @@ for (const prefix of ['/en', '']) {
       await page.goto(`${prefix}/guides/${slug}`, { waitUntil: 'load' });
       expect(events.filter(name => name === 'guide_intent_click')).toHaveLength(0);
 
+      if (slug === 'word-chain-game-examples') {
+        await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+      }
+
       const read = page.locator('[data-guide-intent-action="read_guide"]');
       await read.focus();
       await page.keyboard.press('Enter');
@@ -29,6 +33,7 @@ for (const prefix of ['/en', '']) {
         await expect(practice).toHaveAttribute('href', '#word-chain-practice');
         await practice.click();
         await expect(page).toHaveURL(/#word-chain-practice$/);
+        await expect(page.locator('#word-chain-heading')).toBeInViewport({ ratio: 1 });
         await expect(page.locator('#word-chain-practice details')).toHaveCount(8);
         await expect.poll(() => events.filter(name => name === 'guide_intent_click').length).toBe(2);
       } else {
