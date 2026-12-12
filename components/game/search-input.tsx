@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getLocalizedPath } from '@/i18n/config';
+import { getGameDestination } from '@/lib/games/game-destination';
 import { useTranslations } from 'use-intl/react';
 import clsx from 'clsx';
 import { trackEvent } from '@/lib/gtag';
@@ -150,7 +151,7 @@ export function SearchInput({
         suggestion_id: item.id,
         suggestion_slug: item.slug ?? undefined,
       });
-      router.push(getLocalizedPath(locale, `/games/${target}`));
+      router.push(getGameDestination(locale, target).href);
     },
     [locale, router, trimmedQuery],
   );

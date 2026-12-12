@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { FavoriteToggleButton } from '@/components/game/favorite-toggle';
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { getGameDestination } from '@/lib/games/game-destination';
 import {
   LOCAL_FAVORITES_CHANGE_EVENT,
   readLocalFavoriteSlugs,
@@ -135,7 +136,7 @@ export function SavedGames({ locale }: SavedGamesProps) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {games.map(game => {
         const title = locale === 'en' ? game.titleEn : game.title;
-        const href = getLocalizedPath(locale, `/games/${game.slug}`);
+        const { href } = getGameDestination(locale, game.slug);
 
         return (
           <article
