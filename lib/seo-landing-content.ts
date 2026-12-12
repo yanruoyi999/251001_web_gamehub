@@ -4017,21 +4017,21 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       en: {
         metaTitle: 'Big Tower Tiny Square Walkthrough: Save the Pineapple',
         metaDescription:
-          'Climb the tower and save the Pineapple with practical double-jump, laser, moving-platform and checkpoint tips, plus guidance for Big Tower Tiny Square 2.',
+          'Learn how to wall jump in Big Tower Tiny Square, get past spikes and moving platforms, and climb from checkpoint to checkpoint to rescue the Pineapple.',
         heading: 'Big Tower Tiny Square Walkthrough: Save the Pineapple',
-        subheading: 'Fix the jump that keeps failing, climb to the summit, and use the same pattern-reading method in the sequel.',
+        subheading: 'Aim for the wall first. Press Space when the square touches it to spring toward the next ledge.',
         overview: [
           'Big Tower Tiny Square is a precision platformer where a tiny square climbs a deadly tower to rescue its pineapple from Big Square. It is famous for being hard but fair — every death teaches you the pattern, and generous checkpoints keep you moving.',
-          'This guide covers the controls and the techniques that clear the sections players rage-quit on. Use the developer link to open the game.',
+          'Open the developer’s game and try the move beside a safe wall before you take it into a spike room.',
         ],
         sections: [
           {
-            title: 'Quick Answer: Save the Second Jump',
-            body: 'To save the Pineapple, keep climbing toward the summit and treat each checkpoint as a separate timing puzzle. The most common mistake is spending the second jump immediately; hold it until the first jump reaches its apex or until the obstacle actually threatens you.',
+            title: 'How to wall jump',
+            body: 'Move with A and D or the arrow keys. Press Space to jump toward the wall. Release Space, then press it again when the square touches the wall. Steer toward the ledge as you bounce away.',
             bullets: [
-              'Save your second jump: do not waste the double jump early — hold it until you clear the obstacle.',
-              'Tap vs hold: a short tap gives a small hop, holding gives full height. Many gaps need a precise small jump.',
-              'Checkpoints are frequent: dying costs you seconds, not progress, so experiment freely.',
+              'If you fall straight down, watch for a gap between the square and the wall. Pressing Space in open air gives you no extra lift.',
+              'Try the same jump again from a little closer. Keep the takeoff point fixed once you can reach the wall.',
+              'Press R to retry from the last checkpoint. In water, press Space to swim.',
             ],
           },
           {
@@ -4040,16 +4040,16 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             bullets: [
               'Lasers and fireballs fire on a fixed cycle — wait, watch one full loop, then move on the gap.',
               'On moving platforms, jump with the platform’s motion, not against it.',
-              'When a jump feels too far, you almost always need to double jump at the apex, not at the start.',
+              'For a high ledge, look for a vertical surface across from it. Jump toward that surface, then push off it to reach the ledge.',
             ],
           },
           {
             title: 'Big Tower Tiny Square 2 Walkthrough Basics',
-            body: 'The sequel changes tower layouts and hazard combinations, so an original-game room map will not match. The transferable method is to stop at each safe tile, watch one complete hazard cycle, test the first jump without spending the second, and then use the extra jump only to correct height or distance.',
+            body: 'The sequel has its own layout. At a new checkpoint, pick the next safe landing and watch one full obstacle cycle before attempting the crossing.',
           },
           {
             title: 'Ending and Game Order',
-            body: 'If you are deciding where to start, play Big Tower Tiny Square first and then try Big Tower Tiny Square 2. The first game establishes the pineapple rescue objective and the checkpoint rhythm; the sequel is better treated as a separate set of rooms rather than a continuation with the same route. This guide does not invent a hidden ending or an unofficial level list when the live build does not document one.',
+            body: 'If you are deciding where to start, play Big Tower Tiny Square first. Rescue the Pineapple at the top of the tower, then try Big Tower Tiny Square 2 for a new set of rooms.',
           },
           {
             title: 'Safe Browser Play',
@@ -4062,12 +4062,12 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           { slug: 'tunnel-rush', pitch: 'Tunnel Rush is a pure reflex palate cleanser between tower attempts.' },
         ],
         faqs: [
-          { question: 'How do you save the Pineapple in Big Tower Tiny Square?', answer: 'Keep climbing to the summit; the Pineapple is the objective, not a hidden collectible. Break the route into checkpoint-sized rooms, watch each hazard cycle, and save the second jump for the last correction instead of using it immediately.' },
-          { question: 'How do you double jump in Big Tower Tiny Square?', answer: 'Press jump again while in mid-air. The trick is timing — save the second jump for the apex of your first jump to clear the longest gaps.' },
+          { question: 'How do you save the Pineapple in Big Tower Tiny Square?', answer: 'Climb to the top of the tower. Use each checkpoint to practice the next stretch and look for a wall opposite any ledge that seems out of reach.' },
+          { question: 'How do you wall jump in Big Tower Tiny Square?', answer: 'Jump toward a wall and press Space again on contact. If you press it while there is still a gap, move closer before taking off.' },
           { question: 'Is Big Tower Tiny Square hard?', answer: 'It is challenging but fair, with frequent checkpoints so deaths cost only a few seconds. Most hard sections are timing puzzles you learn by repetition.' },
-          { question: 'Is there a Big Tower Tiny Square 2 walkthrough?', answer: 'The sequel uses different rooms, but the same checkpoint method works: observe a full cycle, test the first jump, and reserve the second jump for a height or distance correction.' },
+          { question: 'Is there a Big Tower Tiny Square 2 walkthrough?', answer: 'Yes. Use the sequel guide for its different rooms. The checkpoint routine carries over. Pick a landing, watch the hazards and try one change at a time.' },
           { question: 'Does Big Tower Tiny Square have an ending?', answer: 'The documented objective is to climb the tower and save the Pineapple. Treat reaching the summit as the ending goal; Luma does not claim an extra hidden ending or publish an unverified room-by-room order.' },
-          { question: 'Which Big Tower Tiny Square game should I play first?', answer: 'Start with Big Tower Tiny Square, then try Big Tower Tiny Square 2. The first game teaches the core checkpoint and double-jump rhythm, while the sequel uses different rooms and tighter hazard combinations.' },
+          { question: 'Which Big Tower Tiny Square game should I play first?', answer: 'Start with Big Tower Tiny Square to practice wall jumps and checkpoints, then try the tighter layouts in Big Tower Tiny Square 2.' },
           { question: 'Do I need to download Big Tower Tiny Square?', answer: 'The developer offers a browser release. The developer also maintains an official itch.io page; avoid unofficial installers and browser extensions.' },
         ],
         externalLinks: [
@@ -4083,21 +4083,21 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       zh: {
         metaTitle: 'Big Tower Tiny Square 攻略:怎么救菠萝与通关技巧',
         metaDescription:
-          'Big Tower Tiny Square 通关攻略:用二段跳、激光周期、移动平台和存档点技巧爬上塔顶救回菠萝,并附续作通用打法。',
+          'Big Tower Tiny Square 攻略。学会贴墙按空格蹬墙跳，避开尖刺与激光，利用存档点一路爬到塔顶救菠萝。',
         heading: 'Big Tower Tiny Square 攻略:怎么救回菠萝',
-        subheading: '修正最常见的二段跳错误,逐个存档点爬到塔顶,并把读规律方法用于续作。',
+        subheading: '先跳向墙，等小方块贴住墙面再按空格，就能反弹到对面的平台。',
         overview: [
           'Big Tower Tiny Square 是一款精准平台游戏,小方块爬上致命高塔,从大方块手里救回菠萝。它以“又难又公平”著称——每次死亡都在教你规律,而密集的存档点让你不断前进。',
-          '这份攻略讲操作,以及能破掉玩家暴怒退出段落的技巧。游玩入口指向开发者的发布页面。',
+          '打开开发者的原版游戏，先找一面下方有安全平台的墙练习，再去挑战尖刺房。',
         ],
         sections: [
           {
-            title: '快速答案:留住第二跳',
-            body: '想救回菠萝,就要持续向塔顶推进,把每个存档点后的房间当成独立时机题。最常见错误是刚起跳就用掉第二跳;应等第一跳到最高点,或障碍真正逼近时再修正。',
+            title: '怎么蹬墙跳',
+            body: '用 A、D 或左右方向键移动。按空格向墙起跳，松开空格。等方块贴到墙面，再按一次空格，弹开后用方向键控制落点。',
             bullets: [
-              '留住第二跳:别太早浪费二段跳——憋到越过障碍再用。',
-              '点跳 vs 长按:轻点小跳,长按全高。很多缝隙需要精准的小跳。',
-              '存档点很密:死亡只损失几秒,不丢进度,放心试错。',
+              '如果方块直接掉下去，看看它和墙之间是否还留着缝。悬空按空格不会让方块再升高。',
+              '试着把起跳点往墙边挪一点。能稳定碰到墙以后，再练习蹬墙的时机。',
+              '按 R 回到最近的存档点。在水里按空格可以游泳。',
             ],
           },
           {
@@ -4106,11 +4106,11 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             bullets: [
               '激光和火球按固定周期发射——等一等,看完一个完整循环,踩空档过。',
               '移动平台上,顺着平台的运动方向跳,别逆着。',
-              '某个跳觉得太远时,几乎都是要在最高点二段跳,而不是起跳时就跳。',
+              '够不到高台时，先找高台对面的竖墙。向墙起跳，贴住后再蹬墙弹回高台。',
             ],
           },
-          { title: 'Big Tower Tiny Square 2 攻略基础', body: '续作的房间和障碍组合不同,原版房间路线不能直接套用。通用方法是停在安全格看完一个完整周期,第一次只测试基础跳,确认高度或距离不足后才在下一次用第二跳修正。' },
-          { title: '结局与游玩顺序', body: '如果你在决定先玩哪一作,建议先玩 Big Tower Tiny Square,再尝试 Big Tower Tiny Square 2。第一作先建立救菠萝目标、存档点和二段跳节奏,续作更像一组独立房间,不能直接套用原版路线。当前没有可靠来源时,本页不编造隐藏结局或未经验证的逐关顺序。' },
+          { title: 'Big Tower Tiny Square 2 攻略基础', body: '续作的房间布局不同。每到存档点，先选下一个安全落点，看一轮机关再起跳。' },
+          { title: '结局与游玩顺序', body: '建议先玩 Big Tower Tiny Square，爬到塔顶救回菠萝。再玩 Big Tower Tiny Square 2，挑战新的房间布局。' },
           { title: '安全浏览器游玩', body: '开发者 EvilObjective 在 itch.io 维护官方页面。Luma 使用浏览器嵌入,不要求插件或可执行安装包;遇到要求扩展、安装器或无关权限的镜像应直接离开。' },
         ],
         recommendations: [
@@ -4119,12 +4119,12 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           { slug: 'tunnel-rush', pitch: 'Tunnel Rush 是爬塔之间纯反应的清口小游戏。' },
         ],
         faqs: [
-          { question: 'Big Tower Tiny Square 怎么救菠萝?', answer: '持续爬到塔顶即可推进救菠萝目标,菠萝不是藏在支路里的收集品。把路线拆成一个个存档点房间,先看障碍周期,并把第二跳留到最后修正。' },
-          { question: 'Big Tower Tiny Square 怎么二段跳?', answer: '空中再按一次跳。诀窍在时机——把第二跳留到第一跳的最高点,用来越过最长的缝隙。' },
+          { question: 'Big Tower Tiny Square 怎么救菠萝?', answer: '沿存档点一路爬到塔顶。遇到够不到的台阶时，先看看对面有没有能借力的墙。' },
+          { question: 'Big Tower Tiny Square 怎么蹬墙跳？', answer: '向墙起跳，贴住墙面时再按空格。如果总在碰墙前掉下来，就靠近墙一点再起跳。' },
           { question: 'Big Tower Tiny Square 难吗?', answer: '有挑战但公平,存档点密集,死亡只损失几秒。大多数难段是靠反复练习掌握的时机谜题。' },
-          { question: 'Big Tower Tiny Square 2 怎么过?', answer: '续作房间不同,但可沿用存档点打法:看完一个障碍周期,先测试基础跳,再把第二跳用于修正高度或距离。' },
+          { question: 'Big Tower Tiny Square 2 怎么过?', answer: '先看完一轮机关，再选落点。每次从存档点重试时，只调整起跳位置或出发时间中的一项。' },
           { question: 'Big Tower Tiny Square 有结局吗?', answer: '目前可核对的目标是爬到塔顶救回菠萝。可以把到达塔顶视为通关目标;没有可靠来源时,Luma 不宣称存在额外隐藏结局,也不发布未经验证的逐关顺序。' },
-          { question: 'Big Tower Tiny Square 两作先玩哪个?', answer: '建议先玩第一作 Big Tower Tiny Square,再玩 Big Tower Tiny Square 2。第一作先教会存档点和二段跳节奏,续作房间不同、障碍组合更紧。' },
+          { question: 'Big Tower Tiny Square 两作先玩哪个?', answer: '建议先玩原版，练熟蹬墙跳和存档点路线，再挑战续作的房间。' },
           { question: 'Big Tower Tiny Square 需要下载吗?', answer: '开发者在 itch.io 发布了浏览器版。请避开非官方安装器。' },
         ],
         externalLinks: [
@@ -4157,7 +4157,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       en: {
         metaTitle: 'Big Tower Tiny Square 2 Walkthrough: Jumps, Checkpoints and Safe Play',
         metaDescription:
-          'A practical Big Tower Tiny Square 2 walkthrough for double jumps, moving hazards, checkpoint practice, mobile limits, safe browser play and related precision games.',
+          'Practice Big Tower Tiny Square 2 with a checkpoint routine for moving platforms, tight gaps and late rooms. Learn how to adjust your takeoff and landing.',
         heading: 'Big Tower Tiny Square 2 Walkthrough: Checkpoint-by-Checkpoint Tips',
         subheading:
           'Use a safer retry method for hard jumps, moving hazards, and late-tower rooms without downloading an installer.',
@@ -4169,27 +4169,27 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             title: 'Quick Answer: Treat Every Checkpoint as a Mini Level',
             body:
-              'The fastest way to beat Big Tower Tiny Square 2 is to stop rushing after each respawn. Stand still on the safe tile, watch one full hazard cycle, make one clean first jump, then save your second jump only for height or distance correction.',
+              'Pick one landing from the checkpoint and watch a complete obstacle cycle. Try to land there twice in a row before attempting the next section.',
             bullets: [
-              'Do not spend the double jump at takeoff unless the gap clearly requires immediate height.',
+              'Choose a mark on the floor to use as your takeoff point.',
               'Use the first death in a room to learn timing, not to force a lucky clear.',
               'If a platform moves, jump with its direction and land before trying the next hazard.',
             ],
           },
           {
-            title: 'Controls and Double-Jump Timing',
+            title: 'Choosing a takeoff point',
             body:
-              'Use the keyboard whenever possible. Arrow keys or WASD handle movement, and jump timing matters more than holding a direction. A short tap creates a low hop for tight spikes; holding jump gives more height but can push you into ceiling hazards.',
+              'Start each attempt from the same spot. If the square keeps falling just short, move your takeoff closer to the edge and keep the rest of the route unchanged.',
             bullets: [
-              'Low spikes: use a short tap and keep the second jump unused.',
-              'Long gaps: jump, wait until the square begins to fall, then trigger the second jump.',
-              'Vertical shafts: jump close to the wall, then correct with the second jump near the apex.',
+              'Low spikes can catch the back corner of the square. Leave enough room to clear the whole row.',
+              'For long gaps, aim for the near edge of the destination platform and ease off as soon as you land.',
+              'In vertical shafts, locate a safe ledge before going up. Check where the ceiling closes in.',
             ],
           },
           {
             title: 'Moving Platforms, Lasers and Late-Tower Rooms',
             body:
-              'Most late rooms are rhythm puzzles. Watch the obstacle cycle before moving, then commit to one clear action. When you die, adjust one variable at a time: start later, start earlier, jump lower, or delay the second jump.',
+              'Watch one full cycle. On the next attempt, change just your starting time or just your takeoff point so you can tell which change helped.',
             bullets: [
               'For moving platforms, wait until the platform is already traveling toward your landing point.',
               'For lasers, move after seeing a full off-on-off cycle instead of guessing the first opening.',
@@ -4209,7 +4209,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             title: 'When to Use the First Game Walkthrough',
             body:
-              'The original Big Tower Tiny Square walkthrough is still useful because it explains the pineapple objective, checkpoint mindset, and double-jump discipline. Use it for fundamentals, then return here for sequel-specific retry habits and harder room pacing.',
+              'The original Big Tower Tiny Square walkthrough shows how to use wall jumps and checkpoints to rescue the Pineapple. The sequel uses different rooms, so choose your landing spots again.',
           },
         ],
         recommendations: [
@@ -4219,10 +4219,10 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           { slug: 'tunnel-rush', pitch: 'Tunnel Rush is a reflex-heavy break when repeated platformer rooms start to feel stale.' },
         ],
         faqs: [
-          { question: 'How do you beat Big Tower Tiny Square 2?', answer: 'Break the tower into checkpoint rooms. Watch the hazard cycle, test the first jump, and save the double jump for the final correction. Most rooms become easier when you change only one timing detail after each death.' },
+          { question: 'How do you beat Big Tower Tiny Square 2?', answer: 'Start at the checkpoint and choose one safe landing at a time. Watch the hazard cycle, then adjust your takeoff until you can repeat the crossing.' },
           { question: 'Is Big Tower Tiny Square 2 harder than the first game?', answer: 'It can feel harder because rooms are tighter and retries come faster. The same checkpoint method works, but you need cleaner low jumps and more patience with moving hazards.' },
           { question: 'Can I play Big Tower Tiny Square 2 unblocked in a browser?', answer: 'Use the developer’s page to check browser availability. Avoid mirrors that require installers or extensions.' },
-          { question: 'What controls work best for Big Tower Tiny Square 2?', answer: 'Keyboard controls work best. Touch play is possible for basic rooms, but later double-jump corrections are easier with arrow keys or WASD.' },
+          { question: 'What controls work best for Big Tower Tiny Square 2?', answer: 'Try a keyboard if you find touch controls hard to place. Practice stopping on a safe platform before crossing a narrow one.' },
           { question: 'What should I play after Big Tower Tiny Square 2?', answer: 'Try the original Big Tower Tiny Square for the pineapple rescue route, OvO for faster parkour, G-Switch 3 for gravity flips, or Tunnel Rush for a reflex challenge.' },
         ],
         externalLinks: [
@@ -4237,9 +4237,9 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ctaDescription: 'Continue with platformers, keyboard games, and short browser challenges.',
       },
       zh: {
-        metaTitle: 'Big Tower Tiny Square 2 攻略:二段跳、存档点与安全浏览器玩法',
+        metaTitle: 'Big Tower Tiny Square 2 攻略：起跳点、存档点与移动平台',
         metaDescription:
-          'Big Tower Tiny Square 2 攻略:讲二段跳、移动障碍、存档点练习、手机体验、安全浏览器玩法和相关精准平台游戏。',
+          '在 Big Tower Tiny Square 2 中练习选择起跳点和落点，利用存档点分段通过尖刺、移动平台与狭窄通道。',
         heading: 'Big Tower Tiny Square 2 攻略:按存档点拆解难段',
         subheading:
           '用更稳的重试方法处理难跳、移动障碍和后段房间,不下载安装器也能练习。',
@@ -4251,27 +4251,27 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             title: '快速答案:把每个存档点当成小关卡',
             body:
-              'Big Tower Tiny Square 2 最快的通关方式不是复活后立刻冲。先站在安全格,看完整个障碍周期,做一次干净的第一跳,再把第二跳留给高度或距离修正。',
+              '从存档点开始，选定下一个安全落点，看完一轮机关。连续两次都能落稳以后，再尝试下一段。',
             bullets: [
-              '除非缺口明确需要起跳即补高度,否则不要一开始就用掉二段跳。',
+              '在地面找个标记，每次都从那里起跳。',
               '第一次死亡用来读时机,不要指望硬凑幸运过关。',
               '移动平台出现时,顺着平台移动方向跳,落稳后再处理下一处障碍。',
             ],
           },
           {
-            title: '操作和二段跳时机',
+            title: '怎样选择起跳点',
             body:
-              '能用键盘就优先用键盘。方向键或 WASD 控制移动,跳跃时机比一直按方向更重要。轻点是低跳,适合窄尖刺;长按高度更高,但容易撞到顶部障碍。',
+              '每次从同一个位置出发。如果总差一点才够到平台，把起跳点向边缘挪一点，其他动作保持不变。',
             bullets: [
-              '低尖刺:轻点小跳,先别用二段跳。',
-              '长缺口:先跳,等方块开始下落时再补第二跳。',
-              '竖直通道:贴近墙边起跳,到最高点附近再二段修正。',
+              '遇到低矮的尖刺，给方块后角也留出越过整排尖刺的距离。',
+              '跨长缺口时瞄准对面平台的近端，落地就松开方向键。',
+              '进入竖井前先找能停脚的台阶，再观察上方哪段会碰到天花板。',
             ],
           },
           {
             title: '移动平台、激光和后段房间',
             body:
-              '多数后段房间其实是节奏题。先看障碍周期,再只做一个明确动作。死亡后一次只改一个变量:早一点、晚一点、跳低一点,或延后二段跳。',
+              '观察机关完整运行一轮。下次只改出发时间或起跳位置中的一项，看看究竟哪处调整有效。',
             bullets: [
               '移动平台:等平台已经朝你的落点移动时再起跳。',
               '激光:看完一次“关闭-开启-关闭”循环后再动,别抢第一个空档。',
@@ -4291,7 +4291,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             title: '什么时候回看第一作攻略',
             body:
-              '原版 Big Tower Tiny Square 攻略仍然有用,因为它解释了救菠萝目标、存档点思路和二段跳纪律。先用它补基础,再回到本页处理续作更紧的房间节奏。',
+              '原版攻略讲了怎样蹬墙跳、利用存档点救回菠萝。续作的房间不同，需要重新选择落点。',
           },
         ],
         recommendations: [
@@ -4301,10 +4301,10 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           { slug: 'tunnel-rush', pitch: '重复爬塔累了时,Tunnel Rush 是更纯粹的反应挑战。' },
         ],
         faqs: [
-          { question: 'Big Tower Tiny Square 2 怎么过?', answer: '把高塔拆成一个个存档点房间。先看障碍周期,测试第一跳,把二段跳留到最后修正。多数房间只要每次死亡后调整一个时机变量,就会逐渐稳定。' },
+          { question: 'Big Tower Tiny Square 2 怎么过?', answer: '从存档点开始，一次只练到下一个安全落点。先看一轮机关，再微调起跳点，直到能稳定通过。' },
           { question: 'Big Tower Tiny Square 2 比第一作难吗?', answer: '会更紧一些,因为房间更窄、重试节奏更快。同样的存档点方法仍然有效,只是需要更干净的小跳和更耐心地等待移动障碍。' },
           { question: 'Big Tower Tiny Square 2 能在浏览器无屏蔽玩吗?', answer: '到开发者页面确认浏览器版本。避开要求安装器或扩展的镜像。' },
-          { question: 'Big Tower Tiny Square 2 用什么操作最好?', answer: '键盘最好。触屏可以处理基础房间,但后段二段跳修正用方向键或 WASD 更稳定。' },
+          { question: 'Big Tower Tiny Square 2 用什么操作最好?', answer: '触屏不易控制时可以试试键盘。先在宽平台练习停稳，再去过窄台。' },
           { question: 'Big Tower Tiny Square 2 之后玩什么?', answer: '想看救菠萝路线玩第一作 Big Tower Tiny Square;想要更快跑酷玩 OvO;想练重力翻转玩 G-Switch 3;想换成反应挑战玩 Tunnel Rush。' },
         ],
         externalLinks: [
@@ -4674,7 +4674,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             title: 'The Best OvO Alternatives',
             body: 'Each of these takes OvO’s core appeal — skill, timing, and retry-until-you-master-it — in a different direction.',
             bullets: [
-              'Big Tower Tiny Square — vertical precision platforming with a double jump; the closest match to OvO’s feel.',
+              'Big Tower Tiny Square — vertical precision platforming with wall jumps; the closest match to OvO’s feel.',
               'G-Switch 3 — flip gravity to run on ceilings, with up to 8-player multiplayer.',
               'Tunnel Rush — pure 3D reflex dodging when you want speed over platforming.',
               'Drive Mad — physics-driving puzzles with the same fair-but-hard difficulty.',
@@ -4705,7 +4705,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
         ],
         recommendations: [
-          { slug: 'big-tower-tiny-square', pitch: 'The closest to OvO — precise vertical platforming with a double jump and frequent checkpoints.' },
+          { slug: 'big-tower-tiny-square', pitch: 'The closest to OvO — precise vertical platforming with wall jumps and frequent checkpoints.' },
           { slug: 'tunnel-rush', pitch: 'Pure reflex: dodge a spinning 3D tunnel of obstacles at rising speed.' },
           { slug: 'drive-mad', pitch: 'Physics-driving puzzles, fair-but-hard, with the same one-more-try loop.' },
         ],
@@ -4745,7 +4745,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             title: '最佳 OvO 替代品',
             body: '这几款各自把 OvO 的核心魅力——技巧、时机、练到精通为止——带向不同方向。',
             bullets: [
-              'Big Tower Tiny Square —— 带二段跳的垂直精准平台,最接近 OvO 的手感。',
+              'Big Tower Tiny Square —— 带蹬墙跳的垂直精准平台,最接近 OvO 的手感。',
               'G-Switch 3 —— 翻转重力在天花板上跑,最多 8 人多人。',
               'Tunnel Rush —— 想要速度而非平台跳跃时的纯 3D 反应躲避。',
               'Drive Mad —— 物理驾驶谜题,同样又公平又难。',
@@ -4773,7 +4773,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
         ],
         recommendations: [
-          { slug: 'big-tower-tiny-square', pitch: '最接近 OvO——带二段跳、存档点密集的精准垂直平台。' },
+          { slug: 'big-tower-tiny-square', pitch: '最接近 OvO——带蹬墙跳、存档点密集的精准垂直平台。' },
           { slug: 'tunnel-rush', pitch: '纯反应:在不断提速的旋转 3D 隧道里躲障碍。' },
           { slug: 'drive-mad', pitch: '物理驾驶谜题,又公平又难,同样的“再来一次”循环。' },
         ],

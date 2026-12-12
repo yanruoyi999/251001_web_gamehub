@@ -708,37 +708,37 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
   },
   'big-tower-tiny-square': {
     en: {
-      metaTitle: 'Big Tower Tiny Square Online - Controls, Double Jump and Tips',
+      metaTitle: 'Big Tower Tiny Square Controls, Wall Jumps and Tips',
       metaDescription:
-        'Play Big Tower Tiny Square online with double-jump controls, tower climbing tips, spike and laser advice, FAQs, and related platformer guides.',
+        'Practice Big Tower Tiny Square wall jumps with the original controls, checkpoint shortcuts and tips for avoiding spikes and lasers.',
       title: 'Big Tower Tiny Square quick guide',
       summary:
-        'Big Tower Tiny Square is a precision platformer about patient climbing, double-jump timing, and learning each hazard pattern before committing. The tower looks simple, but every spike, laser, and moving platform asks for controlled jumps instead of rushing.',
+        'Move with A and D or the arrow keys. Press Space to jump and press it again against a wall to bounce off toward the next ledge.',
       overview: [
         'The useful mindset is to treat every room as a rhythm test. Watch a laser cycle, test one jump arc, and use checkpoints as practice points rather than proof that you failed.',
-        'This detail page gives the compact version of the walkthrough: what the controls do, when to save the double jump, and how to stop losing runs to panic movement.',
+        'If you keep falling short, aim for the wall first. Watch the edge of the square to see when it makes contact.',
       ],
       howToPlay: [
         'Climb upward through the tower, avoid spikes, lasers, and moving hazards, and reach the next checkpoint.',
-        'Use the first jump to set direction and save the second jump until the gap or obstacle actually demands it.',
+        'Jump toward the wall, release Space, then press Space when the square touches the wall.',
         'Pause near safe ledges to read the next cycle before moving into a trap-heavy section.',
       ],
       controls: [
-        { label: 'Move', value: 'Use the arrow keys or WASD in most browser builds.' },
-        { label: 'Jump / double jump', value: 'Press jump once from the ground, then press again in mid-air when you need extra height or distance.' },
-        { label: 'Retry from checkpoint', value: 'After a mistake, restart from the latest checkpoint and adjust only one timing detail.' },
+        { label: 'Move', value: 'Use A and D or the arrow keys.' },
+        { label: 'Jump / wall jump', value: 'Press Space on the ground to jump or against a wall to push off.' },
+        { label: 'Retry from checkpoint', value: 'Press R to return to your last checkpoint.' },
       ],
       tips: [
-        'Save the second jump until the top of the arc; using it too early makes long gaps feel impossible.',
+        'If the jump fails, start closer to the wall. Pressing Space in open air will not give you extra height.',
         'For lasers and fireballs, watch one full cycle before committing to a route.',
         'Small hops matter. Some narrow ledges are easier with a short tap than a full-height jump.',
         'If a room keeps beating you, slow down and solve the first obstacle cleanly before worrying about the exit.',
       ],
       faqs: [
         {
-          question: 'How do you double jump in Big Tower Tiny Square?',
+          question: 'How do I wall jump in Big Tower Tiny Square?',
           answer:
-            'Press jump again while in the air. The safest timing is often near the top of your first jump, not immediately after takeoff.',
+            'Press Space when the square is next to a wall. Aim toward the ledge as you bounce off.',
         },
         {
           question: 'Why is Big Tower Tiny Square so hard?',
@@ -748,14 +748,14 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is Big Tower Tiny Square better on keyboard or mobile?',
           answer:
-            'Keyboard is more reliable for precise double jumps. Mobile may work for casual attempts, but difficult rooms are easier on desktop.',
+            'A keyboard lets you steer with one hand and time the wall jump with the other. Follow the on-screen controls if you use a touch device.',
         },
       ],
       relatedGuides: [
         {
           slug: 'big-tower-tiny-square-walkthrough',
           title: 'Big Tower Tiny Square walkthrough',
-          description: 'A deeper guide to double jumps, spike rooms, lasers, and tower checkpoints.',
+          description: 'Practice wall jumps and plan routes past spikes, lasers and checkpoints.',
         },
         {
           slug: 'games-like-ovo',
@@ -765,36 +765,36 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       ],
     },
     zh: {
-      metaTitle: 'Big Tower Tiny Square 在线玩 - 二段跳、爬塔操作与技巧',
+      metaTitle: 'Big Tower Tiny Square 操作、蹬墙跳与爬塔技巧',
       metaDescription:
-        '在线玩 Big Tower Tiny Square，查看二段跳操作、爬塔技巧、尖刺与激光应对、FAQ 和相关平台游戏攻略。',
+        '掌握 Big Tower Tiny Square 的蹬墙跳和存档点操作，练习躲避尖刺和激光，逐段爬上高塔。',
       title: 'Big Tower Tiny Square 快速玩法指南',
       summary:
-        'Big Tower Tiny Square 是一款精准平台游戏，核心在耐心爬塔、二段跳时机，以及行动前读懂每个陷阱规律。高塔看起来简单，但每处尖刺、激光和移动平台都要求玩家控制跳跃，而不是盲目冲刺。',
+        '用 A、D 或左右方向键移动，按空格起跳。贴住墙面时再按空格，方块就会向外弹开。',
       overview: [
         '更有效的思路是把每个房间当成节奏测试。先看一轮激光，试一次跳跃弧线，把存档点当成练习点，而不是失败证明。',
-        '这个详情页提供精简版攻略：操作怎么用、什么时候保留二段跳，以及如何避免因为慌乱移动而连续失误。',
+        '总是跳不够远时，先找到可以借力的墙，盯住方块边缘，等它碰到墙再按空格。',
       ],
       howToPlay: [
         '一路向上爬塔，避开尖刺、激光和移动机关，到达下一个存档点。',
-        '第一次跳跃用来确定方向，第二段跳留到缺口或障碍真正需要时再用。',
+        '向墙起跳后松开空格，贴住墙时再按一次，弹开后控制落点。',
         '在安全平台边缘先停一下，读清下一段机关节奏再行动。',
       ],
       controls: [
-        { label: '移动', value: '大多数浏览器版本使用方向键或 WASD。' },
-        { label: '跳跃 / 二段跳', value: '地面起跳后，在空中再次按跳跃键获得额外高度或距离。' },
-        { label: '从存档点重试', value: '失败后从最近存档点继续，每次只调整一个时机细节。' },
+        { label: '移动', value: '按 A、D 或左右方向键。' },
+        { label: '跳跃 / 蹬墙跳', value: '在地面按空格起跳，贴墙时按空格蹬离墙面。' },
+        { label: '从存档点重试', value: '按 R 回到最近的存档点。' },
       ],
       tips: [
-        '把第二段跳留到第一跳最高点附近，太早使用会让长距离缺口变难。',
+        '如果在碰墙前就掉了下去，把起跳点挪近一些。悬空按空格不能增加高度。',
         '遇到激光和火球，先看完整一轮循环再走。',
         '小跳很重要。有些窄平台用轻点短跳比满高度跳更稳定。',
         '如果某个房间反复失败，先慢下来解决第一个障碍，再考虑出口。',
       ],
       faqs: [
         {
-          question: 'Big Tower Tiny Square 怎么二段跳？',
-          answer: '空中再按一次跳跃键即可。最稳的时机通常是在第一跳接近最高点时，而不是刚起跳就按。',
+          question: 'Big Tower Tiny Square 怎么蹬墙跳？',
+          answer: '贴到墙面时按空格，方块就会弹开。用方向键调整落点。',
         },
         {
           question: 'Big Tower Tiny Square 为什么这么难？',
@@ -802,14 +802,14 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Big Tower Tiny Square 用键盘还是手机更好？',
-          answer: '精准二段跳更适合键盘。手机可以随手玩，但困难房间更建议用桌面端。',
+          answer: '键盘可以一手控制方向，另一手掌握蹬墙时机。使用触屏时请跟随屏幕操作提示。',
         },
       ],
       relatedGuides: [
         {
           slug: 'big-tower-tiny-square-walkthrough',
           title: 'Big Tower Tiny Square 攻略',
-          description: '更详细的二段跳、尖刺房、激光和存档点打法。',
+          description: '练习蹬墙跳，规划经过尖刺、激光和存档点的路线。',
         },
         {
           slug: 'games-like-ovo',
