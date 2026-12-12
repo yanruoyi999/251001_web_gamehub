@@ -6,6 +6,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
   ['google-snake-mods', SNAKE_ACTIONS],
   ['google-snake-level-editor', SNAKE_ACTIONS],
   ['drive-mad-walkthrough', PUBLISHER_PLAY_ACTIONS],
+  ['big-tower-tiny-square-walkthrough', PUBLISHER_PLAY_ACTIONS],
   ['drive-mad-level-tips', PUBLISHER_PLAY_ACTIONS],
   ['apple-knight-mini-dungeons-guide', PUBLISHER_PLAY_ACTIONS],
   ['farkle-scoring', new Set(['score_check'])],

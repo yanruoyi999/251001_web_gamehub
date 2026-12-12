@@ -30,6 +30,19 @@ describe('bounded guide intent', () => {
       guide_slug: 'krillion', action, locale: 'en', schema_version: 2,
     }, { waitForInitialization: true });
   });
+  it.each(['en', 'zh'])('counts one original Big Tower publisher click in %s', locale => {
+    trackInteraction.mockClear();
+    const guideSlug = 'big-tower-tiny-square-walkthrough';
+    const link = GuideIntentLink({
+      guideSlug, locale, action: 'publisher_play', waitForInitialization: true,
+      href: 'https://evilobjective.itch.io/bigtowertinysquarefree', target: '_blank', children: 'Play',
+    });
+    expect(trackInteraction).not.toHaveBeenCalled();
+    link.props.onClick();
+    expect(trackInteraction).toHaveBeenCalledExactlyOnceWith('guide_intent_click', {
+      guide_slug: guideSlug, action: 'publisher_play', locale, schema_version: 2,
+    }, { waitForInitialization: true });
+  });
   it('does not collect events on unrelated guides', () => {
     trackInteraction.mockClear();
     GuideIntentLink({ guideSlug: 'other-guide', action: 'source_status', locale: 'en', href: '#details', children: 'Read' }).props.onClick();
@@ -81,7 +94,8 @@ describe('bounded guide intent', () => {
     ['word-chain-game-examples', 'https://unknown.test/', 'en'],
     ['word-chain-game-examples', 'practice_entry', 'en-US'],
     ['drive-mad-walkthrough', 'source_status', 'en'],
-    ['big-tower-tiny-square-walkthrough', 'publisher_play', 'en'],
+    ['big-tower-tiny-square-walkthrough', 'source_status', 'en'],
+    ['big-tower-tiny-square-2-walkthrough', 'publisher_play', 'en'],
     ['apple-knight-mini-dungeons-guide', 'publisher_play', 'en-US'],
     ['farkle-scoring', 'score_check', 'en-US'],
     ['cribbage-scoring-chart', 'score_check', 'en'],
