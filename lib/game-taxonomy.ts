@@ -1,5 +1,5 @@
-import { getLocalizedPath, type Locale } from '@/i18n/config';
-import legacyGuideRedirects from '@/lib/games/legacy-guide-redirects.json';
+import type { Locale } from '@/i18n/config';
+import { getGameDestination } from '@/lib/games/game-destination';
 import { mockGames, type MockCategory, type MockGame, type MockTag } from '@/lib/mock-games';
 import { shouldPromoteGameInCollections } from '@/lib/games/quality-policy';
 
@@ -54,17 +54,11 @@ export function shouldIndexTagEntry(entry: TaxonomyEntry<MockTag>) {
 }
 
 export function getTaxonomyGameLink(locale: Locale, slug: string) {
-  if (Object.hasOwn(legacyGuideRedirects, slug)) {
-    const guide = legacyGuideRedirects[slug as keyof typeof legacyGuideRedirects];
-    return {
-      href: getLocalizedPath(locale, `/guides/${guide}`),
-      label: locale === 'zh' ? '查看攻略' : 'Read the guide',
-    };
-  }
-  return {
-    href: getLocalizedPath(locale, `/games/${slug}`),
-    label: locale === 'zh' ? '打开游戏详情' : 'Open game details',
-  };
+  const { href, isGuide } = getGameDestination(locale, slug);
+  const label = isGuide
+    ? (locale === 'zh' ? '查看攻略' : 'Read the guide')
+    : (locale === 'zh' ? '打开游戏详情' : 'Open game details');
+  return { href, label };
 }
 
 export function pickLocalizedLabel(

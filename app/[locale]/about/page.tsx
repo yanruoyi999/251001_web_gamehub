@@ -392,7 +392,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             </p>
             <p className="text-gray-700">
               📝 {isZh ? '更多信息' : 'More info'}:{' '}
-              <Link href={`/${locale}/contact`} className="text-indigo-600 hover:text-indigo-500">
+              <Link href={getLocalizedPath(locale, '/contact')} className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? '联系页面' : 'Contact Page'}
               </Link>
             </p>

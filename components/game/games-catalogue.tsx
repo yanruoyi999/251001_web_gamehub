@@ -11,6 +11,7 @@ import { CollapsibleGameFilters } from '@/components/game/collapsible-game-filte
 import { EditorialCardImage } from '@/components/game/editorial-cover';
 import { PortalRail } from '@/components/layout/PortalRail';
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { getGameDestination } from '@/lib/games/game-destination';
 import { getGameCover } from '@/lib/games/cover-art';
 import { GAME_SORT_OPTIONS, type GamesPageFilters } from '@/lib/games/games-page-filters';
 import type { getCatalogueUiCapabilities } from '@/lib/games/catalog-mode';
@@ -393,6 +394,7 @@ export function GamesCatalogue({
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
           {games.map(game => {
+            const { href } = getGameDestination(locale, game.slug);
             const displayTitle =
               locale === 'en' ? (game.titleEn ?? game.title) : game.title;
             const statusLabel = t(`status.${game.status ?? 'active'}`);
@@ -412,7 +414,7 @@ export function GamesCatalogue({
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-md border-[#dce4df] bg-white transition hover:-translate-y-0.5 hover:border-emerald-700/60 hover:shadow-[0_8px_20px_-16px_rgba(16,58,38,0.65)] dark:border-border dark:bg-card"
               >
                 <Link
-                  href={getLocalizedPath(locale, `/games/${game.slug}`)}
+                  href={href}
                   className="relative block aspect-[4/3] overflow-hidden bg-[#102033]"
                   aria-label={displayTitle}
                 >
@@ -464,7 +466,7 @@ export function GamesCatalogue({
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="line-clamp-1 text-xs font-black leading-4 text-foreground sm:text-sm">
                       <Link
-                        href={getLocalizedPath(locale, `/games/${game.slug}`)}
+                        href={href}
                         className="hover:text-primary"
                       >
                         {displayTitle}

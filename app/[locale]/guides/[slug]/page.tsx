@@ -1,4 +1,5 @@
 import { BRAINROT_REFLEX_PATH } from '@/lib/games/brainrot-reflex-seo';
+import { getGameDestination } from '@/lib/games/game-destination';
 import { getGuideCover } from '@/lib/games/cover-art';
 import { EditorialCardImage, EditorialCover } from '@/components/game/editorial-cover';
 import type { Metadata } from 'next';
@@ -737,6 +738,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 ? (game?.description ?? '')
                 : (game?.descriptionEn ?? game?.description ?? '');
 
+            const { href, isGuide } = getGameDestination(locale, item.slug);
+            const showGuideLabel = iphoneGuide || isGuide;
             const guideLabel = locale === 'zh'
               ? `看玩法攻略：${gameTitle}`
               : `Read the gameplay guide for ${gameTitle}`;
@@ -749,8 +752,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
                   <EditorialCardImage src={game.thumbnailUrl} />
                 ) : game?.thumbnailUrl.startsWith('/game-screenshots/') ? (
                   <Link
-                    href={getLocalizedPath(locale, `/games/${item.slug}`)}
-                    aria-label={iphoneGuide ? guideLabel : (locale === 'zh' ? `打开${gameTitle}` : `Open ${gameTitle}`)}
+                    href={href}
+                    aria-label={showGuideLabel ? guideLabel : (locale === 'zh' ? `打开${gameTitle}` : `Open ${gameTitle}`)}
                     className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden border-b border-border bg-muted">
@@ -776,10 +779,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
                   {!iphoneGuide && <p className="sr-only">{item.pitch}</p>}
                   <div className="mt-2">
                     <Link
-                      href={getLocalizedPath(locale, `/games/${item.slug}`)}
+                      href={href}
                       className="inline-flex items-center text-primary transition hover:text-primary/80"
                     >
-                      {iphoneGuide ? guideLabel : locale === 'zh'
+                      {showGuideLabel ? guideLabel : locale === 'zh'
                         ? `查看 ${gameTitle} 游戏详情`
                         : `See ${gameTitle} browser game details`}{' '}
                       →

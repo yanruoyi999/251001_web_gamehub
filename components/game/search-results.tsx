@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl/react';
 import { EditorialCardImage } from '@/components/game/editorial-cover';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { getGameDestination } from '@/lib/games/game-destination';
 import { getGameCover } from '@/lib/games/cover-art';
 import type { SearchResult } from '@/services/search.service';
 
@@ -68,7 +69,7 @@ export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {result.games.map(game => {
               const displayTitle = locale === 'en' ? game.titleEn ?? game.title : game.title;
-              const gameHref = getLocalizedPath(locale, `/games/${game.slug ?? game.id}`);
+              const { href: gameHref, isGuide } = getGameDestination(locale, game.slug ?? String(game.id));
               const cover = getGameCover(game.slug);
 
               return (
@@ -93,7 +94,7 @@ export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse 
                       href={gameHref}
                       className="inline-flex text-sm font-medium text-indigo-600 hover:text-indigo-500"
                     >
-                      {t('viewDetails')}
+                      {isGuide ? (locale === 'zh' ? '查看攻略' : 'Read the guide') : t('viewDetails')}
                     </Link>
                   </CardContent>
                 </Card>
