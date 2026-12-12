@@ -1,3 +1,4 @@
+import { BRAINROT_REFLEX_PATH } from '@/lib/games/brainrot-reflex-seo';
 import { getGuideCover } from '@/lib/games/cover-art';
 import { EditorialCardImage, EditorialCover } from '@/components/game/editorial-cover';
 import type { Metadata } from 'next';
@@ -126,6 +127,23 @@ interface GuidePageProps {
 }
 
 const gameIndex = new Map(mockGames.map(game => [game.slug, game]));
+const outlineQuiz = {
+  path: '/games/country-shape-quiz',
+  action: 'play_country_shape',
+  en: 'Play Country Shape Quiz — guess the country from its outline',
+  zh: '看轮廓猜国家，试试你能认出几个',
+};
+const playableGuides = new Map([
+  ['games-to-play-when-bored', outlineQuiz],
+  ['best-browser-games-5-minute-break', outlineQuiz],
+  ['brainrot-games', {
+    path: BRAINROT_REFLEX_PATH,
+    action: 'play_brainrot_reflex',
+    en: 'Play Luma’s 20-second reflex challenge',
+    zh: '玩一局 Luma 原创的 20 秒反应挑战',
+  }],
+]);
+
 const publisherPlayLinks: Record<string, { url: string; title: string; action?: 'standard_snake' | 'publisher_play' }> = {
   'google-snake-mods': { url: 'https://www.google.com/fbx?fbx=snake_arcade', title: 'Google', action: 'standard_snake' },
   'drive-mad-walkthrough': { url: 'https://play.fancade.com/5F084A0BCE06B710', title: 'Fancade', action: 'publisher_play' },
@@ -235,6 +253,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
     ],
   };
   const structuredData = [jsonLdArticle, jsonLdFaq, jsonLdBreadcrumb];
+  const playable = playableGuides.get(page.slug);
   const relatedPages = getRelatedPages(page, locale);
   const isCribbageGuide = page.slug === 'cribbage-scoring-chart';
   const isCrazyEights = page.slug === 'crazy-eights-rules';
@@ -401,6 +420,18 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <p className="mt-2 text-sm leading-6 text-foreground/90 sm:text-base">
           {quickAnswer.body}
         </p>
+        {playable ? (
+          <GuideIntentLink
+            guideSlug={page.slug}
+            locale={locale}
+            href={getLocalizedPath(locale, playable.path)}
+            action={playable.action}
+            clientNavigation
+            className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {playable[locale]} →
+          </GuideIntentLink>
+        ) : null}
         {content.quickPicks?.length ? <GuideQuickPicks guideSlug={page.slug} locale={locale} picks={content.quickPicks} /> : null}
         {isSnakeGuide ? primarySourceLink : null}
         {earlyRelatedPage ? (
