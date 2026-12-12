@@ -22,6 +22,22 @@ describe('bounded guide intent', () => {
     expect(trackInteraction).toHaveBeenCalledTimes(1);
     expect(trackInteraction).toHaveBeenCalledWith('guide_intent_click', { guide_slug: 'google-snake-mods', action: 'mod_web', locale: 'en', schema_version: 2 });
   });
+  it.each([
+    ['games-to-play-when-bored', 'play_country_shape'],
+    ['best-browser-games-5-minute-break', 'play_country_shape'],
+    ['brainrot-games', 'play_brainrot_reflex'],
+  ])('measures one navigation from %s in either language', (guideSlug, action) => {
+    for (const locale of ['en', 'zh']) {
+      trackInteraction.mockClear();
+      const link = GuideIntentLink({ guideSlug, locale, action, href: '/games/example', clientNavigation: true, children: 'Play' });
+      expect(trackInteraction).not.toHaveBeenCalled();
+      link.props.onNavigate();
+      expect(trackInteraction).toHaveBeenCalledExactlyOnceWith('guide_intent_click', {
+        guide_slug: guideSlug, action, locale, schema_version: 2,
+      }, { waitForInitialization: true });
+    }
+  });
+
   it.each(['open_daily', 'open_roblox'])('keeps early Krillion selection %s until GA is ready', action => {
     trackInteraction.mockClear();
     const link = GuideIntentLink({ guideSlug: 'krillion', locale: 'en', action, waitForInitialization: true, children: 'Play' });

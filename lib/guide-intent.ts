@@ -2,6 +2,9 @@ const SNAKE_ACTIONS = new Set(['mod_web', 'source_status', 'standard_snake', 're
 const PUBLISHER_PLAY_ACTIONS = new Set(['publisher_play']);
 const REFERENCE_ACTIONS = new Set(['source_status']);
 const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
+  ['games-to-play-when-bored', new Set(['play_country_shape'])],
+  ['best-browser-games-5-minute-break', new Set(['play_country_shape'])],
+  ['brainrot-games', new Set(['play_brainrot_reflex'])],
   ['quick-play-guide', new Set(['open_gaming_era_quiz'])],
   ['google-snake-mods', SNAKE_ACTIONS],
   ['google-snake-level-editor', SNAKE_ACTIONS],
