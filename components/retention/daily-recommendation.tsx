@@ -9,6 +9,7 @@ import { FavoriteToggleButton } from '@/components/game/favorite-toggle';
 import type { Locale } from '@/i18n/config';
 import { getLocalizedPath } from '@/i18n/config';
 import { trackInteraction } from '@/lib/analytics/events';
+import { getGameDestination } from '@/lib/games/game-destination';
 import {
   getDailyRecommendations,
   type DailyRecommendationEntry,
@@ -143,7 +144,7 @@ export function DailyRecommendation({
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-[#102033]">
               <Link
-                href={getLocalizedPath(locale, `/games/${recommendation.slug}`)}
+                href={getGameDestination(locale, recommendation.slug).href}
                 onClick={() => handleClick(recommendation)}
                 aria-label={recommendation.title[locale]}
                 className="absolute inset-0 z-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-inset"
@@ -199,10 +200,7 @@ export function DailyRecommendation({
                 }
               >
                 <Link
-                  href={getLocalizedPath(
-                    locale,
-                    `/games/${recommendation.slug}`
-                  )}
+                  href={getGameDestination(locale, recommendation.slug).href}
                   onClick={() => handleClick(recommendation)}
                   className="hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:hover:text-emerald-400"
                 >
@@ -220,10 +218,7 @@ export function DailyRecommendation({
               </p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <Link
-                  href={getLocalizedPath(
-                    locale,
-                    `/games/${recommendation.slug}`
-                  )}
+                  href={getGameDestination(locale, recommendation.slug).href}
                   onClick={() => handleClick(recommendation)}
                   className={
                     isHome

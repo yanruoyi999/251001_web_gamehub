@@ -25,8 +25,9 @@ describe('search-session interaction resilience', () => {
       path.join(process.cwd(), 'app/[locale]/guides/[slug]/page.tsx'),
       'utf8',
     );
-    expect(guideSource).toContain(
-      'href={getLocalizedPath(locale, `/games/${item.slug}`)}',
+    expect(guideSource).toContain('const { href, isGuide } = getGameDestination(locale, item.slug)');
+    expect(guideSource).toMatch(
+      /<Link\s+href=\{href\}\s+aria-label=[^>]+>\s*<div[^>]+>\s*<Image\s+src=\{game.thumbnailUrl\}/,
     );
     expect(guideSource).toContain('className="group block focus-visible:outline-none');
     expect(guideSource).toContain('className="relative aspect-[4/3]');

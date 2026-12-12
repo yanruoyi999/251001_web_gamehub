@@ -371,17 +371,17 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </h2>
           <div className="mt-4 space-y-2">
             <p>
-              <Link href={`/${locale}/about`} className="text-indigo-600 hover:text-indigo-500">
+              <Link href={getLocalizedPath(locale, '/about')} className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? '→ 关于我们' : '→ About Us'}
               </Link>
             </p>
             <p>
-              <Link href={`/${locale}/privacy`} className="text-indigo-600 hover:text-indigo-500">
+              <Link href={getLocalizedPath(locale, '/privacy')} className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? '→ 隐私政策' : '→ Privacy Policy'}
               </Link>
             </p>
             <p>
-              <Link href={`/${locale}/games`} className="text-indigo-600 hover:text-indigo-500">
+              <Link href={getLocalizedPath(locale, '/games')} className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? '→ 浏览游戏' : '→ Browse Games'}
               </Link>
             </p>

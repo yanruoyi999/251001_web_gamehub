@@ -86,7 +86,11 @@ test.describe('Luma Game Hub smoke tests', () => {
         const thumbnailLink = card.locator('a').filter({ has: page.locator('img') });
         await expect(thumbnailLink.locator('img')).toHaveAttribute('alt', '');
         await expect(thumbnailLink).toHaveAccessibleName(title);
-        await expect(thumbnailLink).toHaveAttribute('href', `${prefix}/games/${slug}`);
+        const destination = slug === 'drive-mad'
+          ? `${prefix}/guides/drive-mad-walkthrough`
+          : `${prefix}/games/${slug}`;
+        await expect(thumbnailLink).toHaveAttribute('href', destination);
+        await expect(card.locator(`a[href="${destination}"]`)).toHaveCount(3);
       }
     }
   });
