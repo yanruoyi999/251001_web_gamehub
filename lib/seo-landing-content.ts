@@ -4010,7 +4010,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       'big tower tiny square ending',
       'big tower tiny square games in order',
     ],
-    updatedAt: '2026-08-18T00:00:00.000Z',
+    updatedAt: '2026-12-12T05:44:00.000Z',
     relatedSlugs: ['big-tower-tiny-square-2-walkthrough', 'ovo-walkthrough', 'games-like-ovo', 'games-to-play-when-bored'],
     retiredMirrorPlayer: true,
     locales: {
@@ -4150,7 +4150,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       'big tower tiny square 2 double jump',
       'big tower tiny square 2 safe browser game',
     ],
-    updatedAt: seoContentUpdatedAt,
+    updatedAt: '2026-12-12T05:44:00.000Z',
     relatedSlugs: ['big-tower-tiny-square-walkthrough', 'ovo-walkthrough', 'browser-games-for-low-end-pc'],
     retiredMirrorPlayer: true,
     locales: {

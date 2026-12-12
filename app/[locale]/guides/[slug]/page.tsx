@@ -8,6 +8,7 @@ import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { GamePlayerFacade } from '@/components/game/game-player-facade';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
+import { WallJumpDiagram } from '@/components/seo/wall-jump-diagram';
 import { GuideQuickPicks } from '@/components/seo/guide-quick-picks';
 import { ThreePlayerCardGameLinks } from '@/components/seo/three-player-card-game-links';
 import { getGuidePublicationDates } from '@/lib/guide-publication-dates';
@@ -417,6 +418,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </GuideIntentLink>
           </nav>
         ) : null}
+        {page.slug === 'big-tower-tiny-square-walkthrough' ? <WallJumpDiagram locale={locale} /> : null}
         {quickAnswerBullets.length > 0 ? (
           <ul className="mt-4 grid gap-2 text-sm text-foreground/80 md:grid-cols-3">
             {quickAnswerBullets.map(item => (
