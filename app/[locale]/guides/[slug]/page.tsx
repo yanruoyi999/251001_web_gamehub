@@ -8,6 +8,7 @@ import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { GamePlayerFacade } from '@/components/game/game-player-facade';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
+import { WallJumpDiagram } from '@/components/seo/wall-jump-diagram';
 import { GuideQuickPicks } from '@/components/seo/guide-quick-picks';
 import { ThreePlayerCardGameLinks } from '@/components/seo/three-player-card-game-links';
 import { getGuidePublicationDates } from '@/lib/guide-publication-dates';
@@ -130,7 +131,7 @@ const publisherPlayLinks: Record<string, { url: string; title: string; action?: 
   'drive-mad-walkthrough': { url: 'https://play.fancade.com/5F084A0BCE06B710', title: 'Fancade', action: 'publisher_play' },
   'drive-mad-level-tips': { url: 'https://play.fancade.com/5F084A0BCE06B710', title: 'Fancade', action: 'publisher_play' },
   'apple-knight-mini-dungeons-guide': { url: 'https://poki.com/en/g/apple-knight-mini-dungeons', title: 'Poki', action: 'publisher_play' },
-  'big-tower-tiny-square-walkthrough': { url: 'https://evilobjective.itch.io/bigtowertinysquarefree', title: 'EvilObjective' },
+  'big-tower-tiny-square-walkthrough': { url: 'https://evilobjective.itch.io/bigtowertinysquarefree', title: 'EvilObjective', action: 'publisher_play' },
   'tunnel-rush-unblocked': { url: 'https://poki.com/en/g/tunnel-rush', title: 'Poki' },
 };
 
@@ -417,6 +418,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </GuideIntentLink>
           </nav>
         ) : null}
+        {page.slug === 'big-tower-tiny-square-walkthrough' ? <WallJumpDiagram locale={locale} /> : null}
         {quickAnswerBullets.length > 0 ? (
           <ul className="mt-4 grid gap-2 text-sm text-foreground/80 md:grid-cols-3">
             {quickAnswerBullets.map(item => (
@@ -441,6 +443,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             locale={locale}
             action={publisherPlay.action ?? 'source_status'}
             href={publisherPlay.url}
+            waitForInitialization={page.slug === 'big-tower-tiny-square-walkthrough'}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4"

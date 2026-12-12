@@ -18,6 +18,7 @@ describe('Spend Bill Gates Money independent route', () => {
     expect(source).toContain('generateMetadata');
     expect(source).toContain('SpendBillGatesMoneyGame');
     expect(source).toContain('Spend Bill Gates Money - Billionaire Life Simulator');
+    expect(source).toContain("locale === 'en' ? { absolute: 'Spend Bill Gates’ Money – Can You Spend $100 Billion?' } : content.metaTitle");
     expect(source).toContain('花光比尔·盖茨的钱 - 亿万富翁模拟器');
     expect(source).toContain('/games/spend-bill-gates-money');
     expect(source).toContain("'@type': 'VideoGame'");

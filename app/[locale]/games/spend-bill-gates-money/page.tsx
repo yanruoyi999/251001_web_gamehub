@@ -200,7 +200,7 @@ export async function generateMetadata({
   };
 
   return {
-    title: content.metaTitle,
+    title: locale === 'en' ? { absolute: 'Spend Bill Gates’ Money – Can You Spend $100 Billion?' } : content.metaTitle,
     description: content.metaDescription,
     keywords:
       locale === 'zh'
