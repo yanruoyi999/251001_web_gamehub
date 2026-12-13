@@ -1,3 +1,4 @@
+import { mirrorPage } from './a7s';
 import { normalizePublicPathname } from '@/i18n/config';
 import { shouldLoadProductionTelemetry } from '@/lib/analytics/runtime';
 // PVUV's documented browser protocol: github.com/qiayue/pvuv.ai/blob/main/PROJECT_PLAN.md#5-ingest-endpoint-in
@@ -197,6 +198,12 @@ export function reportPageCount(routerPath: string) {
         sid,
       }),
     }).catch(() => {});
+    mirrorPage(
+      () =>
+        canCountHere() &&
+        hasPageCountPermission() &&
+        isCountablePage(routerPath)
+    );
     return true;
   } catch {
     // Storage restrictions also disable collection.

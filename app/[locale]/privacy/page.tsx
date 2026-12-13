@@ -49,6 +49,9 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
             ? '开启后，选定的公开页面会将页面地址和保存在浏览器中的两个随机标识发送给 PVUV.ai。访客标识有效期为 30 天；若连续 30 分钟没有统计到新页面，会话标识到期。过期标识会在下次统计页面时替换。带查询参数或锚点的页面会跳过。PVUV.ai 会收到 IP 地址与浏览器请求头，以估算地区和评估流量质量；它还可根据 TLS/HTTP 连接特征计算带密钥的哈希值。关闭此设置会在此浏览器中保存您的选择，并清除这两个本地标识。开启「请勿跟踪」或全球隐私控制信号也会停止统计。'
             : 'When counting is on, selected public pages send PVUV.ai the page address and two random identifiers stored in this browser. The visitor ID expires after 30 days, and the session ID after 30 minutes without a counted page. Expired IDs are replaced on the next counted page. Pages with a query or fragment are skipped. PVUV.ai receives your IP address and browser headers to estimate your location and assess traffic. It can also compute a keyed hash from TLS/HTTP connection details. Turning this off saves your choice in this browser and clears both local IDs. Do Not Track and Global Privacy Control also stop counting.'}</p>
           <p className="mt-2"><a href="https://www.pvuv.ai/privacy" rel="noreferrer" className="underline">{isZh ? 'PVUV.ai 隐私政策' : 'PVUV.ai privacy policy'}</a></p>
+          <p>{isZh
+            ? '开启页面统计时，A7s 也会收到公开页面的域名、路径和窗口宽度，用于核对浏览量。该统计不使用 Cookie 或持久访客编号，不发送查询参数、片段或来源网址。关闭下方统计会同时停用两项计数。'
+            : 'When page counts are on, A7s also receives the public domain, path and window width to compare page views. This counter uses no cookies or persistent visitor ID and excludes queries, fragments and referrers. Turning off page counts below stops both counters.'}</p>
           <PageCountPreference isZh={isZh} />
         </section>
 
