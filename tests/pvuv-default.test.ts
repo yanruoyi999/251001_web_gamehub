@@ -6,6 +6,13 @@ afterEach(() => vi.unstubAllEnvs());
 
 it.each([
   { env: 'production', country: 'US', enabled: true },
+  { env: 'production', country: 'HK', enabled: true },
+  { env: 'production', country: 'JP', enabled: true },
+  { env: 'production', country: 'AU', enabled: true },
+  { env: 'production', country: 'NZ', enabled: true },
+  { env: 'production', country: 'CN', enabled: false },
+  { env: 'production', country: 'FR', enabled: false },
+  { env: 'production', country: 'HK, US', enabled: false },
   { env: 'production', country: 'CA', enabled: false },
   { env: 'production', country: 'XX', enabled: false },
   { env: 'production', country: 'US, US', enabled: false },
@@ -30,6 +37,13 @@ it.each([
 
 it.each([
   { country: 'US', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: 'HK', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: 'JP', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: 'AU', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: 'NZ', production: true, path: 'www.lumagamehub.com', enabled: true },
+  { country: 'CN', production: true, path: 'www.lumagamehub.com', enabled: false },
+  { country: 'FR', production: true, path: 'www.lumagamehub.com', enabled: false },
+  { country: 'HK, US', production: true, path: 'www.lumagamehub.com', enabled: false },
   { country: undefined, production: true, path: 'www.lumagamehub.com', enabled: false },
   { country: 'US', production: false, path: 'www.lumagamehub.com', enabled: false },
   { country: 'US', production: true, path: 'luma-test.workers.dev', enabled: false },
@@ -59,3 +73,20 @@ it.each([
     await expect(response.json()).resolves.toEqual({ enabled: false });
   }
 );
+
+it('stops the temporary IN default in May 2027', async () => {
+  vi.stubEnv('VERCEL', '1');
+  vi.stubEnv('VERCEL_ENV', 'production');
+  const now = vi.spyOn(Date, 'now');
+  try {
+    for (const offset of [-1, 0]) {
+      now.mockReturnValue(Date.UTC(2027, 4, 1) + offset);
+      const response = GET(new Request('https://www.lumagamehub.com/api/pvuv-default', {
+        headers: { host: 'www.lumagamehub.com', 'x-vercel-ip-country': 'IN' },
+      }));
+      expect(await response.json()).toEqual({ enabled: offset < 0 });
+    }
+  } finally {
+    now.mockRestore();
+  }
+});
