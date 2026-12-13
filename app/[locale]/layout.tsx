@@ -89,9 +89,9 @@ export default async function LocaleLayout({
           {typedLocale === 'zh' ? '跳到主要内容' : 'Skip to main content'}
         </a>
         <Header />
-          <PvuvPageCount />
         <main id="main-content" className="flex-1">
           {children}
+          <PvuvPageCount />
         </main>
         <SpendBillGatesMoneyContextLinks />
         <Footer locale={typedLocale} />

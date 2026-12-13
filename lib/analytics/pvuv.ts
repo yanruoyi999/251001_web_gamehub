@@ -210,3 +210,8 @@ export function reportPageCount(routerPath: string) {
     return false;
   }
 }
+
+export function canOfferPageCounts(routerPath: string) {
+  return !defaultEnabled && readPageCountPreference() === null &&
+    canCountHere() && isCountablePage(routerPath);
+}
