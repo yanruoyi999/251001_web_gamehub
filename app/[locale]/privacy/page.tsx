@@ -37,14 +37,14 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
       <div className="prose prose-indigo max-w-none">
         <p className="text-sm text-gray-500">
-          {isZh ? '最后更新：2026年12月9日' : 'Last updated: December 9, 2026'}
+          {isZh ? '最后更新：2026年12月13日' : 'Last updated: December 13, 2026'}
         </p>
 
         <section className="mt-8 space-y-3" id="page-counts">
           <h2 className="text-2xl font-semibold">{isZh ? '可选页面访问统计' : 'Optional page counts'}</h2>
           <p>{isZh
-            ? '如果您尚未选择，我们会使用处理本次访问的托管服务商（主要为 Cloudflare，备用为 Vercel）根据 IP 地址推断的国家或地区。仅识别为美国的访问默认开启统计，其余地区及无法识别地区的访问默认关闭。您可以随时在下方更改设置。'
-            : 'If you have not made a choice, we use the country or region estimated from your IP address by the hosting provider serving your visit (Cloudflare, or Vercel when backup hosting is used). Page counts are on by default for visits identified as coming from the United States and off by default for other or unknown locations. You can change your setting below at any time.'}</p>
+            ? '如果您尚未选择，我们会使用处理本次访问的托管服务商（主要为 Cloudflare，备用为 Vercel）根据 IP 地址推断的国家或地区。识别为美国、中国香港、日本、澳大利亚、新西兰或印度（印度仅限 UTC 2027 年 5 月 1 日前）的访问默认开启统计，其余地区及无法识别地区的访问默认关闭。您可以随时在下方更改设置。'
+            : 'If you have not made a choice, we use the country or region estimated from your IP address by the hosting provider serving your visit (Cloudflare, or Vercel when backup hosting is used). Page counts are on by default for visits identified as coming from the United States, Hong Kong, Japan, Australia, New Zealand or India (India only before May 1, 2027 UTC) and off by default for other or unknown locations. You can change your setting below at any time.'}</p>
           <p>{isZh
             ? '开启后，选定的公开页面会将页面地址和保存在浏览器中的两个随机标识发送给 PVUV.ai。访客标识有效期为 30 天；若连续 30 分钟没有统计到新页面，会话标识到期。过期标识会在下次统计页面时替换。带查询参数或锚点的页面会跳过。PVUV.ai 会收到 IP 地址与浏览器请求头，以估算地区和评估流量质量；它还可根据 TLS/HTTP 连接特征计算带密钥的哈希值。关闭此设置会在此浏览器中保存您的选择，并清除这两个本地标识。开启「请勿跟踪」或全球隐私控制信号也会停止统计。'
             : 'When counting is on, selected public pages send PVUV.ai the page address and two random identifiers stored in this browser. The visitor ID expires after 30 days, and the session ID after 30 minutes without a counted page. Expired IDs are replaced on the next counted page. Pages with a query or fragment are skipped. PVUV.ai receives your IP address and browser headers to estimate your location and assess traffic. It can also compute a keyed hash from TLS/HTTP connection details. Turning this off saves your choice in this browser and clears both local IDs. Do Not Track and Global Privacy Control also stop counting.'}</p>

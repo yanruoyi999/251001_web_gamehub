@@ -1,3 +1,12 @@
+// Limited to site usage measurement. Unknown or malformed regions require an explicit choice.
+const optOutRegions = new Set(['US', 'HK', 'JP', 'AU', 'NZ']);
+
+// Revert India to opt-in before the May 2027 DPDP commencement window.
+function defaultsOn(country: string) {
+  return optOutRegions.has(country) ||
+    (country === 'IN' && Date.now() < Date.UTC(2027, 4, 1));
+}
+
 type DeploymentContext = {
   production: boolean;
   hostname: string | null;
@@ -8,7 +17,7 @@ export function pvuvDefaultResponse(headers: Headers, deployment: DeploymentCont
   const enabled =
     deployment.production &&
     deployment.hostname === 'www.lumagamehub.com' &&
-    deployment.country === 'US' &&
+    defaultsOn(deployment.country ?? '') &&
     headers.get('dnt') !== '1' &&
     headers.get('sec-gpc') !== '1';
 
