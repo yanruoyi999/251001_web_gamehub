@@ -11,6 +11,7 @@ import { STUTTGARTER_GUIDE } from '@/lib/stuttgarter-guide-content';
 import { WORD_CHAIN_GUIDE } from '@/lib/word-chain-guide-content';
 import { CATEGORIES_GUIDE } from '@/lib/categories-guide-content';
 import { SENIOR_WORD_GUIDE } from '@/lib/senior-word-guide-content';
+import { THREE_HANDED_EUCHRE } from './three-handed-euchre-guide-content';
 import { EUCHRE_GUIDE } from '@/lib/euchre-guide-content';
 import { THREE_PLAYER_SPADES_GUIDE } from '@/lib/three-player-spades-guide-content';
 import { SPADES_SCORING_GUIDE } from '@/lib/spades-scoring-guide-content';
@@ -170,6 +171,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
   WORD_CHAIN_GUIDE,
   STUTTGARTER_GUIDE,
   THREE_PLAYER_SPADES_GUIDE,
+  THREE_HANDED_EUCHRE,
   SPADES_SCORING_GUIDE,
   FARKLE_GUIDE,
   SHUT_THE_BOX_GUIDE,

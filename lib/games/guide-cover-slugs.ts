@@ -61,6 +61,7 @@ export const GUIDE_COVER_SLUGS: Readonly<Record<string, string>> = {
   'stuttgarter-meaning': 'guide-stuttgarter',
   'telemount-walkthrough': 'guide-telemount',
   'tenebrae-lux-gta-6': 'guide-gta-nightlife',
+  'three-handed-euchre': 'guide-three-handed-euchre',
   'three-player-spades': 'guide-three-player-spades',
   'vicki-gta-6': 'guide-vicki-reference',
   'word-chain-game-examples': 'guide-word-chain',
