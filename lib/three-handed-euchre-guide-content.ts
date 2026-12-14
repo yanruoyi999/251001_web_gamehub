@@ -10,7 +10,7 @@ export const THREE_HANDED_EUCHRE: SeoLandingPage = {
     '三人尤克牌',
   ],
   updatedAt: '2026-12-15T00:00:00+08:00',
-  relatedSlugs: ['euchre-strategy', 'three-player-spades', 'bid-euchre-rules'],
+  relatedSlugs: ['euchre-strategy', 'three-player-spades'],
   indexable: true,
   locales: {
     en: {
@@ -53,9 +53,25 @@ export const THREE_HANDED_EUCHRE: SeoLandingPage = {
             'There is no extra lone-hand bonus. The maker already plays solo every time.',
           ],
         },
+        {
+          title: 'A full deal: take three, then lose two',
+          body: 'Mia sits left of Leo the dealer. Ben sits between them clockwise. After all pass on a club, Mia calls hearts. Read each line in play order. Notice that the lead moves on trick five.',
+          bullets: [
+            '1 · Mia J♥, Ben K♥, Leo 9♥. The right bower wins.',
+            '2 · Mia J♦, Ben 10♥, Leo Q♥. Both opponents must follow hearts. Mia takes her second.',
+            '3 · Mia A♥, Ben 9♦, Leo A♦. The defenders have no trump left. Mia makes her point.',
+            '4 · Mia 9♠, Ben K♠, Leo A♠. Leo wins and takes the lead.',
+            '5 · Leo K♣, Mia 9♣, Ben A♣. Ben wins. The trick totals are 3, 1, 1 for Mia, Ben and Leo. Only Mia scores, adding 1.',
+          ],
+        },
       ],
       recommendations: [],
       faqs: [
+        {
+          question: 'Can I call the suit that everyone passed on?',
+          answer:
+            'No. If the dealer turns down a club, the second round offers hearts, diamonds or spades. The rejected card stays buried.',
+        },
         {
           question: 'Does the player who orders up get the card?',
           answer:
@@ -119,9 +135,25 @@ export const THREE_HANDED_EUCHRE: SeoLandingPage = {
             '叫主者本来就是单打，没有额外的单打奖励。',
           ],
         },
+        {
+          title: '完整复盘：先赢三墩，再输两墩',
+          body: '阿乐坐庄，左手是小米，再顺时针是小本。三人都不要翻出的梅花，第二轮小米叫红桃。每行按出牌顺序读，注意第五墩换谁先出。',
+          bullets: [
+            '第一墩 · 小米 J♥、小本 K♥、阿乐 9♥。右主杰克最大，小米赢。',
+            '第二墩 · 小米 J♦、小本 10♥、阿乐 Q♥。领出的其实是主牌，另外两家必须跟红桃。小米再赢。',
+            '第三墩 · 小米 A♥、小本 9♦、阿乐 A♦。两位防守者都没主牌可跟，小米已拿到得分所需的三墩。',
+            '第四墩 · 小米 9♠、小本 K♠、阿乐 A♠。阿乐赢，轮到他首攻。',
+            '第五墩 · 阿乐 K♣、小米 9♣、小本 A♣。小本赢。小米、小本和阿乐各拿 3、1、1 墩，只有小米加 1 分。',
+          ],
+        },
       ],
       recommendations: [],
       faqs: [
+        {
+          question: '第一轮没人要的花色，第二轮可以重新叫吗？',
+          answer:
+            '不行。比如庄家盖回一张梅花，第二轮只能叫红桃、方块或黑桃。盖回的牌不再参与本局。',
+        },
         {
           question: '我叫主就可以拿走翻牌吗？',
           answer:
