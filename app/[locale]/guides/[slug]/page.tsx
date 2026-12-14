@@ -23,6 +23,7 @@ import { CribbagePrintButton } from '@/components/seo/cribbage-print-button';
 import { FarkleRollChecker } from '@/components/seo/farkle-roll-checker';
 import { CrazyEightsQuickRules } from '@/components/seo/crazy-eights-quick-rules';
 import { FiveHundredScoring } from '@/components/seo/five-hundred-scoring';
+import { ThreeHandedEuchre } from '@/components/seo/three-handed-euchre';
 import { BidEuchrePractice } from '@/components/seo/bid-euchre-practice';
 import { NineCardGolfPractice } from '@/components/seo/nine-card-golf-practice';
 import { PusoyDosPractice } from '@/components/seo/pusoy-dos-practice';
@@ -376,6 +377,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       {isCrazyEights ? <CrazyEightsQuickRules locale={locale} /> : null}
       {page.slug === '500-card-game-rules' ? <FiveHundredScoring locale={locale} /> : null}
+      {page.slug === 'three-handed-euchre' ? <ThreeHandedEuchre locale={locale} /> : null}
       {page.slug === 'bid-euchre-rules' ? <BidEuchrePractice locale={locale} /> : null}
       {page.slug === '9-card-golf-rules' ? <NineCardGolfPractice locale={locale} /> : null}
       {page.slug === 'pusoy-dos-rules' ? <PusoyDosPractice locale={locale} /> : null}

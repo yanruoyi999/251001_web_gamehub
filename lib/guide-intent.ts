@@ -28,6 +28,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
   ['tenebrae-lux-gta-6', REFERENCE_ACTIONS],
   ['stuttgarter-meaning', new Set(['reveal_clue', 'first_correct', 'first_incorrect'])],
   ['word-chain-game-examples', new Set(['read_guide', 'practice_entry', 'browse_games'])],
+  ['three-handed-euchre', new Set(['first_correct','first_incorrect','second_correct','second_incorrect','practice_complete'])],
   ['three-player-spades', new Set(['read_guide', 'browse_games'])],
   ['crazy-eights-rules', new Set(['view_rules', 'open_round_example', 'print_quick_rules', 'read_related_guide', 'open_pitty_pat'])],
   ['gin-rummy-rules', new Set(['open_crazy_eights_rules'])],
