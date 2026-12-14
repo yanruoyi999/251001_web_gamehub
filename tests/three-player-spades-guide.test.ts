@@ -5,6 +5,18 @@ import {
 } from '@/lib/seo-landing-content';
 
 describe('Three-player Spades guide', () => {
+  it('teaches following suit without changing bids in both locales', () => {
+    const { en, zh } = getSeoLandingPage('three-player-spades')!.locales;
+    const examples = (page: typeof en) =>
+      page.sections.flatMap(section => section.bullets ?? []).join(' ');
+    expect(examples(en)).toMatch(
+      /3♣.*9♣.*A♥.*must follow clubs.*K♣.*one trick.*bid unchanged/
+    );
+    expect(examples(zh)).toMatch(
+      /梅花 3.*梅花 9.*红桃 A.*必须跟梅花.*梅花 K.*记 1 墩.*叫墩数都不改/
+    );
+  });
+
   it('registers a discoverable bilingual rules guide without a pretend game', () => {
     const page = getSeoLandingPage('three-player-spades');
     expect(page).toBeDefined();
