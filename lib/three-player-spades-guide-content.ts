@@ -84,6 +84,9 @@ export const THREE_PLAYER_SPADES_GUIDE: SeoLandingPage = {
         {
           title: 'Lead, follow suit and find the winner',
           body: 'The holder of the three of clubs leads it first, since the two of clubs is absent. Play clockwise. Follow the led suit if you can; if you cannot, discard another suit or play a spade. Spades are always trump. The highest spade wins; if no spade appears, the highest card of the led suit wins. Within a suit, rank cards A, K, Q, J, 10 down to 2. The winner leads next.',
+          bullets: [
+            'First trick at this table. Ana leads 3♣. You hold 9♣ and A♥. Can you play the ace? No. You must follow clubs, so play 9♣. Lee plays K♣, wins the trick and leads next. Give Lee one trick and leave everyone’s bid unchanged.',
+          ],
         },
         {
           title: 'What breaking spades means',
@@ -196,6 +199,9 @@ export const THREE_PLAYER_SPADES_GUIDE: SeoLandingPage = {
         {
           title: '首攻、跟花与判断谁赢',
           body: '因为梅花2已移除，持梅花3的人先领出它。三人顺时针出牌，能跟首攻花色就必须跟；没有该花色时，才可垫其他花色或出黑桃。若本墩出现黑桃，最大黑桃赢；否则首攻花色最大牌赢。各花色从大到小为A、K、Q、J、10一直到2。赢墩的人领出下一墩。',
+          bullets: [
+            '按本页桌规，安娜首攻梅花 3。你手上有梅花 9 和红桃 A，能打出 A 吗？不能。你有梅花，必须跟梅花，这里打出梅花 9。小李跟梅花 K，赢下这墩并领出下一墩。给小李记 1 墩，三人的叫墩数都不改。',
+          ],
         },
         {
           title: '什么叫黑桃已经破开',
