@@ -12,6 +12,8 @@ import { buildLanguageAlternates, DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMA
 export const ORIGINAL_EXPERIMENT_PUBLISHED_AT = '2026-08-26T00:00:00.000Z';
 export const ORIGINAL_EXPERIMENT_UPDATED_AT = '2026-08-30T00:00:00.000Z';
 
+const arrowPage = { slug: 'arrow-puzzle', path: '/games/arrow-puzzle', keyword: 'arrow puzzle game online', pageType: 'game', qualityScore: 79 } as const;
+
 const wordLadderPage = {
   slug: 'word-ladder',
   path: '/games/word-ladder',
@@ -68,6 +70,7 @@ export const ORIGINAL_EXPERIMENT_PAGE_SUMMARIES = [
   ...NEW_EXPERIMENT_PAGE_SUMMARIES,
   wordLadderPage,
   countryShapePage,
+  arrowPage,
 ] as const;
 
 export type OriginalExperimentSlug = (typeof ORIGINAL_EXPERIMENT_PAGE_SUMMARIES)[number]['slug'];
@@ -955,6 +958,45 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       },
     },
   },
+  'arrow-puzzle': {
+    ...arrowPage,
+    locales: {
+      en: {
+        metaTitle: 'Play Arrow Puzzle Online Free – 6 Logic Boards | Luma',
+        metaDescription: 'Clear six arrow puzzles in your browser. Spot the first blocker, trace a path to the edge and try the next board without hints.',
+        keywords: ['arrow puzzle game online', 'arrow puzzle game online free'],
+        eyebrow: 'Luma original · Logic',
+        title: 'Arrow Puzzle',
+        intro: 'Tap an arrow to slide it off the board. Its path must be clear all the way to the edge.',
+        originalNote: 'Six original boards, from a 4×4 warm-up to a crowded 6×6 finish. No timer or download.',
+        sections: [
+          {title:'Read past the gap',body:'On the first board, A1 points right. B1 is empty, but C1 still blocks the path. An empty neighbour alone is not enough.'},
+          {title:'Trace the blocker',body:'Follow C1 down to C2. C2 points toward D2. Keep tracing until you find an arrow that can leave. Then work backwards.'},
+          {title:'Try the second board alone',body:'Look along the outer edge for arrows facing out. After each move, check the row and column that just opened up.'},
+          {title:'Find another route',body:'Reset the board and try a different first move. Removing an arrow can only open paths, so every legal move keeps the board solvable.'}],
+        faqTitle:'Arrow puzzle questions',
+        faqs:[{question:'Can I jump over an arrow?',answer:'No. A blocked tap marks the first obstacle in amber and leaves the board unchanged.'},{question:'Does resetting clear a hint?',answer:'Reset restores the arrows. A hint stays counted until you move to another level.'}],
+        relatedTitle:'More puzzles',
+        related:[{href:'/games/word-ladder',title:'Word Ladder',description:'Find a path between two words.'},{href:'/games/country-shape-quiz',title:'Country Shape Quiz',description:'Identify countries from their outlines.'}],
+        home:'Home',games:'Games',backToGames:'Back to games',
+      },
+      zh: {
+        metaTitle:'箭头消除小游戏｜六关在线逻辑挑战 | Luma',
+        metaDescription:'沿箭头方向检查整条路线，找到第一个障碍物，清空六张原创棋盘。第二关试着不用提示独立过关。',
+        keywords:['箭头消除','箭头解谜'],
+        eyebrow:'Luma 原创 · 逻辑游戏',
+        title:'箭头消除',
+        intro:'点击箭头，让它沿指向移出棋盘。一直到边界都没有其他箭头挡路才能移出。',
+        originalNote:'六关原创棋盘，从 4×4 热身到 6×6 密集挑战。不限时，无需下载。',
+        sections:[{title:'越过空格继续看',body:'第一关左上角 A1 指向右边。虽然 B1 空着，但再往右还有 C1，所以 A1 暂时不能走。'},{title:'顺着障碍找出口',body:'C1 向下指向 C2，C2 又向右指向 D2。继续沿箭头追踪，直到找到能直接离开的那一枚，再逆着顺序清理。'},{title:'第二关自己试',body:'先看边缘有没有指向棋盘外的箭头。移出一枚后，回看刚刚腾出空位的那一行和那一列。'},{title:'试另一种顺序',body:'重置后可以换个起点。移出箭头只会减少障碍，所以任何合法的一步都不会把棋盘变成死局。'}],
+        faqTitle:'常见问题',
+        faqs:[{question:'能跳过其他箭头吗？',answer:'不能。点到被挡住的箭头时，第一个障碍会变成橙色，棋盘保持不变。'},{question:'重置会清除提示记录吗？',answer:'重置只恢复棋盘。使用过提示的记录保留到切换关卡。'}],
+        relatedTitle:'更多益智游戏',
+        related:[{href:'/games/word-ladder',title:'英文单词字梯',description:'每次改一个字母，通向目标词。'},{href:'/games/country-shape-quiz',title:'看轮廓猜国家',description:'根据地图轮廓辨认国家。'}],
+        home:'首页',games:'游戏',backToGames:'返回游戏列表',
+      },
+    },
+  },
   'word-ladder': {
     ...wordLadderPage,
     locales: {
@@ -1036,7 +1078,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
           { question: 'Can I play without a timer?', answer: 'Yes. You can take as long as you like and start another round when ready.' },
         ],
         relatedTitle: 'More short puzzles',
-        related: [{ href: '/games/word-ladder', title: 'Word Ladder', description: 'Change one letter at a time to reach the target word.' }],
+        related: [{href:'/games/arrow-puzzle',title:'Arrow Puzzle',description:'Clear six boards by tracing paths to the edge.'}, { href: '/games/word-ladder', title: 'Word Ladder', description: 'Change one letter at a time to reach the target word.' }],
         home: 'Home', games: 'Games', backToGames: 'Browse games',
       },
       zh: {
@@ -1058,7 +1100,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
           { question: '答题有时间限制吗？', answer: '没有。你可以慢慢观察，在准备好后开始下一轮。' },
         ],
         relatedTitle: '更多短谜题',
-        related: [{ href: '/games/word-ladder', title: '英文单词字梯', description: '每步换一个字母，走到目标词。' }],
+        related: [{href:'/games/arrow-puzzle',title:'箭头消除',description:'找出阻挡箭头，挑战六关。'}, { href: '/games/word-ladder', title: '英文单词字梯', description: '每步换一个字母，走到目标词。' }],
         home: '首页', games: '游戏', backToGames: '浏览游戏',
       },
     },
