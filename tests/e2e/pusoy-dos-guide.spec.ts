@@ -22,7 +22,7 @@ for (const prefix of ['', '/en']) {
     await expect(page).toHaveURL(new RegExp(path + '$'), { timeout: 20000 });
     await expect(page.getByRole('heading', { level: 1, name: zh ? 'Pusoy Dos 菲律宾大老二四人规则' : 'Pusoy Dos Rules for Four Players' })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(path + '$'));
     const practice = page.locator('#pusoy-practice');
     const nextAnswer = practice.getByRole('button', { name: zh ? 'A 领出这对 9 获胜' : 'A leads the pair and wins' });

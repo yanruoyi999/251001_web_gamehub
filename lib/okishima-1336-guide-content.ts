@@ -10,12 +10,13 @@ export const OKISHIMA_1336_GUIDE: SeoLandingPage = {
   slug: 'okishima-1336',
   primaryKeyword: 'okishima 1336',
   keywords: [
+    'okishima 1336 ronin or shogun',
     'okishima 1336',
     'okishima 1336 beginner guide',
     'okishima 1336 roblox',
   ],
   updatedAt: '2026-11-20',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['games-to-play-when-bored', 'best-free-iphone-games'],
   locales: {
     en: {

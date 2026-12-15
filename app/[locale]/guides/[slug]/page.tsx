@@ -116,12 +116,7 @@ export async function generateMetadata({
       images: coverUrl ? [coverUrl] : DEFAULT_TWITTER_IMAGES,
     },
     ...(page.indexable === false
-      ? {
-          robots: {
-            index: false,
-            follow: true,
-          },
-        }
+      ? { robots: { index: page.indexable, follow: true } }
       : {}),
   };
 }

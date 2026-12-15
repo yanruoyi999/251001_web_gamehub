@@ -4,7 +4,7 @@ test('Bid Euchre is reachable from Euchre and explains each score after an answe
   await page.goto('/en/guides/euchre-strategy');
   await page.getByRole('link', { name: /Double-deck Bid Euchre rules and scoring practice/ }).click();
   await expect(page).toHaveURL(/\/en\/guides\/bid-euchre-rules$/);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/guides\/bid-euchre-rules$/);
   await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', /\/guides\/bid-euchre-rules$/);
 
@@ -20,7 +20,7 @@ test('Bid Euchre is reachable from Euchre and explains each score after an answe
 
   await page.goto('/guides/bid-euchre-rules');
   await expect(page.getByRole('heading', { level: 1, name: /叫牌与计分/ })).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https?:\/\/[^/]+\/guides\/bid-euchre-rules$/);
   await page.getByRole('button', { name: '叫牌方 −6，防守方 +3', exact: true }).click();
   await expect(results.last()).toContainText('正确。');

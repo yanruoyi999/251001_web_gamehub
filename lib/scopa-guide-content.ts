@@ -59,7 +59,7 @@ export const SCOPA_GUIDE: SeoLandingPage = {
   keywords: ['scopa card game rules', 'how to play scopa', 'scopa primiera scoring'],
   updatedAt: '2026-11-23T00:00:00.000Z',
   documentationCheckedAt: '2026-11-23',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['gin-rummy-rules', 'crazy-eights-rules', 'cribbage-scoring-chart'],
   locales: {
     en: {

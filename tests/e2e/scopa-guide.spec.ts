@@ -30,7 +30,8 @@ for (const prefix of ['/en', '']) {
     await expect(page).toHaveURL(new RegExp(`${url}$`));
     await expect(page.locator('body')).toHaveAttribute('data-scopa-navigation-probe', 'ready');
     await expect(page.getByRole('heading', { level: 1, name: zh ? 'Scopa 纸牌规则与计分' : 'Scopa Card Game Rules and Scoring' })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`^https?://[^/]+${url}$`));
     await expect(page.locator(`link[hreflang="${zh ? 'en' : 'zh-CN'}"]`)).toHaveAttribute('href',
       new RegExp(`^https?://[^/]+${zh ? '/en' : ''}/guides/${slug}$`));
@@ -69,8 +70,8 @@ for (const prefix of ['/en', '']) {
   });
 }
 
-test('Scopa stays out of the sitemap', async ({ request }) => {
+test('Scopa appears in the sitemap', async ({ request }) => {
   const response = await request.get('/sitemap.xml');
   expect(response.ok()).toBeTruthy();
-  expect(await response.text()).not.toContain(slug);
+  expect(await response.text()).toContain(slug);
 });

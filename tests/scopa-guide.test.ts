@@ -21,7 +21,7 @@ describe('Scopa guide', () => {
 
   it('registers a bilingual pilot with a primary rules citation', () => {
     const guide = getSeoLandingPage(slug);
-    expect(guide?.indexable).toBe(false);
+    expect(guide?.indexable).toBe(true);
     for (const locale of ['en', 'zh'] as const) {
       const copy = guide?.locales[locale];
       expect(copy?.sections.length).toBeGreaterThan(3);

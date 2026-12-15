@@ -12,7 +12,7 @@ import { buildLanguageAlternates, DEFAULT_OPEN_GRAPH_IMAGES, DEFAULT_TWITTER_IMA
 export const ORIGINAL_EXPERIMENT_PUBLISHED_AT = '2026-08-26T00:00:00.000Z';
 export const ORIGINAL_EXPERIMENT_UPDATED_AT = '2026-08-30T00:00:00.000Z';
 
-const arrowPage = { slug: 'arrow-puzzle', path: '/games/arrow-puzzle', keyword: 'arrow puzzle game online', pageType: 'game', qualityScore: 79 } as const;
+const arrowPage = { indexable: true, slug: 'arrow-puzzle', path: '/games/arrow-puzzle', keyword: 'arrow puzzle game online', pageType: 'game', qualityScore: 82 } as const;
 
 const wordLadderPage = {
   slug: 'word-ladder',
@@ -969,7 +969,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         title: 'Arrow Puzzle',
         intro: 'Tap an arrow to slide it off the board. Its path must be clear all the way to the edge.',
         originalNote: 'Six original boards, from a 4×4 warm-up to a crowded 6×6 finish. No timer or download.',
-        sections: [
+        sections: [{title:'Down to two arrows?',body:'Trace each tip all the way to the edge. If the first path crosses the second arrow, remove the second one first. The lone remaining arrow can always leave, even from the middle of the board.'},
           {title:'Read past the gap',body:'On the first board, A1 points right. B1 is empty, but C1 still blocks the path. An empty neighbour alone is not enough.'},
           {title:'Trace the blocker',body:'Follow C1 down to C2. C2 points toward D2. Keep tracing until you find an arrow that can leave. Then work backwards.'},
           {title:'Try the second board alone',body:'Look along the outer edge for arrows facing out. After each move, check the row and column that just opened up.'},
@@ -988,7 +988,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         title:'箭头消除',
         intro:'点击箭头，让它沿指向移出棋盘。一直到边界都没有其他箭头挡路才能移出。',
         originalNote:'六关原创棋盘，从 4×4 热身到 6×6 密集挑战。不限时，无需下载。',
-        sections:[{title:'越过空格继续看',body:'第一关左上角 A1 指向右边。虽然 B1 空着，但再往右还有 C1，所以 A1 暂时不能走。'},{title:'顺着障碍找出口',body:'C1 向下指向 C2，C2 又向右指向 D2。继续沿箭头追踪，直到找到能直接离开的那一枚，再逆着顺序清理。'},{title:'第二关自己试',body:'先看边缘有没有指向棋盘外的箭头。移出一枚后，回看刚刚腾出空位的那一行和那一列。'},{title:'试另一种顺序',body:'重置后可以换个起点。移出箭头只会减少障碍，所以任何合法的一步都不会把棋盘变成死局。'}],
+        sections:[{title:'还差最后一支？',body:'只剩一支箭时，无论朝哪边都可以移出。若还有两支，先沿箭尖检查整行或整列，确定哪支前方没有障碍，再回头移动另一支。'},{title:'越过空格继续看',body:'第一关左上角 A1 指向右边。虽然 B1 空着，但再往右还有 C1，所以 A1 暂时不能走。'},{title:'顺着障碍找出口',body:'C1 向下指向 C2，C2 又向右指向 D2。继续沿箭头追踪，直到找到能直接离开的那一枚，再逆着顺序清理。'},{title:'第二关自己试',body:'先看边缘有没有指向棋盘外的箭头。移出一枚后，回看刚刚腾出空位的那一行和那一列。'},{title:'试另一种顺序',body:'重置后可以换个起点。移出箭头只会减少障碍，所以任何合法的一步都不会把棋盘变成死局。'}],
         faqTitle:'常见问题',
         faqs:[{question:'能跳过其他箭头吗？',answer:'不能。点到被挡住的箭头时，第一个障碍会变成橙色，棋盘保持不变。'},{question:'重置会清除提示记录吗？',answer:'重置只恢复棋盘。使用过提示的记录保留到切换关卡。'}],
         relatedTitle:'更多益智游戏',

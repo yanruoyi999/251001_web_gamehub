@@ -30,6 +30,7 @@ export const dynamic = 'force-dynamic';
 
 const SITEMAP_DB_TIMEOUT_MS = 2000;
 const standaloneGamePaths = [
+  { path: '/games/gaming-era-quiz', changeFrequency: 'monthly', priority: 0.55 },
   {
     path: PITTY_PAT_PATH,
     changeFrequency: 'monthly',

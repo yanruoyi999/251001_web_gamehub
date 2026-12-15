@@ -35,10 +35,10 @@ const reference = 'https://www.pagat.com/draw/golf.html#nine';
 export const NINE_CARD_GOLF_GUIDE: SeoLandingPage = {
   slug: '9-card-golf-rules',
   primaryKeyword: '9 card golf card game rules',
-  keywords: ['9 card golf card game rules', 'nine card golf scoring', 'crazy nines card game'],
+  keywords: ['nine card golf column scoring', '9 card golf card game rules', 'nine card golf scoring', 'crazy nines card game'],
   updatedAt: '2026-11-19T00:00:00.000Z',
   documentationCheckedAt: '2026-11-19',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['golf-card-game-rules', 'cribbage-scoring-chart'],
   locales: {
     en: {
@@ -69,6 +69,7 @@ export const NINE_CARD_GOLF_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: 'Should I complete a column of twos?', answer: 'Compare the totals first. Two twos and a king score −4 together. Swapping the king for a third two cancels the whole column and raises your score to zero. Keep the king if you can finish the deal safely.' },
         { question: 'Does a pair in one column cancel?', answer: 'In this nine-card version, the full column needs three matching ranks. A pair counts normally. Six-card Golf uses pairs.' },
         { question: 'Who wins after nine deals?', answer: 'Add each player’s nine scores. The player with the lowest total wins.' },
       ],
@@ -104,6 +105,7 @@ export const NINE_CARD_GOLF_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: '两张 2 值得凑成三张吗？', answer: '两张 2 和一张 K 合计 −4 分。把 K 换成第三张 2，整列归零，反而多了 4 分。此时留 K 更划算。' },
         { question: '同一列只有两张相同能抵消吗？', answer: '九张版要三张同点数才抵消。只有两张照常计分。六张版用对子抵消。' },
         { question: '打满九局后谁赢？', answer: '分别加总每个人的九局分数，总分最低者获胜。' },
       ],

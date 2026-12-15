@@ -6,10 +6,10 @@ const variants = 'https://www.pagat.com/climbing/bigtwo.html';
 export const PUSOY_DOS_GUIDE: SeoLandingPage = {
   slug: 'pusoy-dos-rules',
   primaryKeyword: 'pusoy dos rules',
-  keywords: ['pusoy dos rules', 'how to play pusoy dos', 'pusoy dos suit order'],
+  keywords: ['pusoy dos passing rules', 'pusoy dos rules', 'how to play pusoy dos', 'pusoy dos suit order'],
   updatedAt: '2026-11-24T00:00:00.000Z',
   documentationCheckedAt: '2026-11-24',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['crazy-eights-rules', 'spit-card-game-rules'],
   locales: {
     en: {
@@ -27,6 +27,7 @@ export const PUSOY_DOS_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: 'Can a player who passed lead the next trick?', answer: 'Only the winner of the current trick leads the next one. Suppose you pass on a pair and the next player wins with two kings. Wait for that player to lead. Once the new trick starts you can play again in turn.' },
         { question: 'Can I switch from a pair to a single?', answer: 'Only with a fresh lead. While the pair is still on the table, play a higher pair or pass.' },
         { question: 'Do three passes have to happen after the winning play?', answer: 'No. A player who passed earlier is already out of this trick. When only the last player to play remains, that seat leads again.' },
       ],
@@ -51,6 +52,7 @@ export const PUSOY_DOS_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: '跳过后能领下一轮吗？', answer: '只有上一轮最后压住所有人的玩家才能领牌。如果你跳过一对牌，下家用一对 K 赢了，就等他领新一轮，再轮到你时可以重新出牌。' },
         { question: '能从对子改出单张吗？', answer: '清桌后重新领出可以。对子还在桌上时，只能用更强的对子接，或者过。' },
         { question: '一定要在最后一手之后连听三声「过」才清桌吗？', answer: '不用。此前已过的人已退出本墩，只剩最后出牌者时就清桌。' },
       ],

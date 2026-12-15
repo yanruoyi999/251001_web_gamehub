@@ -8,7 +8,7 @@ test('Nine Card Golf exposes rules in both languages and explains only after sco
   await expect(page).toHaveURL(new RegExp(`/en/guides/${slug}$`));
   await expect(page.getByRole('heading', { level: 1, name: 'Nine Card Golf Rules and Scoring' })).toBeVisible();
   await page.goto(`/en/guides/${slug}`);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/en/guides/${slug}$`));
   await expect(page.locator('link[hreflang="zh-CN"]')).toHaveAttribute('href', new RegExp(`/guides/${slug}$`));
   const practice = page.locator('#nine-card-golf-practice');
@@ -35,7 +35,7 @@ test('Nine Card Golf exposes rules in both languages and explains only after sco
 
   await page.goto(`/guides/${slug}`);
   await expect(page.getByRole('heading', { level: 1, name: /九张 Golf/ })).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex.*follow/);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`^https?://[^/]+/guides/${slug}$`));
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', new RegExp(`/en/guides/${slug}$`));
   await practice.getByRole('spinbutton').first().fill('30');
@@ -47,5 +47,5 @@ test('Nine Card Golf exposes rules in both languages and explains only after sco
 
   const sitemap = await page.request.get('/sitemap.xml');
   expect(sitemap.ok()).toBeTruthy();
-  expect(await sitemap.text()).not.toContain(slug);
+  expect(await sitemap.text()).toContain(slug);
 });

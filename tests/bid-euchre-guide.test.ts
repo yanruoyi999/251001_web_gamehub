@@ -16,10 +16,10 @@ describe('Ontario four-player Bid Euchre', () => {
     expect(scoreOntarioBidEuchreHand(contract, tricks)).toEqual(score);
   });
 
-  it('uses a single bilingual noindex guide reached only from standard Euchre', () => {
+  it('uses a single bilingual index guide reached only from standard Euchre', () => {
     const slug = 'bid-euchre-rules';
     const page = getSeoLandingPage(slug);
-    expect(page?.indexable).toBe(false);
+    expect(page?.indexable).toBe(true);
     expect(page?.locales.en.heading).toMatch(/Bid Euchre/);
     expect(page?.locales.zh.heading).toMatch(/叫牌/);
     expect(getSeoLandingPages().filter(guide => guide.relatedSlugs.includes(slug)).map(guide => guide.slug))

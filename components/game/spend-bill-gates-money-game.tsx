@@ -1,5 +1,6 @@
 'use client';
 
+import { FortuneCard } from './fortune-card';
 import * as React from 'react';
 
 import { SpendBillGatesMoneyShareSheet } from '@/components/game/spend-bill-gates-money-share-sheet';
@@ -184,6 +185,7 @@ export function SpendBillGatesMoneyGame({
     });
   };
 
+  const [transaction,setTransaction]=React.useState(0);
   const handleBuy = (product: Product) => {
     if (!started || finished) return;
 
@@ -194,6 +196,7 @@ export function SpendBillGatesMoneyGame({
     const updatedPurchases = upsertPurchase(currentPurchases, product.id);
     purchasesRef.current = updatedPurchases;
     setPurchases(updatedPurchases);
+    setTransaction(n=>n+1);
     showFeedback(product, 'buy');
 
     trackInteraction('billionaire_product_buy', {
@@ -214,6 +217,7 @@ export function SpendBillGatesMoneyGame({
     const updatedPurchases = decrementPurchase(currentPurchases, product.id);
     purchasesRef.current = updatedPurchases;
     setPurchases(updatedPurchases);
+    setTransaction(n=>n+1);
     showFeedback(product, 'remove');
 
     trackInteraction('billionaire_product_remove', {
@@ -227,7 +231,7 @@ export function SpendBillGatesMoneyGame({
 
   const handleFinish = () => {
     const currentPurchases = purchasesRef.current;
-    if (currentPurchases.length === 0) return;
+    if (finished || currentPurchases.length === 0) return;
 
     const currentIdentity = calculateBillionaireStyle(currentPurchases);
     const currentSpent = calculateTotalSpent(currentPurchases);
@@ -396,47 +400,17 @@ export function SpendBillGatesMoneyGame({
           ) : null}
 
           <div aria-live="polite" aria-atomic="true">
-            {feedback &&
-            (feedback.action === 'remove' || feedback.level !== 'epic') ? (
-              <div
-                className={`fixed left-4 right-4 top-36 z-[70] mx-auto max-w-md rounded-2xl border px-5 py-4 text-center shadow-2xl motion-safe:animate-in motion-safe:slide-in-from-top-3 ${
-                  feedback.action === 'remove'
-                    ? 'border-emerald-200/30 bg-emerald-950'
-                    : 'border-amber-200/30 bg-slate-900'
-                }`}
-              >
-                <p className="text-2xl" aria-hidden="true">
-                  {feedback.product.emoji}
-                </p>
-                <p className="mt-1 font-bold text-white">
-                  {feedback.action === 'remove'
-                    ? `+${formatCompactUsd(feedback.product.price, locale)} · ${getLocalizedText(feedback.product.name, locale)} ${text.refunded}`
-                    : feedback.level === 'legendary' && feedback.product.toast
-                      ? getLocalizedText(feedback.product.toast, locale)
-                      : `-${formatCompactUsd(feedback.product.price, locale)} · ${getLocalizedText(feedback.product.name, locale)} ${text.bought}`}
-                </p>
+            {feedback && <div key={transaction} data-testid="purchase-delta" className="pointer-events-none fixed inset-x-3 top-36 z-[65] mx-auto flex w-fit max-w-[92vw] items-center gap-3 rounded-2xl border border-amber-200/50 bg-slate-950 px-4 py-2 text-white shadow-xl motion-safe:animate-in motion-safe:slide-in-from-top-3">
+              <span className="text-3xl" aria-hidden="true">{feedback.product.emoji}</span>
+              <div>
+                <p className="text-xs">{getLocalizedText(feedback.product.name,locale)} ×{getPurchaseCount(purchases,feedback.product.id)}</p>
+                <strong className={feedback.action==='buy'?'text-lg text-amber-200':'text-lg text-emerald-300'}>
+                  {feedback.action==='buy'?'−':'+'}{formatFullUsd(feedback.product.price,locale)}
+                </strong>
+                {feedback.action==='buy' && feedback.product.toast && <p className="text-xs">{getLocalizedText(feedback.product.toast,locale)}</p>}
               </div>
-            ) : null}
+            </div>}
           </div>
-
-          {feedback &&
-          feedback.action === 'buy' &&
-          feedback.product.feedback === 'epic' ? (
-            <div
-              className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/75 px-6 text-center backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in"
-              aria-hidden="true"
-            >
-              <div className="rounded-3xl border border-amber-300/50 bg-slate-900 px-8 py-10 shadow-2xl motion-safe:animate-in motion-safe:zoom-in-95 motion-reduce:animate-none">
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-amber-300">
-                  {text.epicPrefix}
-                </p>
-                <p className="mt-4 text-5xl">{feedback.product.emoji}</p>
-                <p className="mt-4 text-3xl font-black text-white">
-                  {getLocalizedText(feedback.product.name, locale)}
-                </p>
-              </div>
-            </div>
-          ) : null}
 
           {!finished ? (
             <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
@@ -596,6 +570,25 @@ export function SpendBillGatesMoneyGame({
                   {getLocalizedText(identityCopy.description, locale)}
                 </p>
 
+                <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    data-testid="billionaire-share"
+                    onClick={handleOpenShare}
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-300 px-7 py-3 font-black text-slate-950 transition hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100"
+                  >
+                    {text.share}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="billionaire-restart"
+                    onClick={handleRestart}
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-black text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+                  >
+                    {text.playAgain}
+                  </button>
+                </div>
+                <FortuneCard purchases={purchases} total={totalSpent} identity={identityLabel} locale={locale} />
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
                     <p className="text-sm text-slate-400">{text.totalSpent}</p>
@@ -635,24 +628,7 @@ export function SpendBillGatesMoneyGame({
                   </ul>
                 </div>
 
-                <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                  <button
-                    type="button"
-                    data-testid="billionaire-share"
-                    onClick={handleOpenShare}
-                    className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-300 px-7 py-3 font-black text-slate-950 transition hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100"
-                  >
-                    {text.share}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="billionaire-restart"
-                    onClick={handleRestart}
-                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-black text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
-                  >
-                    {text.playAgain}
-                  </button>
-                </div>
+
               </section>
             </div>
           )}
@@ -677,10 +653,10 @@ export function SpendBillGatesMoneyGame({
         @keyframes billionaire-breathe {
           0%,
           100% {
-            transform: scale(1);
+            box-shadow: 0 4px 16px rgba(252, 211, 77, 0.18);
           }
           50% {
-            transform: scale(1.03);
+            box-shadow: 0 4px 32px rgba(252, 211, 77, 0.55);
           }
         }
 
