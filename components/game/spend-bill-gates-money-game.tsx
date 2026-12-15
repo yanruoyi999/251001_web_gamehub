@@ -653,10 +653,10 @@ export function SpendBillGatesMoneyGame({
         @keyframes billionaire-breathe {
           0%,
           100% {
-            transform: scale(1);
+            box-shadow: 0 4px 16px rgba(252, 211, 77, 0.18);
           }
           50% {
-            transform: scale(1.03);
+            box-shadow: 0 4px 32px rgba(252, 211, 77, 0.55);
           }
         }
 
