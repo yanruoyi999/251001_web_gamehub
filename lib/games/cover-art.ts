@@ -5,6 +5,7 @@ import { GUIDE_COVER_SLUGS } from './guide-cover-slugs';
 const COVER_PATH_OVERRIDES = new Map(Object.entries({ ...SNAKE_COVERS, ...G_SWITCH_COVERS }));
 
 const GAME_COVER_SLUGS = new Set([
+  'arrow-puzzle',
   'adam-and-eve-4',
   'adam-and-eve-5-part-1',
   'adam-and-eve-5-part-2',
