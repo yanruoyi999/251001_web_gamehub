@@ -1,4 +1,5 @@
 export const GUIDE_COVER_SLUGS: Readonly<Record<string, string>> = {
+  'moon-sweepers-upgrades': 'guide-moon-sweepers',
   '0h-h1-binary-puzzle-guide': 'guide-binary-puzzle',
   '500-card-game-rules': 'guide-five-hundred',
   '9-card-golf-rules': 'guide-golf-nine',

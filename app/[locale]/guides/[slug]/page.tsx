@@ -1,3 +1,4 @@
+import { MoonCycle } from '@/components/game/moon-cycle';
 import { BRAINROT_REFLEX_PATH } from '@/lib/games/brainrot-reflex-seo';
 import { getGameDestination } from '@/lib/games/game-destination';
 import { getGuideCover } from '@/lib/games/cover-art';
@@ -376,6 +377,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </div>
       </header>
 
+      {page.slug === 'moon-sweepers-upgrades' && <MoonCycle locale={locale} />}
       {isCrazyEights ? <CrazyEightsQuickRules locale={locale} /> : null}
       {page.slug === '500-card-game-rules' ? <FiveHundredScoring locale={locale} /> : null}
       {page.slug === 'three-handed-euchre' ? <ThreeHandedEuchre locale={locale} /> : null}
