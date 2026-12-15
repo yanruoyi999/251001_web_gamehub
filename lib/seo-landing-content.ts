@@ -1,3 +1,4 @@
+import { moonGuide } from './guides/moon';
 import type { Locale } from '@/i18n/config';
 import { townfallAuxGuide } from '@/lib/guides/townfall-aux';
 import { krillionGuide } from '@/lib/guides/krillion';
@@ -141,6 +142,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
   OKISHIMA_1336_GUIDE,
   THROWING_DISC_GUIDE,
   krillionGuide,
+  moonGuide,
   townfallAuxGuide,
   mw4Guide,
   vickiGuide,
