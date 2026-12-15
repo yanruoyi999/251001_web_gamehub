@@ -49,17 +49,41 @@ for (const language of languages) {
       await page.locator('script[type="application/ld+json"]').allTextContents()
     ).flatMap(text => JSON.parse(text));
     const article = data.find(item => item['@type'] === 'Article');
-    expect(article.dateModified).toBe('2026-10-31T10:03:11+08:00');
+    expect(article.dateModified).toBe('2026-12-15T12:21:46+08:00');
     expect(article).not.toHaveProperty('datePublished');
     expect(
       data.find(item => item['@type'] === 'FAQPage').mainEntity
     ).toHaveLength(3);
     await expect(page.locator('header time')).toHaveAttribute(
       'datetime',
-      '2026-10-31T10:03:11+08:00'
+      '2026-12-15T12:21:46+08:00'
     );
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 844 });
+      const example = page.locator(
+        'section[aria-labelledby="eight-word-example"]'
+      );
+      const toggle = example.locator('summary');
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      await expect(example.locator('strong')).toBeVisible();
+      await expect(example.locator('strong')).toHaveText('SHOW');
+      await expect(example.locator('li span')).toHaveText([
+        'paper clip',
+        'clipboard',
+        'board game',
+        'game show',
+        'showroom',
+        'room key',
+        'key ring',
+      ]);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - innerWidth
+        )
+      ).toBeLessThanOrEqual(1);
+      await toggle.press('Space');
+      await expect(example.locator('strong')).toBeHidden();
       const summary = practice.locator('summary').first();
       await expect(summary).toHaveText(language.reveal);
       await summary.focus();
@@ -121,6 +145,11 @@ test.describe('Word chains without JavaScript', () => {
         await expect(link).toHaveCount(1);
         await link.click();
         await expect(page).toHaveURL(new RegExp(`${target}$`));
+        const example = page.locator(
+          'section[aria-labelledby="eight-word-example"]'
+        );
+        await example.locator('summary').click();
+        await expect(example.locator('strong')).toBeVisible();
         const details = page.locator('#word-chain-practice details');
         await expect(details).toHaveCount(8);
         await details.first().locator('summary').click();

@@ -39,7 +39,7 @@ describe('word chain examples guide', () => {
       );
       expect(route).toHaveLength(1);
       expect(route[0].lastModified).toEqual(
-        new Date('2026-10-31T10:03:11+08:00')
+        new Date('2026-12-15T12:21:46+08:00')
       );
     }
     for (const source of ['word-games-for-seniors', 'categories-game-topics']) {

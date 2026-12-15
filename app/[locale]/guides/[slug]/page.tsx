@@ -17,6 +17,7 @@ import { getGuidePublicationDates } from '@/lib/guide-publication-dates';
 import { DominoesTraining } from '@/components/game/dominoes-training';
 import { TownfallAuxPractice } from '@/components/seo/townfall-aux-practice';
 import { StuttgarterPractice } from '@/components/seo/stuttgarter-practice';
+import { EightWordExample } from '@/components/seo/word-chain-example';
 import { WordChainExamples } from '@/components/seo/word-chain-examples';
 import { CribbageScoringChart } from '@/components/seo/cribbage-scoring-chart';
 import { CribbagePrintButton } from '@/components/seo/cribbage-print-button';
@@ -537,6 +538,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <CategoriesTopics locale={locale} />
       ) : page.interactiveWidget === 'word-chain-examples' ? (
         <>
+          <EightWordExample locale={locale} />
           <WordChainExamples locale={locale} />
           <p className="mb-8">
             <Link className="font-medium text-primary underline underline-offset-4" href={getLocalizedPath(locale, '/games/word-ladder')}>
