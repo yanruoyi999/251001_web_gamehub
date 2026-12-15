@@ -1,5 +1,6 @@
 'use client';
 
+import { FortuneDuel, DuelHint, FortuneSkyline, useDuel } from './fortune-duel';
 import { FortuneCard } from './fortune-card';
 import * as React from 'react';
 
@@ -119,6 +120,7 @@ export function SpendBillGatesMoneyGame({
   locale,
 }: SpendBillGatesMoneyGameProps) {
   const text = copy[locale];
+  const {game, change} = useDuel(locale);
   const [ready, setReady] = React.useState(false);
   const [started, setStarted] = React.useState(false);
   const [purchases, setPurchases] = React.useState<Purchase[]>([]);
@@ -322,8 +324,20 @@ export function SpendBillGatesMoneyGame({
     });
   };
 
+  const duelButton = (
+    <button type="button" data-testid="duel-enter" disabled={!ready}
+      className="mt-3 min-h-11 rounded-2xl border border-teal-300/60 bg-teal-300/10 px-5 py-2 font-bold text-teal-100 hover:bg-teal-300/20"
+      onClick={() => {
+        change({ level: 0 });
+        trackInteraction('billionaire_duel_enter', { locale, placement: finished ? 'result' : 'hero' });
+        document.getElementById('fortune-stage')?.scrollIntoView({ block: 'start' });
+      }}>
+      {locale === 'zh' ? '好友挑战 · 只选三件' : 'Friend challenge · Pick 3'}
+    </button>
+  );
   return (
-    <section className="overflow-x-hidden bg-slate-950 text-white">
+    <section id="fortune-stage" className="scroll-mt-20 overflow-x-hidden bg-slate-950 text-white">
+      {game ? <FortuneDuel key={game.level+'-'+game.spent} game={game} locale={locale} change={change}/> : <>
       <div
         id="billionaire-game-hero"
         className="flex min-h-[min(70svh,44rem)] flex-col items-center justify-center bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 px-4 py-12 text-center sm:px-6"
@@ -335,6 +349,7 @@ export function SpendBillGatesMoneyGame({
           $100,000,000,000
         </p>
         <p className="mt-5 text-lg text-slate-300 sm:text-xl">{text.question}</p>
+        <FortuneSkyline lights={1} />
         <button
           type="button"
           data-testid="billionaire-start"
@@ -346,6 +361,7 @@ export function SpendBillGatesMoneyGame({
           {ready ? text.start : locale === 'zh' ? '正在准备商品…' : 'Loading products…'}
         </button>
         <p className="mt-4 max-w-sm text-sm text-slate-400">{text.promise}</p>
+        {!started && duelButton}
       </div>
 
       {started ? (
@@ -592,6 +608,7 @@ export function SpendBillGatesMoneyGame({
                     {text.playAgain}
                   </button>
                 </div>
+                {duelButton}
                 <FortuneCard purchases={purchases} total={totalSpent} identity={identityLabel} locale={locale} />
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
@@ -653,6 +670,8 @@ export function SpendBillGatesMoneyGame({
         onShare={recordShare}
       />
 
+      </>}
+      <DuelHint locale={locale} />
       <style jsx>{`
         @keyframes billionaire-breathe {
           0%,
