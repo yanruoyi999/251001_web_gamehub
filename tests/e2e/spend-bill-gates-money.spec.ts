@@ -244,3 +244,37 @@ test('start stays disabled until the game can handle its first click', async ({ 
   await start.click();
   await expect(page.getByTestId('buy-private-jet')).toBeVisible();
 });
+
+test('friend duel invitation is replayable and separate from free play',async({page})=>{
+ await page.setViewportSize({width:375,height:812});
+ const path='/en/games/spend-bill-gates-money';
+ const id=(s:string)=>page.getByTestId('duel-'+s);
+ await page.goto(path);
+ await id('enter').click();
+ await id('super-yacht').click();
+ await expect(id('personal-chefs')).toBeDisabled();
+ await id('private-island').click();
+ await expect(id('finish')).toBeDisabled();
+ await id('private-jet').click();
+ await id('finish').click();
+ await id('share').click();
+ await page.evaluate(()=>{
+   window.open=(url)=>{document.body.dataset.qaLink=String(url);return null}
+ });
+ await page.getByTestId('share-channel-telegram').click();
+ const link=new URL(await page.evaluate(()=>document.body.dataset.qaLink!)).searchParams.get('url');
+ expect(link).toBe(new URL(path+'#duel=10-52',page.url()).href);
+ await page.goto('/games/spend-bill-gates-money#duel=10-52');
+ await expect(page.getByText(/好友花费/)).toContainText('$525M');
+ await id('personal-chefs').click();
+ await id('supercar-collection').click();
+ await id('golden-toilet').click();
+ await id('finish').click();
+ await expect(id('outcome')).toHaveText('你赢了');
+ expect(await hasNoHorizontalOverflow(page)).toBe(true);
+ await page.getByText('再试一次',{exact:true}).click();
+ await expect(id('finish')).toBeDisabled();
+ await page.getByRole('button',{name:/自由模式/}).click();
+ await expect(page.getByTestId('billionaire-start')).toBeEnabled();
+ expect(new URL(page.url()).hash).toBe('');
+});
