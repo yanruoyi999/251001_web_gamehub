@@ -15,7 +15,7 @@ for (const prefix of ['/en', '']) {
       );
       await expect(page.locator('meta[name=robots]')).toHaveAttribute(
         'content',
-        /noindex/
+        /^index/
       );
       const game = page
         .locator('section')

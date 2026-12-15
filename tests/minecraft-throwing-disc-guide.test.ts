@@ -20,9 +20,9 @@ describe('Throwing Disc guide', () => {
       });
       const path = (locale === 'zh' ? '' : '/en') + '/guides/' + slug;
       expect(metadata.alternates?.canonical).toBe(path);
-      expect(metadata.robots).toEqual({ index: false, follow: true });
+      expect(metadata.robots).toBeUndefined();
       expect(entries.some(entry => new URL(entry.url).pathname === path)).toBe(
-        false
+        true
       );
     }
   });

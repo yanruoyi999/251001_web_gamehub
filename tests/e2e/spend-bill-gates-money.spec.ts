@@ -205,3 +205,21 @@ test.describe('Spend Bill Gates Money desktop upgrade flow', () => {
     ).toContain('/games/spend-bill-gates-money');
   });
 });
+
+for (const prefix of ['', '/en']) {
+  test('spending card export '+(prefix || 'zh'), async ({page})=>{
+    await page.setViewportSize({width:375,height:812});
+    await page.goto(prefix+'/games/spend-bill-gates-money');
+    await page.getByTestId('billionaire-start').click();
+    await page.getByTestId('buy-private-island').click();
+    await page.getByTestId('billionaire-hud-finish').click();
+    const button=page.getByTestId('save-fortune');
+    await expect(button).toBeVisible();
+    const waiting=page.waitForEvent('download');
+    await button.click();
+    const file=await waiting;
+    expect(file.suggestedFilename()).toBe('luma-100b.png');
+    expect(await file.failure()).toBeNull();
+    expect(await hasNoHorizontalOverflow(page)).toBe(true);
+  });
+}

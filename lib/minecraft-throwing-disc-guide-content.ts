@@ -17,7 +17,7 @@ export const THROWING_DISC_GUIDE: SeoLandingPage = {
     'throwing disc release',
   ],
   updatedAt: '2026-11-20',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['games-to-play-when-bored', 'best-free-iphone-games'],
   locales: {
     en: {

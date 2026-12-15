@@ -3,9 +3,9 @@ import type { SeoLandingPage } from '@/lib/seo-landing-content';
 export const FIVE_HUNDRED_GUIDE: SeoLandingPage = {
   slug: '500-card-game-rules',
   primaryKeyword: '500 card game rules',
-  keywords: ['500 card game rules', '500 card game scoring', 'how to play five hundred'],
+  keywords: ['500 card game kitty', '500 card game rules', '500 card game scoring', 'how to play five hundred'],
   updatedAt: '2026-11-18T00:00:00.000Z',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['euchre-strategy', 'three-player-spades'],
   locales: {
     en: {
@@ -52,6 +52,7 @@ export const FIVE_HUNDRED_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: 'Why are there three cards left after the deal?', answer: 'Four hands of ten use forty cards. The other three form the kitty. Count all three before bidding. If there are only two, check each hand and the deck before anyone looks at the kitty.' },
         { question: 'What is 7 hearts worth in Five Hundred?', answer: 'The 7♥ contract value is 200. Seven, eight or nine tricks earn +200; fewer than seven cost 200; taking all ten earns +250 under this Australian ruleset.' },
         { question: 'Can four people play with a standard deck?', answer: 'Yes. Remove the 2s and 3s and both black 4s, and add one joker. That leaves 43 cards.' },
       ],
@@ -106,6 +107,7 @@ export const FIVE_HUNDRED_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: '发完牌为什么剩三张？', answer: '四人每人十张，共四十张，剩下三张是底牌。叫牌前若只有两张，先别翻底牌，核对每个人的手牌数和整副牌。' },
         { question: '叫七红桃值多少分？', answer: '7♥ 的定约是 200 分。拿七到九墩加 200，少于七墩扣 200；按本文澳式规则全拿十墩加 250。' },
         { question: '能用普通扑克牌吗？', answer: '可以。去掉所有 2、3 和两张黑色 4，再加入一张鬼牌，即为 43 张。' },
       ],

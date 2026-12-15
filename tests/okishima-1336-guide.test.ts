@@ -5,7 +5,7 @@ import { getGuideIntentProperties } from '@/lib/guide-intent';
 import { getSeoLandingPage } from '@/lib/seo-landing-content';
 
 describe('Okishima:1336 guide', () => {
-  it('keeps both editorial pages noindex with the same official experience', async () => {
+  it('keeps both editorial pages index with the same official experience', async () => {
     const slug = 'okishima-1336';
     const guide = getSeoLandingPage(slug);
     const indexedPaths = (await sitemap()).map(
@@ -20,8 +20,8 @@ describe('Okishima:1336 guide', () => {
         params: Promise.resolve({ locale, slug }),
       });
       expect(metadata.alternates?.canonical).toBe(route);
-      expect(metadata.robots).toEqual({ index: false, follow: true });
-      expect(indexedPaths).not.toContain(route);
+      expect(metadata.robots).toBeUndefined();
+      expect(indexedPaths).toContain(route);
       expect(guide?.locales[locale].quickAnswerLink?.href).toBe(
         'https://www.roblox.com/games/86355335942235/Okishima-1336'
       );

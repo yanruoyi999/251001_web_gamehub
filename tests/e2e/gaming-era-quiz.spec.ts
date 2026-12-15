@@ -34,7 +34,7 @@ test('guide entry, language changes and replays count only deliberate rounds', a
   await expect(page).toHaveURL(new RegExp('/en' + path + '$'));
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
-    'noindex, follow'
+    'index, follow'
   );
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
@@ -55,7 +55,7 @@ test('guide entry, language changes and replays count only deliberate rounds', a
   );
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
-    'noindex, follow'
+    'index, follow'
   );
   for (const name of [
     '排下一局用的代币',
@@ -90,5 +90,5 @@ test('guide entry, language changes and replays count only deliberate rounds', a
     .toEqual(['guide_intent_click', started, completed, started, completed]);
   const xml = await request.get('/sitemap.xml');
   expect(xml.ok()).toBeTruthy();
-  expect(await xml.text()).not.toContain(path);
+  expect(await xml.text()).toContain(path);
 });

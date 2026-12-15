@@ -16,9 +16,9 @@ const pagatRules = 'https://www.pagat.com/euchre/bideuch.html';
 export const BID_EUCHRE_GUIDE: SeoLandingPage = {
   slug: 'bid-euchre-rules',
   primaryKeyword: 'bid euchre rules',
-  keywords: ['bid euchre rules', 'bid euchre scoring'],
+  keywords: ['ontario bid euchre rules', 'bid euchre left bower', 'bid euchre rules', 'bid euchre scoring'],
   updatedAt: '2026-11-18T00:00:00.000Z',
-  indexable: false,
+  indexable: true,
   relatedSlugs: ['euchre-strategy', '500-card-game-rules'],
   locales: {
     en: {
@@ -61,6 +61,7 @@ export const BID_EUCHRE_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: 'Can I discard the jack of diamonds on a diamond lead when hearts are trump?', answer: 'The jack of diamonds belongs to hearts for this hand. If you also hold the nine of diamonds, you must follow with the nine. If the jack is your only printed diamond, you are void in diamonds and can trump.' },
         { question: 'What if a five-trick bid takes six?', answer: 'The bidders get +6 and the defence gets +2 in the Ontario rules.' },
         { question: 'Does the other same-colour jack count as trump?', answer: 'Yes, when a suit is trump. In a no-trump hand both jacks keep their printed suits.' },
       ],
@@ -110,6 +111,7 @@ export const BID_EUCHRE_GUIDE: SeoLandingPage = {
       ],
       recommendations: [],
       faqs: [
+        { question: '红桃为主，方块领出时能出方块 J 吗？', answer: '方块 J 算红桃。如果还有方块 9，必须跟方块 9。如果手上印着方块的只有这张 J，你就算没有方块，可以出主牌。' },
         { question: '叫五墩拿六墩，双方得几分？', answer: '按安大略规则，叫牌方加六分，防守方加两分。' },
         { question: '同色另一门的 J 算主牌吗？', answer: '指定主花色时算主牌。无主时，J 仍按牌面花色跟牌。' },
       ],

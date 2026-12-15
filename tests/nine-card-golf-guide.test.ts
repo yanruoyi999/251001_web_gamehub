@@ -19,7 +19,7 @@ describe('Nine Card Golf', () => {
   });
 
   it('registers the independent bilingual experiment, keeps six-card scoring separate and bounds events', () => {
-    expect(getSeoLandingPage(NINE_CARD_GOLF_GUIDE.slug)?.indexable).toBe(false);
+    expect(getSeoLandingPage(NINE_CARD_GOLF_GUIDE.slug)?.indexable).toBe(true);
     expect(getSeoLandingPage('golf-card-game-rules')?.relatedSlugs).toContain(NINE_CARD_GOLF_GUIDE.slug);
     expect(NINE_CARD_GOLF_GUIDE.relatedSlugs).toContain('golf-card-game-rules');
     expect(getGuideIntentProperties(NINE_CARD_GOLF_GUIDE.slug, 'score_second_correct', 'zh')).toEqual({
