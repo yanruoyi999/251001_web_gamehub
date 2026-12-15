@@ -119,6 +119,7 @@ export function SpendBillGatesMoneyGame({
   locale,
 }: SpendBillGatesMoneyGameProps) {
   const text = copy[locale];
+  const [ready, setReady] = React.useState(false);
   const [started, setStarted] = React.useState(false);
   const [purchases, setPurchases] = React.useState<Purchase[]>([]);
   const [finished, setFinished] = React.useState(false);
@@ -129,6 +130,7 @@ export function SpendBillGatesMoneyGame({
   const feedbackTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
+    setReady(true);
     return () => {
       if (feedbackTimerRef.current) {
         clearTimeout(feedbackTimerRef.current);
@@ -336,10 +338,12 @@ export function SpendBillGatesMoneyGame({
         <button
           type="button"
           data-testid="billionaire-start"
+          disabled={!ready}
+          aria-busy={!ready}
           onClick={handleStart}
           className="mt-10 inline-flex h-14 w-60 animate-[billionaire-breathe_2s_ease-in-out_infinite] items-center justify-center rounded-2xl bg-amber-300 px-6 text-base font-black text-slate-950 shadow-lg shadow-amber-300/20 transition hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100 motion-reduce:animate-none"
         >
-          {text.start}
+          {ready ? text.start : locale === 'zh' ? '正在准备商品…' : 'Loading products…'}
         </button>
         <p className="mt-4 max-w-sm text-sm text-slate-400">{text.promise}</p>
       </div>

@@ -223,3 +223,24 @@ for (const prefix of ['', '/en']) {
     expect(await hasNoHorizontalOverflow(page)).toBe(true);
   });
 }
+
+test('start stays disabled until the game can handle its first click', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/_next/static/**/*.js*', async route => {
+    await gate;
+    await route.continue();
+  });
+  const start = page.getByTestId('billionaire-start');
+  try {
+    await page.goto('/en/games/spend-bill-gates-money', {waitUntil:'commit'});
+    await expect(start).toBeVisible();
+    await expect(start).toBeDisabled();
+    await expect(start).toHaveText('Loading products…');
+  } finally {
+    release();
+  }
+  await expect(start).toBeEnabled();
+  await start.click();
+  await expect(page.getByTestId('buy-private-jet')).toBeVisible();
+});
