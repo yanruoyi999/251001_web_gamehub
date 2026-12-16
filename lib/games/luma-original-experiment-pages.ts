@@ -15,11 +15,12 @@ export const ORIGINAL_EXPERIMENT_UPDATED_AT = '2026-08-30T00:00:00.000Z';
 const arrowPage = { indexable: true, slug: 'arrow-puzzle', path: '/games/arrow-puzzle', keyword: 'arrow puzzle game online', pageType: 'game', qualityScore: 82 } as const;
 
 const wordLadderPage = {
+  indexable: true,
   slug: 'word-ladder',
   path: '/games/word-ladder',
   keyword: 'word ladder game',
   pageType: 'game',
-  qualityScore: 79,
+  qualityScore: 83,
 } as const;
 
 const countryShapePage = {
@@ -1001,8 +1002,8 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
     ...wordLadderPage,
     locales: {
       en: {
-        metaTitle: 'Word Ladder Game – Change One Letter at a Time | Luma',
-        metaDescription: 'Play 16 four-letter word ladders. Change one letter to reach the target, ask for a hint, and try your own route.',
+        metaTitle: 'Word Ladder Game – Daily Puzzle & 48 Practice Ladders',
+        metaDescription: 'Play a daily word ladder puzzle or pick from 48 four-letter challenges. Change one letter per move, compare shortest paths and challenge a friend.',
         keywords: ['word ladder game', 'word ladder puzzles', 'change one letter word game'],
         eyebrow: 'Luma original word puzzle',
         title: 'Word Ladder Game',
@@ -1010,13 +1011,14 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         originalNote: 'Luma wrote the game and curated the practice list and puzzle sequence. Game events record progress without the words you type.',
         sections: [
           { title: 'How to play', body: 'Keep all four letter positions fixed and change exactly one letter per move. Type the new word and press Enter or Add word. Different valid routes can reach the same target.' },
-          { title: 'A short example', body: 'Try BOOK → BOOT → BOLT → BELT → MELT. Each move changes one letter in place. Shuffling letters or changing two at once does not count.' },
+          { title: 'A legal move', body: 'BOOK to BOOT works because only K changes. BOOK to BOLT skips a rung because both O and K change. You can undo a detour, but you cannot reuse a word still on the ladder.' },
+          { title: 'Find a shorter route', body: 'BOOK → BOOT → BOLT → BELT → MELT takes four moves. Only the last letter of BOOT matches MELT. Keep that T and change the middle letters before changing B to M. After you finish, open the review to see one shortest route in this word list. The highlighted letter is the only one that changed.' },
           { title: 'When a route stalls', body: 'Ask for a next-step hint or undo a move. The hint searches from your current word. The game uses a curated practice list, so some real English words may be outside it.' },
         ],
         faqTitle: 'Word Ladder questions',
         faqs: [
           { question: 'Do I need the shortest path?', answer: 'Any permitted route to the target completes the puzzle. Restart if you want to finish in fewer moves.' },
-          { question: 'How many puzzles are available?', answer: 'There are 16 practice puzzles. Next puzzle cycles through the set.' },
+          { question: 'How many puzzles are available?', answer: 'Choose any of 48 puzzles. Daily puzzle picks one for everyone at midnight UTC. Share your score to send the same puzzle without the solution.' },
         ],
         relatedTitle: 'More word play',
         related: [
@@ -1028,8 +1030,8 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         backToGames: 'Browse games',
       },
       zh: {
-        metaTitle: '英文单词字梯在线玩 – 每步改一个字母 | Luma',
-        metaDescription: '挑战 16 道四字母英文单词字梯，每步替换一个字母到达目标词，支持提示、撤销和重开。',
+        metaTitle: '英文单词字梯在线玩 – 每日一题与 48 道练习',
+        metaDescription: '挑战 48 道四字母英文单词字梯和每日一题。每步替换一个字母，通关后复盘最短路径，分享成绩邀请好友挑战。',
         keywords: ['英文单词字梯', '字母替换游戏', '英语单词谜题'],
         eyebrow: 'Luma 原创单词谜题',
         title: '英文单词字梯',
@@ -1037,13 +1039,14 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         originalNote: '玩法代码由 Luma 编写，练习词表和题目顺序由 Luma 编排。游戏埋点只记录进度，省略你输入的单词。',
         sections: [
           { title: '怎么玩', body: '每次只替换一个位置上的字母，其他三个位置保持不变。输入新词后按回车或点击「加入单词」。同一个目标可以从不同路径走到。' },
-          { title: '一个完整例子', body: 'BOOK → BOOT → BOLT → BELT → MELT。每次只替换一个位置，调换字母或同时改两个字母不能通过。' },
+          { title: '怎样算合法的一步', body: 'BOOK 到 BOOT 只改末尾的 K，可以通过。BOOK 到 BOLT 同时改了 O 和 K，需要补上中间一步。走远了可以撤销，同一条路径不能重复用词。' },
+          { title: '怎么少走几步', body: '从 BOOK 到 MELT，先把词尾换成 T。此时 BOOT 只有末尾与目标相同。保留 T，依次把中间两位换成 L 和 E，最后把 B 换成 M。通关后可以查看练习词表里的一条最短路径，高亮字母显示每一步改了哪里。' },
           { title: '卡住时怎么做', body: '用「提示」找下一步，或者撤销后换一条路线。提示从当前单词开始找。游戏使用有限的练习词表，部分正确的英文词可能不在其中。' },
         ],
         faqTitle: '字梯常见问题',
         faqs: [
           { question: '一定要走最短路线吗？', answer: '只要按规则到达目标词就算完成。你可以重开，试试能不能用更少的步数。' },
-          { question: '有多少道题？', answer: '共有 16 道练习题，「下一题」会在这组题目里循环。' },
+          { question: '有多少道题？', answer: '可以任选 48 道练习题。每日一题从中轮换，北京时间每天早上 8 点更新。通关后分享成绩，好友能打开同一道题，链接不含答案。' },
         ],
         relatedTitle: '更多英文词语玩法',
         related: [

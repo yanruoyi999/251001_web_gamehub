@@ -57,5 +57,5 @@ test('both canonical country shape quiz routes are in the sitemap exactly once',
   for (const prefix of ['', '/en']) {
     expect(xml.split(`<loc>https://www.lumagamehub.com${prefix}/games/country-shape-quiz</loc>`)).toHaveLength(2);
   }
-  expect(xml).not.toContain('/games/word-ladder');
+  expect(xml).toContain('/games/word-ladder');
 });

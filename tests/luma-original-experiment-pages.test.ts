@@ -57,15 +57,15 @@ describe('Luma original experiment page contract', () => {
     }
   });
 
-  it('keeps both Word Ladder routes outside the sitemap until index review', async () => {
+  it('includes both Word Ladder routes after index review', async () => {
     const sitemapUrls = (await sitemap()).map((entry) => entry.url);
     for (const locale of ['en', 'zh'] as const) {
       const page = getOriginalExperimentPage('word-ladder', locale);
       const metadata = buildOriginalExperimentMetadata(page, locale);
       const url = buildAbsoluteUrl(getLocalizedPath(locale, '/games/word-ladder'));
       expect(metadata.alternates?.canonical).toBe(url);
-      expect(metadata.robots).toMatchObject({ index: false, follow: true });
-      expect(sitemapUrls).not.toContain(url);
+      expect(metadata.robots).toMatchObject({ index: true, follow: true });
+      expect(sitemapUrls.filter(item => item === url)).toHaveLength(1);
     }
   });
 

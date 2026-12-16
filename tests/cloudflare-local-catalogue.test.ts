@@ -44,7 +44,7 @@ it.each(['Country Shape Quiz', 'country shape', 'country outline quiz', '看轮�
   },
 );
 
-it('retains existing results and leaves held originals out of the fallback search', async () => {
+it('retains existing results and exposes Word Ladder in fallback search', async () => {
   const request = (query: string) =>
     new Request(`https://www.lumagamehub.com/api/search?${new URLSearchParams({ q: query, limit: '1' })}`);
   expect(await serveLocalCatalogueApi(request('snake'))?.json()).toMatchObject({
@@ -52,7 +52,7 @@ it('retains existing results and leaves held originals out of the fallback searc
     page: 1,
     limit: 1,
   });
-  expect(await serveLocalCatalogueApi(request('word ladder game'))?.json()).toMatchObject({ games: [], total: 0 });
+  expect(await serveLocalCatalogueApi(request('word ladder game'))?.json()).toMatchObject({ games: [expect.objectContaining({slug:'word-ladder'})], total: 1 });
   expect(await serveLocalCatalogueApi(request('unmatched-test-search'))?.json()).toMatchObject({ games: [], total: 0 });
 });
 

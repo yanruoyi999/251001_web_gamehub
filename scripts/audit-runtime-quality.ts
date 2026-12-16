@@ -61,6 +61,8 @@ export const RUNTIME_QUALITY_DEFAULT_SAMPLES: RuntimeSample[] = [
   { path: '/en/games/chinese-checkers', type: 'game' },
   { path: '/en/games/stacker-game', type: 'game' },
   { path: '/en/games/two-player-games', type: 'game' },
+  { path: '/en/games/word-ladder', type: 'game', requiresNoIframe: true },
+  { path: '/games/word-ladder', type: 'game', requiresNoIframe: true },
 ];
 
 function argValue(name: string) {
