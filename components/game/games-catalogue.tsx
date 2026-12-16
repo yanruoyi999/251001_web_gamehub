@@ -421,7 +421,7 @@ export function GamesCatalogue({
                 key={game.id}
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-md border-[#dce4df] bg-white transition hover:-translate-y-0.5 hover:border-emerald-700/60 hover:shadow-[0_8px_20px_-16px_rgba(16,58,38,0.65)] dark:border-border dark:bg-card"
               >
-                <Link
+                <a
                   href={href}
                   className="relative block aspect-[4/3] overflow-hidden bg-[#102033]"
                   aria-label={displayTitle}
@@ -450,7 +450,7 @@ export function GamesCatalogue({
                       {displayTitle}
                     </div>
                   )}
-                </Link>
+                </a>
                 <CardHeader className="p-2 sm:p-2.5">
                   {(game.featured || game.isHot || game.isNew) && (
                     <div className="mb-2 flex flex-wrap gap-2">
@@ -473,12 +473,12 @@ export function GamesCatalogue({
                   )}
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="line-clamp-1 text-xs font-black leading-4 text-foreground sm:text-sm">
-                      <Link
+                      <a
                         href={href}
                         className="hover:text-primary"
                       >
                         {displayTitle}
-                      </Link>
+                      </a>
                     </CardTitle>
                     <div className="flex-shrink-0">
                       <FavoriteToggleButton

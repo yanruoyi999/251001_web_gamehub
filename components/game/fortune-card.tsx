@@ -26,7 +26,11 @@ export function FortuneCard({
   const [error, setError] = React.useState(false);
   React.useEffect(() => {
     const ctx = ref.current?.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      setPng(undefined);
+      setError(true);
+      return;
+    }
     const bg = ctx.createLinearGradient(0, 0, 1080, 980);
     bg.addColorStop(0, '#0d4942');
     bg.addColorStop(0.65, '#09282c');
