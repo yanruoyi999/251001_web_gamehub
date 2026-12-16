@@ -22,6 +22,7 @@ export function FortuneCard({
 }) {
   const ref = React.useRef<HTMLCanvasElement>(null);
   const zh = locale === 'zh';
+  const [png, setPng] = React.useState<string>();
   const [error, setError] = React.useState(false);
   React.useEffect(() => {
     const ctx = ref.current?.getContext('2d');
@@ -97,6 +98,15 @@ export function FortuneCard({
       30,
       '#a7d7ca'
     );
+    try {
+      const data = ctx.canvas.toDataURL('image/png');
+      if (!data.startsWith('data:image/png')) throw new Error('PNG unavailable');
+      setPng(data);
+      setError(false);
+    } catch {
+      setPng(undefined);
+      setError(true);
+    }
   }, [purchases, total, locale, identity, zh]);
   return (
     <div className="mx-auto mt-4 max-w-md">
@@ -110,27 +120,20 @@ export function FortuneCard({
         }
         role="img"
       />
-      <button
-        type="button"
-        data-testid="save-fortune"
-        className="min-h-11 font-bold text-amber-200 underline underline-offset-4"
-        onClick={() => {
-          try {
-            const a = document.createElement('a');
-            a.href = ref.current!.toDataURL('image/png');
-            a.download = 'luma-100b.png';
-            a.click();
-            trackInteraction('billionaire_card_download_click', {
-              locale,
-              source: 'spend_bill_gates_money',
-            });
-          } catch {
-            setError(true);
-          }
-        }}
-      >
-        {zh ? '保存战绩图 PNG' : 'Save my scorecard · PNG'}
-      </button>
+      {png && (
+        <a
+          href={png}
+          download="luma-100b.png"
+          data-testid="save-fortune"
+          className="inline-flex min-h-11 items-center font-bold text-amber-200 underline underline-offset-4"
+          onClick={() => trackInteraction('billionaire_card_download_click', {
+            locale,
+            source: 'spend_bill_gates_money',
+          })}
+        >
+          {zh ? '保存战绩图 PNG' : 'Save my scorecard · PNG'}
+        </a>
+      )}
       {error && (
         <p role="alert">
           {zh

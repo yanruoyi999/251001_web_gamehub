@@ -252,12 +252,10 @@ export function SpendBillGatesMoneyGame({
     });
 
     window.requestAnimationFrame(() => {
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth';
+      // A moving viewport can steal the next tap on the scorecard in WebKit.
       document
         .getElementById('billionaire-result')
-        ?.scrollIntoView({ behavior, block: 'start' });
+        ?.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
   };
 
