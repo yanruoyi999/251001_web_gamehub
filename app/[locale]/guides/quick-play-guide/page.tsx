@@ -59,6 +59,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ? '这个页面帮助玩家选择启动快、规则清楚、容易暂停的在线小游戏。它适合通勤、学习间隙和等待时间。'
           : 'This page helps players choose online games that start quickly, explain themselves clearly, and are easy to pause. It is useful for commutes, study breaks, and waiting time.'}
       </p>
+      <div className="my-6 grid gap-3 sm:grid-cols-3">
+        <Link href={getLocalizedPath(locale, '/games/draw-a-perfect-circle')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '单手玩' : 'One free hand'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '用手指从边缘附近起笔，保持手腕稳定画一圈。换到对侧起笔，再比较两次得分。无需键盘。' : 'Trace one circle with your finger. Start near the edge, keep your wrist steady and try again from the opposite side. No keyboard needed.'}</p>
+        </Link>
+        <Link href={getLocalizedPath(locale, '/games/stacker-game')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '只有一分钟' : 'A one-minute break'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '选 60 秒冲刺。头两块先求对齐，塔身变窄后放慢速度，瞄准中心再落块。' : 'Pick the 60-second Sprint. Drop the first two blocks for accuracy. Once the stack narrows, slow down and aim for the center.'}</p>
+        </Link>
+        <Link href={getLocalizedPath(locale, '/games/word-ladder')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '随时可能被打断' : 'A break with interruptions'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '每次只改一个字母。从 COLD → CORD → CARD 开始，想想再走哪两步到 WARM。要中断时记下最后一个词。' : 'Change one letter per move. Try COLD → CORD → CARD before finding the last two steps to WARM. Note your last word if you need to stop.'}</p>
+        </Link>
+      </div>
       {cover ? <EditorialCover src={cover} locale={locale} /> : null}
       <section className="mt-10 space-y-6">
         <h2 className="text-2xl font-semibold">{isZh ? '选择标准' : 'Selection checklist'}</h2>

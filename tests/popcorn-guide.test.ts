@@ -24,7 +24,7 @@ describe('popcorn guide', () => {
 
     expect(page).toBeDefined();
     expect(page?.embedGame).toBeUndefined();
-    expect(page?.video?.embedUrl).toContain('youtube-nocookie.com/embed/Ot40kdLBZhk');
+    expect(page?.video?.sourceUrl).toBe('https://www.youtube.com/watch?v=Ot40kdLBZhk');
     expect(page?.printablePath).toBe('/printables/popcorn-game-rules.pdf');
     expect(
       fs.existsSync(path.join(process.cwd(), 'public', 'printables', 'popcorn-game-rules.pdf')),
@@ -53,7 +53,8 @@ describe('popcorn guide', () => {
     expect(telemount?.printablePath).toBeUndefined();
     expect(telemount?.video).toBeUndefined();
     expect(guidePageSource).toContain('data-printable-guide');
-    expect(guidePageSource).toContain('page.video.embedUrl');
+    expect(guidePageSource).toContain('href={page.video.sourceUrl}');
+    expect(guidePageSource).not.toContain('page.video.embedUrl');
   });
 
   it('keeps the requested /game/popcorn/how-to-play path as a canonical redirect', () => {

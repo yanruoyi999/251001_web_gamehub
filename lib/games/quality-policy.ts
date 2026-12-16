@@ -1,3 +1,4 @@
+import { CORE_INDEXABLE_GAME_SLUGS } from './guide-slugs';
 import { hasFrozenLegacySource, hasReviewedCatalogueSource, isLegacyCatalogueSlug, LEGACY_CATALOGUE_SOURCES, type CatalogueSourceIdentity } from './source-evidence';
 import legacyGuideRedirects from './legacy-guide-redirects.json';
 
@@ -53,54 +54,7 @@ export const RETIRED_CATALOGUE_REDIRECT_TARGETS = {
 
 export type RetiredCatalogueGameSlug = keyof typeof RETIRED_CATALOGUE_REDIRECT_TARGETS;
 
-export const CORE_INDEXABLE_GAME_SLUGS = [
-  'adam-and-eve-4',
-  'adam-and-eve-5-part-1',
-  'adam-and-eve-5-part-2',
-  'adam-and-eve-6',
-  'adam-and-eve-7',
-  'adam-and-eve-go',
-  'adam-and-eve-go-2',
-  'adam-and-eve-go-3',
-  'adam-and-eve-go-xmas',
-  'adam-and-eve-night',
-  'adam-and-eve-sleepwalker',
-  'adam-and-eve-snow',
-  'apple-knight',
-  'apple-knight-mini-dungeons',
-  'beat-line',
-  'big-tower-tiny-square',
-  'big-tower-tiny-square-2',
-  'blockman-climb',
-  'blumgi-ball',
-  'blumgi-bloom',
-  'blumgi-rocket',
-  'castle-pals',
-  'catch-the-candy',
-  'cats-love-cake',
-  'cats-love-cake-2',
-  'city-bike-stunt',
-  'cover-orange',
-  'cover-orange-journey',
-  'cow-bay',
-  'crazy-kick',
-  'dadish',
-  'dadish-2',
-  'dadish-3',
-  'drive-mad',
-  'duo-vikings',
-  'duo-vikings-2',
-  'fireboy-watergirl-6',
-  'g-switch-2',
-  'g-switch-3',
-  'google-snake',
-  'monkey-mart',
-  'monster-tracks',
-  'ovo',
-  'rolling-ball',
-  'string-theory-2-remastered',
-  'tunnel-rush',
-] as const;
+export { CORE_INDEXABLE_GAME_SLUGS };
 
 const CORE_INDEXABLE_GAME_SLUG_SET = new Set<string>(CORE_INDEXABLE_GAME_SLUGS);
 const RETIRED_LEGACY_ALIASES = ['space-crusade', 'ludum-dare-28', 'ludum-dare-29'];

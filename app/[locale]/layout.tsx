@@ -1,3 +1,4 @@
+import { WithPermission } from '@/components/analytics/AnalyticsChoice';
 import { buildLanguageAlternates } from '@/lib/seo';
 import { DocumentShell, documentMetadata, documentViewport } from '@/components/layout/document-shell';
 import type { Metadata } from 'next';
@@ -95,7 +96,7 @@ export default async function LocaleLayout({
         </main>
         <SpendBillGatesMoneyContextLinks />
         <Footer locale={typedLocale} />
-        <ClarityConsent locale={typedLocale} />
+        <WithPermission service="clarity"><ClarityConsent locale={typedLocale} /></WithPermission>
         <TypeformFeedbackButton locale={typedLocale} />
       </div>
     </IntlProvider>

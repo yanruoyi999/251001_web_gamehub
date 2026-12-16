@@ -1,3 +1,4 @@
+import { GuideIntentLink } from '@/components/seo/guide-intent-link';
 import { buildLanguageAlternates } from '@/lib/seo';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -6,7 +7,7 @@ import { getTranslations } from '@/i18n/request';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getLocalizedPath } from '@/i18n/config';
 import { serializeJsonLd } from '@/lib/utils/json-ld';
-const SOLITAIRE_SCREENSHOT = '/game-screenshots/solitaire.png';
+const SOLITAIRE_COVER = '/game-covers/daily-solitaire.webp';
 
 interface SolitairePageProps {
   params: Promise<{ locale: string }>;
@@ -45,10 +46,8 @@ export async function generateMetadata({ params }: SolitairePageProps): Promise<
       type: 'website',
       images: [
         {
-          url: SOLITAIRE_SCREENSHOT,
-          width: 1280,
-          height: 720,
-          alt: locale === 'zh' ? 'Solitaire 经典纸牌游戏截图' : 'Classic Solitaire online card game screenshot',
+          url: SOLITAIRE_COVER,
+          alt: locale === 'zh' ? 'Solitaire 每日纸牌插画' : 'Daily Solitaire illustration',
         },
       ],
     },
@@ -56,7 +55,7 @@ export async function generateMetadata({ params }: SolitairePageProps): Promise<
       card: 'summary_large_image',
       title,
       description,
-      images: [SOLITAIRE_SCREENSHOT],
+      images: [SOLITAIRE_COVER],
     },
   };
 }
@@ -162,21 +161,11 @@ export default async function SolitairePage({ params }: SolitairePageProps) {
           <CardDescription className="text-sm text-gray-600">{t('playSection.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <div
-            className="overflow-hidden rounded-xl border border-gray-200 bg-black bg-cover bg-center"
-            style={{ backgroundImage: `url(${SOLITAIRE_SCREENSHOT})` }}
-          >
-            <div className="aspect-video">
-              <iframe
-                src="https://playpager.com/embed/solitaire/index.html"
-                title="Solitaire"
-                loading="lazy"
-                allowFullScreen
-                sandbox="allow-scripts"
-                className="h-full w-full"
-              />
-            </div>
-          </div>
+          <GuideIntentLink guideSlug="solitaire" locale={locale} action="open_daily" clientNavigation
+            href={getLocalizedPath(locale, '/games/daily-solitaire')}
+            className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-5 font-bold text-white hover:bg-emerald-900">
+            {locale === 'zh' ? '开始今日纸牌接龙 →' : 'Play Daily Solitaire →'}
+          </GuideIntentLink>
           <p className="mt-4 text-xs text-gray-500">{t('playSection.hint')}</p>
         </CardContent>
       </Card>

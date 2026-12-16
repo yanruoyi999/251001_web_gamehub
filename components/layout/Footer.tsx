@@ -24,6 +24,10 @@ export function Footer({ locale }: FooterProps) {
       label: isZh ? '隐私与 Cookie' : 'Privacy & Cookies',
     },
     {
+      href: localizedPath('/privacy') + '#analytics-settings',
+      label: isZh ? '访问分析设置' : 'Analytics settings',
+    },
+    {
       href: localizedPath('/terms'),
       label: isZh ? '使用条款与版权' : 'Terms & Content Rights',
     },
@@ -88,7 +92,7 @@ export function Footer({ locale }: FooterProps) {
                   href={localizedPath('/guides/free-games-no-ads')}
                   className="hover:text-primary"
                 >
-                  {isZh ? '无广告游戏指南' : 'Ad-Free Games Guide'}
+                  {isZh ? '怎样避开游戏中的干扰' : 'Finding games with fewer interruptions'}
                 </Link>
               </li>
               <li>

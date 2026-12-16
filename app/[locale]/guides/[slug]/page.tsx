@@ -146,6 +146,7 @@ const playableGuides = new Map([
 ]);
 
 const publisherPlayLinks: Record<string, { url: string; title: string; action?: 'standard_snake' | 'publisher_play' }> = {
+  '0h-h1-binary-puzzle-guide': { url: 'https://0hh1.com/', title: '0h h1', action: 'publisher_play' },
   'google-snake-mods': { url: 'https://www.google.com/fbx?fbx=snake_arcade', title: 'Google', action: 'standard_snake' },
   'drive-mad-walkthrough': { url: 'https://play.fancade.com/5F084A0BCE06B710', title: 'Fancade', action: 'publisher_play' },
   'drive-mad-level-tips': { url: 'https://play.fancade.com/5F084A0BCE06B710', title: 'Fancade', action: 'publisher_play' },
@@ -632,20 +633,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {locale === 'zh'
-                ? '视频来自 Playworks 的公开活动页面；如果你的浏览器阻止第三方播放器，仍可直接按文字规则进行。'
-                : 'This video comes from Playworks’ public activity page. If your browser blocks third-party players, the written rules above are complete.'}
+                ? '看 Playworks 的示范时，注意球离手后拍了几下，以及接球前双手的位置。'
+                : 'In the Playworks demonstration, count the claps after release and watch where the hands meet the ball.'}
             </p>
           </header>
-          <div className="aspect-video overflow-hidden rounded-md border border-border bg-black shadow-sm">
-            <iframe
-              src={page.video.embedUrl}
-              title={page.video.title}
-              loading="lazy"
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
           <a
             href={page.video.sourceUrl}
             target="_blank"
@@ -653,8 +644,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
             className="mt-3 inline-flex text-sm font-medium text-primary transition hover:text-primary/80"
           >
             {locale === 'zh'
-              ? '在 YouTube 核对视频来源 ↗'
-              : 'Verify the video source on YouTube ↗'}
+              ? '在 YouTube 观看示范 ↗'
+              : 'Watch the demonstration on YouTube ↗'}
           </a>
         </section>
       ) : null}

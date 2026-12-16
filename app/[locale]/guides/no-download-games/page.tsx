@@ -51,6 +51,20 @@ export default async function NoDownloadGamesPage({ params }: { params: Promise<
           ? '无需下载游戏的核心价值是低门槛：玩家可以先试玩，再决定是否继续。好的浏览器游戏应该减少安装、注册和复杂教程带来的摩擦。'
           : 'The value of no-download games is low friction: players can test a game before committing. Good browser games reduce install prompts, sign-in walls, and long tutorials.'}
       </p>
+      <div className="my-6 grid gap-3 sm:grid-cols-3">
+        <Link href={getLocalizedPath(locale, '/games/daily-solitaire')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '触屏接龙' : 'Touchscreen'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '选翻一张，先点牌，再点目标牌堆。若挡住了有用的牌，撤销后换一条路线。' : 'Choose Draw 1. Select a card, then its destination. If a move covers a useful card, use Undo to test another route.'}</p>
+        </Link>
+        <Link href={getLocalizedPath(locale, '/games/country-shape-quiz')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '小屏猜地图' : 'Small screen'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '先找长海岸线或狭窄的地峡。猜完再对照轮廓，不需要定位或地图应用。' : 'Look for a long coast or a narrow neck first. Compare the silhouette with the answer after your guess. You do not need GPS or a map app.'}</p>
+        </Link>
+        <Link href={getLocalizedPath(locale, '/games/two-player-games')} className="rounded-xl border p-4 hover:border-primary">
+          <strong className="text-primary">{isZh ? '共用一把键盘' : 'Sharing one keyboard'} →</strong>
+          <p className="mt-2 text-sm leading-6">{isZh ? '两人并排坐，开局前都试一下各自的按键。如果同时按时失灵，先松开其他键再试。' : 'Sit side by side and check both sets of keys before starting. If a key stops responding when both players press together, release the other keys and try again.'}</p>
+        </Link>
+      </div>
       {cover ? <EditorialCover src={cover} locale={locale} guide /> : null}
       <section className="mt-10 rounded-xl border bg-background p-6">
         <h2 className="text-2xl font-semibold">{isZh ? '检查清单' : 'Checklist'}</h2>

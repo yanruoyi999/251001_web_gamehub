@@ -23,7 +23,7 @@
   "home": {
     "title": "Luma Game Hub Free Browser Games",
     "welcome": "Welcome to Luma Game Hub",
-    "description": "Play curated HTML5 games instantly in your browser. No downloads or Luma account required; third-party game behavior can vary.",
+    "description": "Choose Play here for a browser game or Read guide for tips. External game links open on another site.",
     "playNow": "Browse Games",
     "browseArchive": "Explore Guides",
     "footer": "© 2026 Luma Game Hub. Free browser games for quick sessions on desktop and mobile.",
@@ -65,7 +65,7 @@
         },
         {
           "question": "Do I need to download anything?",
-          "answer": "No. The catalogue is built around HTML5 and embedded browser games, so you can play in a modern browser."
+          "answer": "No. Choose Play here for a browser game, or Read guide for controls and tips."
         },
         {
           "question": "Can I play on iPhone or Android?",
@@ -81,11 +81,11 @@
   "Games": {
     "loading": "Loading games…",
     "loadError": "Games could not load. Refresh the page to try again.",
-    "title": "All Browser Games",
+    "title": "Browser Games & Guides",
     "desc": "Browse the Luma Game Hub catalogue by keyword, category, tag, freshness, popularity, and rating.",
     "backToHome": "Back to Home",
-    "resultSummary": "{value} games found",
-    "empty": "No games match the current filters.",
+    "resultSummary": "{value} game guides",
+    "empty": "No guides match these filters.",
     "published": "Published {value}",
     "playCount": "{value} plays",
     "rating": "{value}/5 rating",
@@ -187,9 +187,9 @@
     "summary": "Survive waves, collect upgrades, and use this guide to make smarter movement, upgrade, and escape decisions during each browser run.",
     "backToList": "Back to games",
     "playSection": {
-      "title": "Play Monster Survivors",
-      "description": "Launch the embedded browser version instantly.",
-      "hint": "Use fullscreen mode for the best experience."
+      "title": "Try the movement drill",
+      "description": "On your next run, circle a group once without collecting any drops. On the second pass, pick up only what lies on your escape route.",
+      "hint": "Opens the game on another site in a new tab. Its own ads and privacy settings apply."
     },
     "overview": {
       "title": "Why Monster Survivors needs a plan",
@@ -267,7 +267,7 @@
         },
         "3": {
           "question": "Does this page require a download?",
-          "answer": "No. The game runs in the browser page and this guide does not offer installers, APK files, ROMs, or cracked downloads."
+          "answer": "The linked browser game runs on OnlineGames.io. Luma provides the guide and no downloads."
         }
       }
     },
@@ -297,18 +297,18 @@
   "Solitaire": {
     "tagline": "Classic cards",
     "title": "Classic Solitaire Online: Play and Learn the Basics",
-    "summary": "Play free online Solitaire directly in your browser, then use this guide to understand the rules, controls, and practical moves that keep a card layout open.",
+    "summary": "Learn Klondike with a worked move, then play a daily deal here on Luma.",
     "backToList": "Back to games",
     "playSection": {
-      "title": "Play Free Online Solitaire",
-      "description": "Start a clean classic card session instantly in your browser.",
-      "hint": "Fullscreen mode gives more space for card movement."
+      "title": "Which seven should you move?",
+      "description": "A black eight can take either red seven. The heart seven covers a face-down card. The diamond seven sits alone and no king is free. Move the heart seven first to uncover a card. An empty column would have to wait for a king.",
+      "hint": "Select Draw 1 for a first attempt. Use Undo to compare two choices."
     },
     "overview": {
       "title": "What makes this Solitaire page useful",
       "description": "A quick guide for players who want more than an embedded card table.",
       "body": {
-        "0": "Classic Solitaire is a quiet card puzzle built around small choices: reveal hidden tableau cards, keep columns flexible, and move cards to the foundations only when doing so opens the board. This browser version is best treated as a clean Klondike-style session for short breaks. You do not need an account or a download, and the page keeps the core rules visible so new players can start without leaving the game.",
+        "0": "Look for a move that turns over a hidden card. If a move only shifts cards you can already see, ask what it frees up before committing.",
         "1": "The main goal is to build four foundation piles from ace to king, one suit at a time. On the tableau, cards are arranged in descending order with alternating colors. A good round is rarely about speed; it is about preserving useful moves, checking whether a card should stay in the tableau, and using the stock pile only when the visible board has stopped offering progress.",
         "2": "Use this page as a reference while you play: review the controls, compare your next move with the tips, then jump to related no-download games when you want a different pace."
       }
@@ -325,7 +325,7 @@
       },
       "source": {
         "label": "Play source",
-        "value": "Embedded browser game source; no installer, APK, ROM, or cracked download is offered on Luma."
+        "value": "Daily Solitaire runs on Luma. No installation needed."
       }
     },
     "tips": {
@@ -365,8 +365,8 @@
           "value": "Send aces and same-suit sequences upward only when the move keeps the tableau flexible."
         },
         "fullscreen": {
-          "label": "Fullscreen",
-          "value": "Open fullscreen if cards feel cramped on a smaller display."
+          "label": "Small screens",
+          "value": "Select a card and then its destination. Use Undo if you chose the wrong pile."
         }
       }
     },
@@ -380,7 +380,7 @@
         },
         "1": {
           "question": "Can I play Solitaire on mobile?",
-          "answer": "Yes. The game runs in a browser iframe and supports touch, though a tablet or desktop screen gives more room for reading card stacks."
+          "answer": "Yes. Daily Solitaire supports touch. Tap a card, then tap the destination."
         },
         "2": {
           "question": "What should I do when there are no obvious moves?",

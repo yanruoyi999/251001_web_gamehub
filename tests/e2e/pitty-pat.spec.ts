@@ -11,6 +11,7 @@ test('Pitty Pat offers a full round, replay, and two teaching hands', async ({ p
   await page.goto(path);
   if (formalProduction) {
     await page.evaluate(() => {
+      localStorage.setItem('luma-ga4-v1', 'yes');
       window.dataLayer = [];
       window.gtag = (...args) => window.dataLayer?.push(args);
     });

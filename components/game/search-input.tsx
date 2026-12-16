@@ -1,5 +1,6 @@
 "use client";
 
+import { matchingGames } from './playable-picks';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getLocalizedPath } from '@/i18n/config';
@@ -15,7 +16,7 @@ interface SearchInputProps {
 }
 
 interface SuggestionItem {
-  id: number;
+  id: number | string;
   title: string;
   titleEn?: string | null;
   slug?: string | null;
@@ -71,6 +72,7 @@ export function SearchInput({
     abortRef.current?.abort();
     abortRef.current = controller;
 
+    const local = matchingGames(trimmedQuery).slice(0, 5).map(([slug, titleEn, title]) => ({ id: slug, slug, titleEn, title }));
     const timer = setTimeout(async () => {
       try {
         const response = await fetch(`/api/search?query=${encodeURIComponent(trimmedQuery)}&limit=5`, {
@@ -99,11 +101,11 @@ export function SearchInput({
           })
           .filter((item): item is SuggestionItem => item !== null);
 
-        setSuggestions(matches);
+        if (!controller.signal.aborted) setSuggestions([...local, ...matches.filter(item => !local.some(game => game.slug === item.slug))].slice(0, 5));
       } catch (error) {
         if (controller.signal.aborted) return;
         console.error('搜索建议获取失败', error);
-        setSuggestions([]);
+        setSuggestions(local);
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);

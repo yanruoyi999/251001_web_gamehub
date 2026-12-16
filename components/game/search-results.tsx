@@ -1,5 +1,6 @@
 'use client';
 
+import { matchingGames, PlayablePicks } from './playable-picks';
 import Link from 'next/link';
 import { useTranslations } from 'use-intl/react';
 
@@ -20,6 +21,8 @@ interface SearchResultsProps {
 
 export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse }: SearchResultsProps) {
   const t = useTranslations('Search');
+  const listed = new Set(result.games.map(game => game.slug));
+  const picks = result.page > 1 ? [] : matchingGames(trimmedQuery).filter(([slug]) => !listed.has(slug));
   const totalPages = Math.max(1, Math.ceil(result.total / result.limit));
   const formatNumber = (value: number) => Number(value ?? 0).toLocaleString(locale);
 
@@ -46,12 +49,13 @@ export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse 
           {state ? null : trimmedQuery
             ? t('summary.withQuery', {
                 query: trimmedQuery,
-                total: formatNumber(result.total),
+                total: formatNumber(result.total + picks.length),
               })
             : t('summary.empty')}
         </p>
       </header>
 
+      {result.page <= 1 && <PlayablePicks locale={locale} picks={picks} />}
       {state ? (
         <p role="status" className="rounded-lg border border-gray-300 bg-white px-6 py-8 text-gray-600">
           {state === 'loading' ? t('loading') : t('loadError')}
@@ -60,7 +64,7 @@ export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse 
         <div className="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-500">
           {t('emptyPrompt')}
         </div>
-      ) : result.total === 0 ? (
+      ) : result.total === 0 ? picks.length ? null : (
         <div className="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-500">
           {t('emptyResult', { query: trimmedQuery })}
         </div>
