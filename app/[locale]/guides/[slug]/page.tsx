@@ -512,7 +512,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
         ) : null}
         <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
           <GuideIntentLink
-              guideSlug={page.slug} locale={locale} action="read_guide"
+            guideSlug={page.slug} locale={locale} action="read_guide"
+            eventName={page.slug === 'big-tower-tiny-square-walkthrough' ? 'guide_topic_open' : 'guide_intent_click'}
             href="#guide-details"
             className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 py-2 text-primary-foreground shadow-sm transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >

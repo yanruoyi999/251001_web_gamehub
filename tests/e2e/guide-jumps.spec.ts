@@ -41,7 +41,7 @@ for (const [slug, actions] of guides) {
         await expect(hint.locator('p')).toBeHidden();
         expect(await count()).toEqual(events);
         await page.locator('[data-guide-intent-action="read_guide"]').click();
-        events.push('guide_intent_click');
+        events.push('guide_topic_open');
         await expect.poll(count).toEqual(events);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
