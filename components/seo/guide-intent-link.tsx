@@ -9,7 +9,7 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'onClick'> & {
   guideSlug: string;
   action: string;
   locale: string;
-  eventName?: 'guide_intent_click' | 'okishima_guide_open';
+  eventName?: 'guide_topic_open' | 'guide_intent_click' | 'okishima_guide_open';
   clientNavigation?: boolean;
   waitForInitialization?: boolean;
 };

@@ -44,6 +44,7 @@ import { OKISHIMA_1336_GUIDE } from '@/lib/okishima-1336-guide-content';
 import { getLegacyGameDisposition, isGameUnderManualReview } from '@/lib/games/quality-policy';
 
 export interface SeoLandingSection {
+  jump?: { action: `jump_${string}`; label: string };
   title: string;
   body: string;
   bullets?: string[];
@@ -2362,7 +2363,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'What the Menu Mods Actually Add',
+            title: 'What the Menu Mods Actually Add', jump: { action: 'jump_menu', label: 'Mod menu' },
             body: 'The best Google Snake mods are not just cosmetic skins. They change how you practice, route apples, and repeat high-score runs, which is why the menu mod remains the first feature most players look for.',
             bullets: [
               'More Menu: extra count settings, speed settings, board sizes, and practice controls.',
@@ -2393,7 +2394,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Option 2 - Userscript Loader',
+            title: 'Option 2 - Userscript Loader', jump: { action: 'jump_loader', label: 'Loader setup' },
             body: 'The userscript loader is the advanced route. It is useful when you want the mod panel to appear while playing Snake from Google Search or the standalone Google fbx page, but it requires a userscript manager such as Tampermonkey or a platform-specific equivalent.',
             bullets: [
               'Install userscripts only from the DarkSnakeGang loader project or a source it directly links.',
@@ -2417,7 +2418,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             body: 'Open Google’s standard Snake game if you want a round without extensions or userscripts.',
           },
           {
-            title: 'Why an Old Mod Method Stops Working',
+            title: 'Why an Old Mod Method Stops Working', jump: { action: 'jump_fix', label: 'Troubleshooting' },
             body: 'Google Snake changes over time. When the game code changes, older bookmarklets or loaders can stop attaching to the game at the right moment. That is why current guides should point to maintained sources instead of promising that a years-old bookmark file will keep working forever.',
           },
         ],
@@ -2532,7 +2533,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '菜单模组到底加了什么',
+            title: '菜单模组到底加了什么', jump: { action: 'jump_menu', label: '菜单功能' },
             body: '最值得用的 Google Snake mods 不只是外观包。它们会改变练习方式、吃苹果路线和高分复盘,这也是玩家最常搜索 menu mod 的原因。',
             bullets: [
               'More Menu:更多数量设置、速度设置、棋盘大小和练习控制。',
@@ -2563,7 +2564,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '方案二 - Userscript Loader',
+            title: '方案二 - Userscript Loader', jump: { action: 'jump_loader', label: '加载器说明' },
             body: 'userscript loader 是进阶方案。它适合你想在 Google Search 或 Google fbx 页面打开 Snake 时自动出现模组面板,但需要 Tampermonkey 或对应平台的用户脚本管理器。',
             bullets: [
               '只从 DarkSnakeGang loader 项目或它直接链接的来源安装用户脚本。',
@@ -2587,7 +2588,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             body: '想直接玩一局，可打开 Google 的标准版 Snake，无需扩展或用户脚本。',
           },
           {
-            title: '为什么旧模组方法会失效',
+            title: '为什么旧模组方法会失效', jump: { action: 'jump_fix', label: '故障排查' },
             body: 'Google Snake 会随时间更新。当游戏代码变化后,旧书签或旧加载器可能无法在正确时机接入游戏。这也是为什么当前指南应该指向维护中的来源,而不是承诺多年以前的书签文件永远可用。',
           },
         ],
@@ -2729,7 +2730,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Start with a premade preset before building your own',
+            title: 'Start with a premade preset before building your own', jump: { action: 'jump_preset', label: 'Try a preset' },
             body:
               'The presets panel is the clearest first test because it separates editor controls from level design. Open one premade layout, inspect where the objects appear, and confirm that the selected game mode interacts with them before changing several settings at once.',
             bullets: [
@@ -2740,7 +2741,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Build and save a custom preset',
+            title: 'Build and save a custom preset', jump: { action: 'jump_save', label: 'Build & save' },
             body:
               'A custom preset should describe one clear challenge rather than fill every tile. Decide what the player is practicing, leave a valid starting area, then place the minimum number of objects needed to create that problem. Test the board yourself before treating it as shareable.',
             bullets: [
@@ -2784,7 +2785,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Mobile limits and common failures',
+            title: 'Mobile limits and common failures', jump: { action: 'jump_mobile', label: 'Mobile limits' },
             body:
               'The repository describes mouse placement and does not document a complete touch workflow. Verify the editor on desktop first. On a phone, a missing pointer action, cramped panel, or unavailable extension can prevent editing even when standard Snake still runs.',
             bullets: [
@@ -2898,7 +2899,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '先加载预制关卡，再创建自己的预设',
+            title: '先加载预制关卡，再创建自己的预设', jump: { action: 'jump_preset', label: '试用预设' },
             body:
               'Presets 面板是最清楚的第一步，因为它能把编辑器控制问题和关卡设计问题分开。先加载一个预设，确认物体位置和当前模式的交互，再逐项修改。',
             bullets: [
@@ -2909,7 +2910,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '创建并保存自定义 Preset',
+            title: '创建并保存自定义 Preset', jump: { action: 'jump_save', label: '创建与保存' },
             body:
               '一个好的自定义预设应该只表达一个明确挑战，而不是把每个格子都塞满。先决定训练目标，留出安全起步区域，再放置完成该问题所需的最少物体。分享前必须自己完整测试。',
             bullets: [
@@ -2953,7 +2954,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '手机限制和常见故障',
+            title: '手机限制和常见故障', jump: { action: 'jump_mobile', label: '手机限制' },
             body:
               '仓库说明的是鼠标放置，没有记录完整触控流程，因此应先在桌面端核对编辑器。手机上可能因为缺少鼠标动作、面板过窄或无法使用扩展而不能编辑，即使标准 Snake 仍然可以运行。',
             bullets: [
@@ -4039,7 +4040,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'How to Beat the Hard Spike, Laser and Platform Sections',
+            title: 'How to Beat the Hard Spike, Laser and Platform Sections', jump: { action: 'jump_hazards', label: 'Spikes & lasers' },
             body: 'The spike, laser, and moving-platform rooms are about rhythm and patience, not speed.',
             bullets: [
               'Lasers and fireballs fire on a fixed cycle — wait, watch one full loop, then move on the gap.',
@@ -4048,11 +4049,11 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Big Tower Tiny Square 2 Walkthrough Basics',
+            title: 'Big Tower Tiny Square 2 Walkthrough Basics', jump: { action: 'jump_sequel', label: 'Sequel tips' },
             body: 'The sequel has its own layout. At a new checkpoint, pick the next safe landing and watch one full obstacle cycle before attempting the crossing.',
           },
           {
-            title: 'Ending and Game Order',
+            title: 'Ending and Game Order', jump: { action: 'jump_ending', label: 'Ending' },
             body: 'If you are deciding where to start, play Big Tower Tiny Square first. Rescue the Pineapple at the top of the tower, then try Big Tower Tiny Square 2 for a new set of rooms.',
           },
           {
@@ -4105,7 +4106,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '尖刺、激光和移动平台难段怎么过',
+            title: '尖刺、激光和移动平台难段怎么过', jump: { action: 'jump_hazards', label: '尖刺与激光' },
             body: '尖刺、激光、移动平台房靠节奏和耐心,不是速度。',
             bullets: [
               '激光和火球按固定周期发射——等一等,看完一个完整循环,踩空档过。',
@@ -4113,9 +4114,9 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
               '够不到高台时，先找高台对面的竖墙。向墙起跳，贴住后再蹬墙弹回高台。',
             ],
           },
-          { title: 'Big Tower Tiny Square 2 攻略基础', body: '续作的房间布局不同。每到存档点，先选下一个安全落点，看一轮机关再起跳。' },
-          { title: '结局与游玩顺序', body: '建议先玩 Big Tower Tiny Square，爬到塔顶救回菠萝。再玩 Big Tower Tiny Square 2，挑战新的房间布局。' },
-          { title: '安全浏览器游玩', body: '开发者 EvilObjective 在 itch.io 维护官方页面。Luma 使用浏览器嵌入,不要求插件或可执行安装包;遇到要求扩展、安装器或无关权限的镜像应直接离开。' },
+          { title: 'Big Tower Tiny Square 2 攻略基础', jump: { action: 'jump_sequel', label: '续作技巧' }, body: '续作的房间布局不同。每到存档点，先选下一个安全落点，看一轮机关再起跳。' },
+          { title: '结局与游玩顺序', jump: { action: 'jump_ending', label: '结局' }, body: '建议先玩 Big Tower Tiny Square，爬到塔顶救回菠萝。再玩 Big Tower Tiny Square 2，挑战新的房间布局。' },
+          { title: '安全浏览器游玩', body: '请前往开发者 EvilObjective 的 itch.io 页面在浏览器中游玩。若其他网站要求安装插件、下载程序或授予无关权限，请离开。' },
         ],
         recommendations: [
           { slug: 'ovo', pitch: 'OvO 是另一款必玩精准平台游戏——更快、更靠惯性。' },

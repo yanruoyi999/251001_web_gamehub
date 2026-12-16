@@ -11,6 +11,8 @@ import { getLocalizedPath, locales, type Locale } from '@/i18n/config';
 import { Button } from '@/components/ui/button';
 import { GamePlayerFacade } from '@/components/game/game-player-facade';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
+import { cn } from '@/lib/utils/cn';
+import { TowerWallHint } from '@/components/seo/tower-wall-hint';
 import { WallJumpDiagram } from '@/components/seo/wall-jump-diagram';
 import { GuideQuickPicks } from '@/components/seo/guide-quick-picks';
 import { ThreePlayerCardGameLinks } from '@/components/seo/three-player-card-game-links';
@@ -450,7 +452,30 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </GuideIntentLink>
           </nav>
         ) : null}
-        {page.slug === 'big-tower-tiny-square-walkthrough' ? <WallJumpDiagram locale={locale} /> : null}
+        {detailSections.some(section => section.jump) ? (
+          <nav data-guide-jumps data-instant-scroll aria-label={locale === 'zh' ? '直达章节' : 'Jump to a topic'} className="mt-3 flex flex-wrap gap-2">
+            {detailSections.map(({ jump }) => jump ? (
+              <GuideIntentLink
+                key={jump.action}
+                guideSlug={page.slug}
+                eventName="guide_topic_open"
+                action={jump.action}
+                locale={locale}
+                href={'#' + jump.action}
+                waitForInitialization
+                className="inline-flex min-h-11 items-center rounded-full border border-current px-3 text-sm font-semibold hover:underline focus-visible:ring-2"
+              >
+                {jump.label}
+              </GuideIntentLink>
+            ) : null)}
+          </nav>
+        ) : null}
+        {page.slug === 'big-tower-tiny-square-walkthrough' ? (
+          <>
+            <WallJumpDiagram locale={locale} />
+            <TowerWallHint locale={locale} />
+          </>
+        ) : null}
         {quickAnswerBullets.length > 0 ? (
           <ul className="mt-4 grid gap-2 text-sm text-foreground/80 md:grid-cols-3">
             {quickAnswerBullets.map(item => (
@@ -689,7 +714,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
         {detailSections.map(section => (
           <div
             key={section.title}
-            className="border-b border-[#cbdccf] py-5 dark:border-border"
+            id={section.jump?.action}
+            tabIndex={section.jump ? -1 : undefined}
+            className={cn("border-b border-[#cbdccf] py-5 dark:border-border", section.jump && "scroll-mt-24 focus-visible:ring-2")}
           >
             <h2 className="text-xl font-black text-foreground sm:text-2xl">
               {section.title}

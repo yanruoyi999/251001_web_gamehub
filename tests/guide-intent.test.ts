@@ -135,3 +135,21 @@ describe('bounded guide intent', () => {
     });
   });
 });
+
+it.each([
+  ['google-snake-mods', 'jump_menu'],
+  ['google-snake-level-editor', 'jump_preset'],
+  ['big-tower-tiny-square-walkthrough', 'jump_hazards'],
+])('separates %s topics from publisher activity', (guideSlug, action) => {
+  for (const locale of ['zh', 'en']) {
+    trackInteraction.mockClear();
+    const link = GuideIntentLink({
+      guideSlug, action, locale, eventName: 'guide_topic_open',
+      href: '#' + action, children: 'Jump', waitForInitialization: true,
+    });
+    link.props.onClick();
+    expect(trackInteraction).toHaveBeenCalledExactlyOnceWith('guide_topic_open', {
+      guide_slug: guideSlug, action, locale, schema_version: 2,
+    }, { waitForInitialization: true });
+  }
+});
