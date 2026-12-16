@@ -135,6 +135,7 @@ export function searchFallbackGames({ query, page = 1, limit = 20 }: FallbackSea
   const offset = (currentPage - 1) * safeLimit;
 
   return {
+    matchedSlugs: rows.map(row => row.slug),
     games: rows.slice(offset, offset + safeLimit),
     total,
     page: currentPage,

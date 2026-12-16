@@ -21,7 +21,7 @@ interface SearchResultsProps {
 
 export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse }: SearchResultsProps) {
   const t = useTranslations('Search');
-  const listed = new Set(result.games.map(game => game.slug));
+  const listed = new Set(result.matchedSlugs ?? result.games.map(game => game.slug));
   const picks = matchingGames(trimmedQuery).filter(([slug]) => !listed.has(slug));
   const totalPages = Math.max(1, Math.ceil(result.total / result.limit));
   const formatNumber = (value: number) => Number(value ?? 0).toLocaleString(locale);

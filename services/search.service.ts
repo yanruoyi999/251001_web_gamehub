@@ -36,6 +36,7 @@ export interface SearchGameItem {
 }
 
 export interface SearchResult {
+  matchedSlugs?: string[];
   games: SearchGameItem[];
   total: number;
   page: number;
