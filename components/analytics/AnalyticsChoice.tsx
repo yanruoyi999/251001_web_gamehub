@@ -25,8 +25,9 @@ function usePermission(service: Service) {
 
 export function WithPermission({ service, children }: { service: Service; children: ReactNode }) {
   const enabled = usePermission(service);
+  const [revoked, setRevoked] = useState(false);
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || revoked) return;
     const stop = (event: Event) => {
       if (allowed(service)) return;
       if (service === 'clarity') {
@@ -36,7 +37,8 @@ export function WithPermission({ service, children }: { service: Service; childr
         window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
         window.gtag = undefined;
       }
-      if (event.type === 'storage') window.location.reload();
+      // Stop collection without discarding an in-progress game in another tab.
+      if (event.type === 'storage') setRevoked(true);
     };
     window.addEventListener('storage', stop);
     window.addEventListener('luma-analytics-choice', stop);
@@ -44,8 +46,8 @@ export function WithPermission({ service, children }: { service: Service; childr
       window.removeEventListener('storage', stop);
       window.removeEventListener('luma-analytics-choice', stop);
     };
-  }, [enabled, service]);
-  return enabled ? children : null;
+  }, [enabled, service, revoked]);
+  return enabled && !revoked ? children : null;
 }
 
 function Choice({service, label, isZh}: {service: Service; label: string; isZh: boolean}) {

@@ -22,7 +22,7 @@ interface SearchResultsProps {
 export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse }: SearchResultsProps) {
   const t = useTranslations('Search');
   const listed = new Set(result.games.map(game => game.slug));
-  const picks = result.page > 1 ? [] : matchingGames(trimmedQuery).filter(([slug]) => !listed.has(slug));
+  const picks = matchingGames(trimmedQuery).filter(([slug]) => !listed.has(slug));
   const totalPages = Math.max(1, Math.ceil(result.total / result.limit));
   const formatNumber = (value: number) => Number(value ?? 0).toLocaleString(locale);
 
@@ -64,6 +64,11 @@ export function SearchResults({ locale, trimmedQuery, result, state, edgeBrowse 
         <div className="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-500">
           {t('emptyPrompt')}
         </div>
+      ) : result.page > totalPages ? (
+        <p role="status">
+          {locale === 'zh' ? '已超出搜索结果。' : 'No more results. '}
+          <Link href={buildPageHref(1)} className="underline">{locale === 'zh' ? '返回第一页' : 'Back to first page'}</Link>
+        </p>
       ) : result.total === 0 ? picks.length ? null : (
         <div className="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-500">
           {t('emptyResult', { query: trimmedQuery })}
