@@ -1,3 +1,4 @@
+import { AnalyticsChoice } from '@/components/analytics/AnalyticsChoice';
 import { buildLanguageAlternates } from '@/lib/seo';
 import { Metadata } from 'next';
 import { PageCountPreference } from '@/components/analytics/PvuvPageCount';
@@ -37,9 +38,10 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
       <div className="prose prose-indigo max-w-none">
         <p className="text-sm text-gray-500">
-          {isZh ? '最后更新：2026年12月13日' : 'Last updated: December 13, 2026'}
+          {isZh ? '最后更新：2026年12月16日' : 'Last updated: December 16, 2026'}
         </p>
 
+        <AnalyticsChoice isZh={isZh} />
         <section className="mt-8 space-y-3" id="page-counts">
           <h2 className="text-2xl font-semibold">{isZh ? '可选页面访问统计' : 'Optional page counts'}</h2>
           <p>{isZh
@@ -186,8 +188,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
             <li>
               <strong>Microsoft Clarity</strong>:{' '}
               {isZh
-                ? '用于热图、会话回放和体验问题分析；默认不使用广告存储，并以受限分析模式运行。'
-                : 'For heatmaps, session recordings, and experience diagnostics. It runs with ad storage disabled and limited analytics mode.'} -{' '}
+                ? '用于热图和会话回放。启用后允许分析存储，拒绝广告存储。PVUV 浏览量开关不控制 Clarity。'
+                : 'For heatmaps and session recordings. When enabled, Clarity allows analytics storage and denies ad storage. The PVUV page count switch does not control Clarity.'} -{' '}
               <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener" className="text-indigo-600 hover:text-indigo-500">
                 {isZh ? 'Microsoft 隐私声明' : 'Microsoft Privacy Statement'}
               </a>

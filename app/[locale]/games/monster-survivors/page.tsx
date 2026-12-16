@@ -1,3 +1,4 @@
+import { GuideIntentLink } from '@/components/seo/guide-intent-link';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations } from '@/i18n/request';
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: MonsterSurvivorsPageProps): P
       : 'Monster Survivors - Free Survival Action Game and Guide';
   const description =
     locale === 'zh'
-      ? '在线游玩 Monster Survivors，查看移动、升级、控场技巧和常见问题，在浏览器中坚持更久，无需下载安装。'
-      : 'Play Monster Survivors online with practical movement, upgrade, controls, and survival tips for longer browser runs with no download required.';
+      ? '前往 OnlineGames.io 游玩 Monster Survivors，查看移动、升级、控场技巧和常见问题，在浏览器中坚持更久，无需下载安装。'
+      : 'Learn movement and upgrade tactics, then open Monster Survivors on OnlineGames.io to try your next run.';
   const canonical = getLocalizedPath(locale, '/games/monster-survivors');
 
   return {
@@ -147,18 +148,11 @@ export default async function MonsterSurvivorsPage({ params }: MonsterSurvivorsP
           <CardDescription className="text-sm text-gray-600">{t('playSection.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-black">
-            <div className="aspect-video">
-              <iframe
-                src="https://cloud.onlinegames.io/games/2025/unity/monster-survivors/index-og.html"
-                title="Monster Survivors"
-                loading="lazy"
-                allowFullScreen
-                sandbox="allow-scripts"
-                className="h-full w-full"
-              />
-            </div>
-          </div>
+          <GuideIntentLink guideSlug="monster-survivors" locale={locale} action="publisher_play" waitForInitialization
+            href="https://www.onlinegames.io/monster-survivors/" target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 px-5 font-bold text-white hover:bg-emerald-900">
+            {locale === 'zh' ? '前往 OnlineGames.io 游玩 ↗' : 'Play on OnlineGames.io ↗'}
+          </GuideIntentLink>
           <p className="mt-4 text-xs text-gray-500">{t('playSection.hint')}</p>
           {cover ? <EditorialCover src={cover} locale={locale} /> : null}
         </CardContent>

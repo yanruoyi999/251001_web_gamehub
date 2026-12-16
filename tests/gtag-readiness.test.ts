@@ -10,6 +10,7 @@ it('queues only opted-in events and flushes each activation once after GA initia
   vi.stubEnv('NEXT_PUBLIC_GA_ID', 'G-CODEXTEST');
   vi.stubEnv('NODE_ENV', 'production');
   const browser = Object.assign(new EventTarget(), {
+    localStorage: { getItem: vi.fn().mockReturnValueOnce(null).mockReturnValueOnce(null).mockReturnValue('yes') },
     location: { hostname: 'www.lumagamehub.com' },
     gtag: undefined as ReturnType<typeof vi.fn> | undefined,
   });
@@ -18,6 +19,7 @@ it('queues only opted-in events and flushes each activation once after GA initia
 
   trackEvent('ordinary_event');
   const options = { waitForInitialization: true };
+  trackEvent('before_consent', {}, options);
   trackEvent('cribbage_print_click', { locale: 'en' }, options);
   trackEvent('cribbage_print_click', { locale: 'zh' }, options);
   const gtag = vi.fn();
@@ -26,6 +28,8 @@ it('queues only opted-in events and flushes each activation once after GA initia
 
   browser.dispatchEvent(new Event(GA_READY_EVENT));
   browser.dispatchEvent(new Event(GA_READY_EVENT));
+  browser.localStorage.getItem.mockReturnValue('no');
+  trackEvent('after_revocation');
   expect(gtag.mock.calls).toEqual([
     ['event', 'cribbage_print_click', { locale: 'en' }],
     ['event', 'cribbage_print_click', { locale: 'zh' }],

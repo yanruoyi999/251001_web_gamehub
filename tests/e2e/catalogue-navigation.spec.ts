@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 test('catalogue search, filters and pagination remain distinct from game details', async ({ page }) => {
   await page.goto('/en/games');
-  await expect(page.getByRole('heading', { name: 'All Browser Games' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Browser Games & Guides' })).toBeVisible();
 
   await page.locator('a[href="/en/games?page=2"]').click();
   await expect(page).toHaveURL(/\/en\/games\?page=2$/);

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-head-element -- Shared App Router root document, not a Pages Router component. */
+import { WithPermission } from '@/components/analytics/AnalyticsChoice';
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
 import '@/app/globals.css';
@@ -120,7 +121,7 @@ export function DocumentShell({ children, locale }: Readonly<{ children: React.R
         <Suspense fallback={null}>
           <LocaleDocumentSync defaultDocumentLocale={locale} />
         </Suspense>
-        <ProductionTelemetry />
+        <WithPermission service="ga4"><ProductionTelemetry /></WithPermission>
         {children}
       </body>
     </html>

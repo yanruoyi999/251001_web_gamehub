@@ -112,7 +112,6 @@ export interface SeoLandingEmbedGame {
 }
 
 export interface SeoLandingVideo {
-  embedUrl: string;
   title: string;
   sourceUrl: string;
 }
@@ -3218,10 +3217,6 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
     ],
     updatedAt: seoContentUpdatedAt,
     relatedSlugs: ['silent-hill-townfall-aux-valve-puzzle', 'free-games-no-ads', 'games-to-play-when-bored', 'best-free-iphone-games'],
-    embedGame: {
-      iframeUrl: 'https://0hh1.com/',
-      title: '0h h1',
-    },
     locales: {
       en: {
         metaTitle: '0h h1 Binary Puzzle Guide: Play Takuzu Online',
@@ -3233,7 +3228,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         overview: [
           '0h h1 is a small logic game by Q42 and Martin Kool. The puzzle is also known as Takuzu or Binary Sudoku, but the experience is lighter than a classic number sudoku: every cell has only two possible colors.',
           'The challenge is not speed. A good solve comes from reading constraints in the right order, marking forced cells, and resisting guesses until the board gives you a clean deduction.',
-          'Use the embedded browser version above for a quick round, then keep this guide open for the rule checklist and beginner solving path.',
+          'Try a six-cell row with red, red, blank, blue, blank, red. The third cell must be blue to break the run. The fifth must also be blue because all three reds are already placed.',
         ],
         sections: [
           {
@@ -3305,7 +3300,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             question: 'Is 0h h1 free in the browser?',
             answer:
-              'Yes. The official web game can be played in a browser without installing an app. Luma embeds the public web version and adds its own guide notes.',
+              'Yes. The official web game can be played in a browser without installing an app. Open the official game in a separate tab and keep this checklist handy.',
           },
         ],
         ctaLabel: 'Browse more browser puzzle games',
@@ -3322,7 +3317,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         overview: [
           '0h h1 是 Q42 与 Martin Kool 制作的小型逻辑游戏，也常被称为 Takuzu 或 Binary Sudoku。它比传统数字数独更轻量：每个格子只有两种颜色选择。',
           '它考验的不是手速，而是按正确顺序读取限制条件。好的解法来自确定格、数量统计和重复行列检查，而不是凭感觉猜。',
-          '你可以先在上方浏览器版本玩一局，再用这篇攻略对照规则和新手解题顺序。',
+          '试试六格一行的“红、红、空、蓝、空、红”。第三格必须填蓝，防止三连。已有三个红格，第五格也只能填蓝。',
         ],
         sections: [
           {
@@ -3355,7 +3350,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
           {
             title: '来源与浏览器说明',
-            body: '本页嵌入的是官方 0h h1 网页游戏。它可在浏览器中运行，Luma 不提供下载包。如果学校或公司网络屏蔽第三方游戏嵌入，请使用被允许的网络，不要寻找来路不明的镜像。',
+            body: '点击上方链接可前往 0h h1 官方网页。它可在浏览器中运行，Luma 不提供下载包。如果学校或公司网络限制访问游戏网站，请使用被允许的网络，不要寻找来路不明的镜像。',
           },
         ],
         recommendations: [
@@ -3394,7 +3389,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           {
             question: '0h h1 可以免费在线玩吗?',
             answer:
-              '可以。官方网页版本可直接在浏览器打开，不需要安装 App。Luma 嵌入公开网页版本，并补充自己的玩法说明。',
+              '可以。官方网页版本可直接在浏览器打开，不需要安装 App。可另开官方游戏页面，对照本页规则解题。',
           },
         ],
         ctaLabel: '查看更多浏览器解谜游戏',
@@ -3560,7 +3555,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
           {
             title: '浏览器无屏蔽游玩说明',
-            body: '本版本可直接在浏览器运行,无需安装 App。桌面和 Chromebook 上键盘手感最好;手机端建议先测试触屏按钮,再决定是否长时间游玩。如果学校或公司网络屏蔽第三方游戏嵌入,Luma 不会绕过网络规则;请使用被允许的网络,也不要下载来路不明的安装包。',
+            body: '本版本可直接在浏览器运行,无需安装 App。桌面和 Chromebook 上键盘手感最好;手机端建议先测试触屏按钮,再决定是否长时间游玩。如果学校或公司网络限制访问游戏网站,Luma 不会绕过网络规则;请使用被允许的网络,也不要下载来路不明的安装包。',
           },
         ],
         recommendations: [
@@ -4770,7 +4765,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
           },
           {
             title: '键盘、手机和网络限制说明',
-            body: 'OvO 类游戏通常更适合键盘,因为一次漏按就会毁掉路线。手机可以尝试较简单的反应游戏,但蹬墙跳、俯冲跳和很窄的存档点房间,用实体按键更稳。如果学校或公司网络屏蔽第三方游戏嵌入,不要安装扩展、APK 或镜像来绕过限制;请使用允许的网络,或换看 Luma 的其他指南。',
+            body: 'OvO 类游戏通常更适合键盘,因为一次漏按就会毁掉路线。手机可以尝试较简单的反应游戏,但蹬墙跳、俯冲跳和很窄的存档点房间,用实体按键更稳。如果学校或公司网络限制访问游戏网站,不要安装扩展、APK 或镜像来绕过限制;请使用允许的网络,或换看 Luma 的其他指南。',
           },
           {
             title: '安全浏览器游戏检查清单',
@@ -7042,7 +7037,6 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
     relatedSlugs: ['games-to-play-when-bored', 'best-new-browser-games-july-2026', 'best-free-iphone-games', 'highest-scoring-yahtzee-game'],
     printablePath: '/printables/popcorn-game-rules.pdf',
     video: {
-      embedUrl: 'https://www.youtube-nocookie.com/embed/Ot40kdLBZhk?rel=0',
       title: 'Playworks Popcorn ball and clapping game video',
       sourceUrl: 'https://www.youtube.com/watch?v=Ot40kdLBZhk',
     },

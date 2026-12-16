@@ -11,6 +11,7 @@ import { CollapsibleGameFilters } from '@/components/game/collapsible-game-filte
 import { EditorialCardImage } from '@/components/game/editorial-cover';
 import { PortalRail } from '@/components/layout/PortalRail';
 import { getLocalizedPath, type Locale } from '@/i18n/config';
+import { PlayablePicks, matchingGames, featuredPicks } from './playable-picks';
 import { getGameDestination } from '@/lib/games/game-destination';
 import { getGameCover } from '@/lib/games/cover-art';
 import { GAME_SORT_OPTIONS, type GamesPageFilters } from '@/lib/games/games-page-filters';
@@ -71,6 +72,11 @@ export function GamesCatalogue({
   const t = useTranslations('Games');
   const { categoryId, tagId, search, showNew, showHot, showFeatured, sortBy, sortOrder } = filters;
   const { games, total, totalPages, page: currentPage } = list;
+
+  const localPicks = hasFiltersForPicks() ? [] : search.trim() ? matchingGames(search) : featuredPicks;
+  function hasFiltersForPicks() {
+    return currentPage > 1 || categoryId || tagId || showNew || showHot || showFeatured || sortBy;
+  }
 
   const baseParams = new URLSearchParams();
   if (search.trim()) baseParams.set('search', search.trim());
@@ -175,7 +181,7 @@ export function GamesCatalogue({
             {t('filters.title')}
           </h2>
           <CardDescription className="text-xs text-[#53645a] dark:text-muted-foreground">
-            {!state ? t('resultSummary', { value: formatNumber(total) }) : null}
+            {!state && (total > 0 || !localPicks.length) ? t('resultSummary', { value: formatNumber(total) }) : null}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">
@@ -345,18 +351,19 @@ export function GamesCatalogue({
         ))}
       </nav>
 
-      <section className="mb-5 border-b border-[#dce4df] pb-5 dark:border-border" aria-labelledby="governed-original-experiments">
+      <PlayablePicks locale={locale} picks={localPicks} />
+      {!search.trim() && !hasAdvancedFilters && currentPage === 1 && <section className="mb-5 border-b border-[#dce4df] pb-5 dark:border-border" aria-labelledby="governed-original-experiments">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
               {locale === 'zh' ? 'Luma 原创实验室' : 'Luma original labs'}
             </p>
             <h2 id="governed-original-experiments" className="mt-1 text-base font-black text-foreground sm:text-lg">
-              {locale === 'zh' ? '四款独立可玩的本地实验' : 'Four independently playable local experiments'}
+              {locale === 'zh' ? '再试四款小游戏' : 'Four more games to try'}
             </h2>
           </div>
           <p className="max-w-xl text-xs leading-5 text-muted-foreground">
-            {locale === 'zh' ? '这些页面仍处于 noindex 评估阶段，但游戏、规则与权利边界均可直接查看。' : 'These pages remain in noindex evaluation while their gameplay, rules, and rights boundaries are directly inspectable.'}
+            {locale === 'zh' ? '一个人可以画圆或堆塔，两个人可以共用一块键盘对战。' : 'Draw a circle or stack blocks solo, or share a keyboard with a friend.'}
           </p>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -381,23 +388,24 @@ export function GamesCatalogue({
             );
           })}
         </div>
-      </section>
+      </section>}
 
+      {games.length > 0 && <h2 className="mb-3 text-lg font-bold">{games.every(game => getGameDestination(locale, game.slug).isGuide) ? (locale === 'zh' ? '玩法攻略' : 'Game guides') : (locale === 'zh' ? '游戏与攻略' : 'Games and guides')}</h2>}
       {state ? (
         <p role="status" className="rounded-lg border border-border bg-card px-6 py-8 text-muted-foreground">
           {state === 'loading' ? t('loading') : t('loadError')}
         </p>
-      ) : games.length === 0 ? (
+      ) : games.length === 0 ? localPicks.length ? null : (
         <div className="rounded-lg border border-dashed border-border bg-card px-6 py-12 text-center text-muted-foreground">
           {t('empty')}
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
           {games.map(game => {
-            const { href } = getGameDestination(locale, game.slug);
+            const { href, isGuide } = getGameDestination(locale, game.slug);
             const displayTitle =
               locale === 'en' ? (game.titleEn ?? game.title) : game.title;
-            const statusLabel = t(`status.${game.status ?? 'active'}`);
+            const statusLabel = isGuide ? (locale === 'zh' ? '查看攻略' : 'Read guide') : t(`status.${game.status ?? 'active'}`);
             const publishedLabel =
               catalogueUi.showPublishedDates && game.publishedAt
                 ? t('published', {
@@ -413,7 +421,7 @@ export function GamesCatalogue({
                 key={game.id}
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-md border-[#dce4df] bg-white transition hover:-translate-y-0.5 hover:border-emerald-700/60 hover:shadow-[0_8px_20px_-16px_rgba(16,58,38,0.65)] dark:border-border dark:bg-card"
               >
-                <Link
+                <a
                   href={href}
                   className="relative block aspect-[4/3] overflow-hidden bg-[#102033]"
                   aria-label={displayTitle}
@@ -442,7 +450,7 @@ export function GamesCatalogue({
                       {displayTitle}
                     </div>
                   )}
-                </Link>
+                </a>
                 <CardHeader className="p-2 sm:p-2.5">
                   {(game.featured || game.isHot || game.isNew) && (
                     <div className="mb-2 flex flex-wrap gap-2">
@@ -465,12 +473,12 @@ export function GamesCatalogue({
                   )}
                   <div className="flex items-start justify-between gap-2">
                     <CardTitle className="line-clamp-1 text-xs font-black leading-4 text-foreground sm:text-sm">
-                      <Link
+                      <a
                         href={href}
                         className="hover:text-primary"
                       >
                         {displayTitle}
-                      </Link>
+                      </a>
                     </CardTitle>
                     <div className="flex-shrink-0">
                       <FavoriteToggleButton

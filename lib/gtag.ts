@@ -22,6 +22,7 @@ export const pageview = (url: string) => {
   if (
     !GA_TRACKING_ID ||
     typeof window === 'undefined' ||
+    !hasAnalyticsPermission() ||
     !shouldLoadProductionTelemetry(window.location?.hostname ?? '')
   ) return;
 
@@ -42,6 +43,7 @@ export const trackEvent = (
   if (
     !GA_TRACKING_ID ||
     typeof window === 'undefined' ||
+    !hasAnalyticsPermission() ||
     !shouldLoadProductionTelemetry(window.location?.hostname ?? '')
   ) return;
   if (typeof window.gtag === 'function') {
@@ -60,3 +62,7 @@ export const trackEvent = (
     );
   }
 };
+
+function hasAnalyticsPermission() {
+  try { return window.localStorage.getItem('luma-ga4-v1') === 'yes'; } catch { return false; }
+}

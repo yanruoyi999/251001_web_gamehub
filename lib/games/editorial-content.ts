@@ -69,7 +69,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Do I need to download Drive Mad?',
           answer:
-            'No. Use the browser player and avoid pages that turn the game into an APK, extension, or installer download.',
+            'No. Use the publisher’s browser version and avoid pages that turn the game into an APK, extension, or installer download.',
         },
       ],
       relatedGuides: [
@@ -149,8 +149,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'String Theory 2 Remastered is a short-session physics puzzle game where each level is solved by reading motion, timing interactions, and making one careful adjustment at a time. The challenge is not fast clicking; it is noticing why the object misses the target and changing the next attempt with intent.',
       overview: [
-        'Use the browser player as a small experiment bench. Trigger one object, watch the full bounce or swing, then decide whether the next attempt needs more height, less speed, a later click, or a cleaner route.',
-        'This page keeps the focus on safe no-download play and practical puzzle habits. If the embedded source does not load on a restricted network, avoid mirrors that ask for installers, APK files, extensions, or performance patches.',
+        'Use the publisher’s browser version as a small experiment bench. Trigger one object, watch the full bounce or swing, then decide whether the next attempt needs more height, less speed, a later click, or a cleaner route.',
+        'This page keeps the focus on safe no-download play and practical puzzle habits. If the publisher site does not load on a restricted network, avoid mirrors that ask for installers, APK files, extensions, or performance patches.',
       ],
       howToPlay: [
         'Start each level by identifying the goal, the movable object, and the interactive parts that can change its path.',
@@ -177,7 +177,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does String Theory 2 Remastered require a download?',
           answer:
-            'No. Luma presents it as a browser-play page and does not offer installers, APK files, ROMs, or cracked downloads.',
+            'No. Luma provides a written guide and does not offer installers, APK files, ROMs, or cracked downloads.',
         },
         {
           question: 'What should I do when a level feels stuck?',
@@ -234,7 +234,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'String Theory 2 Remastered 需要下载吗?',
           answer:
-            '不需要。Luma 将它作为浏览器可玩页面呈现,不提供安装包、APK、ROM 或破解下载。',
+            '不需要。Luma 仅提供文字攻略,不提供安装包、APK、ROM 或破解下载。',
         },
         {
           question: '关卡卡住时怎么办?',
@@ -517,7 +517,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is Tunnel Rush good for short breaks?',
           answer:
-            'Yes. Runs are quick, restart instantly, and do not require account setup or downloads on Luma.',
+            'Yes. Runs are quick, restart instantly, and do not require account setup or downloads on the publisher’s site.',
         },
         {
           question: 'Should I use keyboard or mobile controls?',
@@ -572,7 +572,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Tunnel Rush 适合短休息吗？',
-          answer: '适合。单局短、重开快，在 Luma 上不需要账号或下载。',
+          answer: '适合。单局短、重开快，在原作网站上不需要账号或下载。',
         },
         {
           question: 'Tunnel Rush 用键盘还是手机更好？',
@@ -865,7 +865,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Can I play G-Switch 2 without downloading it?',
-          answer: 'Yes. Use the browser player and avoid unrelated installers, APK files, or extension prompts.',
+          answer: 'Yes. Use the publisher’s browser version and avoid unrelated installers, APK files, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -983,7 +983,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is G-Switch 3 safe to play without downloads?',
           answer:
-            'Yes on Luma. Use the browser player and avoid pages that ask for installers, extensions, or unrelated permissions.',
+            'Yes. Use the publisher’s browser version and avoid pages that ask for installers, extensions, or unrelated permissions.',
         },
       ],
       relatedGuides: [
@@ -1037,7 +1037,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'G-Switch 3 可以不下载玩吗？',
-          answer: '可以。在 Luma 使用浏览器播放器即可，避开要求安装器、扩展或无关权限的页面。',
+          answer: '可以。在原作网站使用浏览器播放器即可，避开要求安装器、扩展或无关权限的页面。',
         },
       ],
       relatedGuides: [
@@ -1096,7 +1096,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is Fireboy and Watergirl 6 a download game?',
           answer:
-            'No. Use the browser player on Luma and avoid unofficial installers, APKs, or extension prompts.',
+            'No. Use the publisher’s browser version and avoid unofficial installers, APKs, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -1150,7 +1150,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Fireboy and Watergirl 6 需要下载吗？',
-          answer: '不需要。在 Luma 使用浏览器播放器即可，避开不明安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站使用浏览器播放器即可，避开不明安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -1209,7 +1209,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can Monkey Mart be played without installing an app?',
           answer:
-            'Yes. Use the browser player and avoid third-party APK or installer pages.',
+            'Yes. Use the publisher’s browser version and avoid third-party APK or installer pages.',
         },
       ],
       relatedGuides: [
@@ -1234,7 +1234,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         'Monkey Mart 是放置经营游戏，上货架只是开始。想让超市成长更快，要尽早解锁帮手，把基础作物加工成更高价商品，并在顾客排队前优先补满高价值货架。',
       overview: [
         '前期看起来很简单：收香蕉、补货架、收钱。真正重要的是下一笔钱买什么，因为员工和器械会决定超市能否脱离手动奔跑也稳定运转。',
-        '这个页面适合边玩浏览器版边参考，核心优先级很明确：先自动化重复工作，再扩展到卖价更高的商品。',
+        '这个页面适合在原作网站游玩时参考，核心优先级很明确：先自动化重复工作，再扩展到卖价更高的商品。',
       ],
       howToPlay: [
         '收获作物并把商品放上货架，让顾客购买。',
@@ -1322,7 +1322,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Dadish need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid pages that ask for APKs, installers, or extensions.',
+            'No. Play in the browser on the publisher’s site and avoid pages that ask for APKs, installers, or extensions.',
         },
       ],
       relatedGuides: [
@@ -1376,7 +1376,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Dadish 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -1402,8 +1402,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 4 is a light point-and-click puzzle adventure where progress comes from reading the scene before clicking. The best approach is to test objects in order, notice what changes, and avoid random clicking that makes the puzzle harder to understand.',
       overview: [
-        'Each screen is a small cause-and-effect puzzle. A branch, animal, lever, or hidden object usually changes the path only after another object has been used first, so slow observation beats fast clicking.',
-        'Use this page while playing the browser version: start the scene, check what blocks Adam, then return to the tips when a chain reaction or hidden item is not obvious.',
+        'Practice reading a switch puzzle backwards. If a branch needs lifting, trace what supports it. Try the support first and watch whether the branch stays raised before moving Adam.',
+        'What if the branch drops again? Check whether a second object can hold the support in place. If it stays up but Adam still stops, look at the ground beyond the branch instead.',
       ],
       howToPlay: [
         'Click objects in the scene to discover what can move, open, scare, lift, or reveal a path.',
@@ -1435,7 +1435,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve 4 need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid pages that ask for installers, APK files, or browser extensions.',
+            'No. Play in the browser on the publisher’s site and avoid pages that ask for installers, APK files, or browser extensions.',
         },
       ],
       relatedGuides: [
@@ -1459,8 +1459,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 4 是轻量点击解谜冒险，进度来自先读懂场景再点击。更稳的做法是按顺序测试物体、观察每次动画变化，而不是随机乱点导致自己看不清谜题逻辑。',
       overview: [
-        '每个画面都是一个小型因果谜题。树枝、机关、隐藏物件或挡路元素通常要在另一个物体触发后才会改变，所以慢慢观察比快速乱点更有效。',
-        '这个页面适合边玩浏览器版边参考：先看 Adam 被什么挡住，再在连锁反应或隐藏物品不明显时回来对照技巧。',
+        '把开关谜题倒着推。假如树枝挡路，先找支撑树枝的东西，试着改变支点，看树枝能否保持抬起，再让 Adam 前进。',
+        '树枝又落下来怎么办？先找能固定支架的物件。若树枝已经抬稳，角色却还不走，检查树枝另一边的地面。',
       ],
       howToPlay: [
         '点击场景中的物体，找出哪些东西能移动、打开、抬起或露出道路。',
@@ -1489,7 +1489,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve 4 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩即可，避开安装器、APK 或浏览器扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩即可，避开安装器、APK 或浏览器扩展提示。',
         },
       ],
       relatedGuides: [
@@ -1548,7 +1548,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Apple Knight need an app install?',
           answer:
-            'No. Use the browser player on Luma and avoid third-party APK or installer pages.',
+            'No. Use the publisher’s browser version and avoid third-party APK or installer pages.',
         },
       ],
       relatedGuides: [
@@ -1602,7 +1602,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Apple Knight 需要安装 App 吗？',
-          answer: '不需要。在 Luma 浏览器播放器中直接玩，避开第三方 APK 或安装页面。',
+          answer: '不需要。在原作网站浏览器播放器中直接玩，避开第三方 APK 或安装页面。',
         },
       ],
       relatedGuides: [
@@ -1661,7 +1661,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Dadish 2 need a download?',
           answer:
-            'No. Play it in the browser on Luma and avoid APK, installer, or extension prompts.',
+            'No. Play it in the browser on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -1686,7 +1686,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         'Dadish 2 在原作基础上加入更紧的跳跃和更多移动陷阱。想稳定过关，要观察敌人循环，在小平台使用短跳，并在关卡开始利用惯性隐藏危险时主动放慢速度。',
       overview: [
         '和第一作相比，续作更考耐心。移动和跳跃依然简单，但关卡会惩罚不看角落就直接冲的玩家。',
-        '这个页面适合边玩浏览器版边参考：确认操作，复习时机技巧，并保持免下载、安全游玩。',
+        '这个页面适合在原作网站游玩时参考：确认操作，复习时机技巧，并保持免下载、安全游玩。',
       ],
       howToPlay: [
         '穿过每个关卡，避开敌人和陷阱，到达终点。',
@@ -1715,7 +1715,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Dadish 2 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -1774,7 +1774,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can Blumgi Ball be played without download?',
           answer:
-            'Yes. Play in the browser on Luma and avoid APK, installer, or extension pages.',
+            'Yes. Play in the browser on the publisher’s site and avoid APK, installer, or extension pages.',
         },
       ],
       relatedGuides: [
@@ -1828,7 +1828,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Blumgi Ball 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展页面。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展页面。',
         },
       ],
       relatedGuides: [
@@ -1887,7 +1887,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Monster Tracks need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APKs, installers, or browser extensions.',
+            'No. Play in the browser on the publisher’s site and avoid APKs, installers, or browser extensions.',
         },
       ],
       relatedGuides: [
@@ -1941,7 +1941,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Monster Tracks 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或浏览器扩展。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或浏览器扩展。',
         },
       ],
       relatedGuides: [
@@ -1967,8 +1967,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 5: Part 1 is a point-and-click puzzle adventure where every scene is solved by changing the environment in the right order. The fastest progress comes from spotting the obstacle, testing nearby objects once, and watching each animation before choosing the next click.',
       overview: [
-        'The puzzle logic is built around small chain reactions. A creature may move only after food appears, a path may open only after a lever is used, and a hidden object can matter more than the largest item on screen.',
-        'Use this page as a companion to the browser version when a scene stalls. It focuses on reading the order of objects, avoiding random clicking, and staying in safe no-download browser play.',
+        'For a two-step blockage, name each action before tapping. For example, moving a rock might expose a handle. If the rock moved but Adam did not, look in the newly empty space.',
+        'Cover the newly exposed handle in your mind. Could Adam already cross without it? If not, test the handle once and look for a change at the far end of the path.',
       ],
       howToPlay: [
         'Click objects in the scene to discover what can move, open, scare, lift, or reveal a path.',
@@ -2000,7 +2000,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve 5 Part 1 need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APK, installer, or extension pages.',
+            'No. Play in the browser on the publisher’s site and avoid APK, installer, or extension pages.',
         },
       ],
       relatedGuides: [
@@ -2024,8 +2024,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 5: Part 1 是点击解谜冒险，每个场景都要按正确顺序改变环境。更快的过法不是乱点，而是先找挡路物，再逐个测试附近对象，并在每次动画结束后判断下一步。',
       overview: [
-        '谜题逻辑围绕小型连锁反应：动物可能要先被食物吸引，路线可能要先拉动机关才会打开，隐藏在背景里的小物件有时比显眼的大物体更关键。',
-        '这个页面适合作为浏览器版参考。当某个场景卡住时，先回来看互动顺序和观察方法，不需要下载 App、APK、插件或安装器。',
+        '遇到两步障碍，先给动作取个名字。比如“搬石头”可能只是为了“露出把手”。石头挪走而 Adam 没动，就检查刚空出来的位置。',
+        '试着忽略刚露出的把手，路线能走通吗？如果还不行，就拉一次把手，观察道路另一端有什么变化。',
       ],
       howToPlay: [
         '点击场景中的物体，找出哪些东西能移动、打开、吓走、抬起或露出道路。',
@@ -2054,7 +2054,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve 5 Part 1 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩即可，避开 APK、安装器或扩展页面。',
+          answer: '不需要。在原作网站浏览器里直接玩即可，避开 APK、安装器或扩展页面。',
         },
       ],
       relatedGuides: [
@@ -2080,8 +2080,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 5: Part 2 continues the point-and-click puzzle format with new scenes and slightly trickier object order. Good runs come from treating each screen like a chain: solve the blocker, watch the reaction, then use the next object that appears or changes.',
       overview: [
-        'Part 2 is still friendly and short-session focused, but it expects you to notice background details and delayed reactions. One click may not solve the puzzle directly; it may only prepare the next useful click.',
-        'This guide keeps the focus on practical browser play: read the scene, avoid unsafe download prompts elsewhere, and use related Adam and Eve guides when the puzzle pattern is not obvious.',
+        'When a click changes two objects, compare their final positions. A moving creature might be a distraction while the important change is a gap left behind it.',
+        'Predict which place Adam needs to stand next. If a creature moves away from that spot, try the empty space before chasing it across the screen.',
       ],
       howToPlay: [
         'Inspect the whole scene before clicking, especially items near the obstacle or exit route.',
@@ -2113,7 +2113,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Adam and Eve 5 Part 2 safely in a browser?',
           answer:
-            'Yes. Use the browser player and avoid third-party pages that ask for downloads, APKs, or extensions.',
+            'Yes. Use the publisher’s browser version and avoid third-party pages that ask for downloads, APKs, or extensions.',
         },
       ],
       relatedGuides: [
@@ -2137,8 +2137,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 5: Part 2 延续点击解谜玩法，但场景和物体顺序更需要观察。稳妥的思路是把每个画面当成链条：先解决挡路点，看清反应，再使用刚出现或刚改变的下一个对象。',
       overview: [
-        'Part 2 仍然适合轻松短局，但它更要求玩家注意背景细节和延迟反应。一次点击不一定直接通关，可能只是为下一次有效点击做准备。',
-        '这个指南关注实际浏览器玩法：读懂场景、避开其他站点的不安全下载提示，并在不清楚谜题规律时进入相关 Adam and Eve 攻略。',
+        '一次点击带动两件物品时，比较它们最后的位置。移动的动物很显眼，真正的突破口却可能是它身后空出的缝。',
+        '先判断 Adam 下一步需要站在哪里。动物从那个位置离开后，先试空出来的地方，别急着追它。',
       ],
       howToPlay: [
         '点击前先检查整个场景，尤其是障碍物和出口路线附近的物品。',
@@ -2226,7 +2226,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Blumgi Bloom require an app?',
           answer:
-            'No. Play it in the browser on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play it in the browser on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -2280,7 +2280,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Blumgi Bloom 需要安装 App 吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -2339,7 +2339,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Blockman Climb need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid third-party installers, APK files, or extensions.',
+            'No. Play in the browser on the publisher’s site and avoid third-party installers, APK files, or extensions.',
         },
       ],
       relatedGuides: [
@@ -2393,7 +2393,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Blockman Climb 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开第三方安装器、APK 或扩展。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开第三方安装器、APK 或扩展。',
         },
       ],
       relatedGuides: [
@@ -2452,7 +2452,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can Rolling Ball be played without download?',
           answer:
-            'Yes. Play in the browser on Luma and avoid APK, installer, or extension pages.',
+            'Yes. Play in the browser on the publisher’s site and avoid APK, installer, or extension pages.',
         },
       ],
       relatedGuides: [
@@ -2506,7 +2506,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Rolling Ball 可以免下载玩吗？',
-          answer: '可以。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展页面。',
+          answer: '可以。在原作网站浏览器里直接玩，避开 APK、安装器或扩展页面。',
         },
       ],
       relatedGuides: [
@@ -2532,8 +2532,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 6 is a point-and-click puzzle adventure where each scene is solved by noticing the right cause-and-effect chain. The best approach is to identify what blocks Adam, test nearby objects carefully, and wait for every animation before deciding the next click.',
       overview: [
-        'The puzzles are compact, but the order matters. A background object may prepare a path, a creature reaction may unlock a tool, and one small animation can completely change which item should be clicked next.',
-        'Use this page as a browser-play companion when a scene stalls. It focuses on practical observation, clean no-download play, and series links for players who want a broader walkthrough pattern.',
+        'Separate permanent changes from timed ones. If a prop returns to its starting position, prepare the rest of the route first and trigger that prop last.',
+        'Suppose a bridge closes while you are clearing a rock. Move the rock on the next attempt before opening the bridge. That saves the whole crossing window for walking.',
       ],
       howToPlay: [
         'Inspect the full scene before clicking, including corners, background items, and the route ahead.',
@@ -2565,7 +2565,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve 6 need a download?',
           answer:
-            'No. Play it in the browser on Luma and avoid APK, installer, or extension prompts.',
+            'No. Play it in the browser on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -2589,8 +2589,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 6 是点击解谜冒险，每个场景都要靠正确的因果链推进。更稳的做法是先确认 Adam 被什么挡住，再仔细测试附近物体，并等每段动画结束后再决定下一次点击。',
       overview: [
-        '谜题都很短，但顺序很重要。背景物体可能先铺路，动物反应可能解锁工具，一个小动画就可能改变下一步该点哪里。',
-        '这个页面适合作为浏览器版参考，帮助你在卡关时观察场景、保持免下载游玩，并进入系列攻略了解通用解谜模式。',
+        '把变化分为永久和限时两种。如果道具自动复位，先准备好路线上的其他环节，最后触发它。',
+        '假设搬石头时桥就合上了，下次先移石头再开桥，把整段开桥时间留给通行。',
       ],
       howToPlay: [
         '点击前先看完整场景，包括角落、背景物体和前进路线。',
@@ -2619,7 +2619,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve 6 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩即可，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩即可，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -2645,8 +2645,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 7 keeps the series focused on small scene puzzles, hidden interactions, and careful click order. The key is to read the whole screen first, then use one object at a time so the next clue becomes obvious.',
       overview: [
-        'Later Adam and Eve entries often hide important interactions in quiet parts of the scene. A branch, cloud, animal, rope, or tool can be useful only after another object changes the layout.',
-        'This guide gives a compact way to play the browser version without turning the page into a spoiler list: observe, test once, wait, and follow the visible change.',
+        'Try a dependency check. If two props both react but neither clears the path, reset and reverse only those two clicks. A different ending reveals which one must be prepared first.',
+        'For example, compare releasing a weight before moving a catch with moving the catch first. If the weight only falls in the second trial, the catch is the prerequisite.',
       ],
       howToPlay: [
         'Scan the blocker, the exit path, and any object that could move or distract a creature.',
@@ -2678,7 +2678,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Adam and Eve 7 without installing anything?',
           answer:
-            'Yes. Use the browser player on Luma and avoid third-party download prompts.',
+            'Yes. Use the publisher’s browser version and avoid third-party download prompts.',
         },
       ],
       relatedGuides: [
@@ -2702,8 +2702,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve 7 延续系列的小场景谜题、隐藏互动和点击顺序。关键是先读完整个画面，再一次只使用一个对象，让下一条线索自然出现。',
       overview: [
-        '系列后续作品常把关键互动藏在安静的画面角落。树枝、云、动物、绳子或工具，可能只有在另一个对象改变布局后才有用。',
-        '这个指南不会把页面写成纯剧透清单，而是帮助你掌握浏览器版解谜方法：观察、测试一次、等待动画、跟随可见变化。',
+        '做一次顺序对照。如果两个道具都有反应却不能开路，重来时只交换这两步。结果不同，就找到了需要提前准备的道具。',
+        '比如先放下重物再挪卡扣，和先挪卡扣再放重物对照。只有第二次重物落下，说明卡扣需要先处理。',
       ],
       howToPlay: [
         '先扫一遍挡路点、出口路线，以及任何可能移动或吸引动物的对象。',
@@ -2732,7 +2732,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve 7 不安装可以玩吗？',
-          answer: '可以。在 Luma 浏览器里直接玩，避开第三方下载提示。',
+          answer: '可以。在原作网站浏览器里直接玩，避开第三方下载提示。',
         },
       ],
       relatedGuides: [
@@ -2791,7 +2791,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is Adam and Eve 8 safe to play online?',
           answer:
-            'Use the browser player and avoid any page that asks for APKs, installers, or unknown browser extensions.',
+            'Use the publisher’s browser version and avoid any page that asks for APKs, installers, or unknown browser extensions.',
         },
       ],
       relatedGuides: [
@@ -2904,7 +2904,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Big Tower Tiny Square 2 need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APK, installer, or extension pages.',
+            'No. Play in the browser on the publisher’s site and avoid APK, installer, or extension pages.',
         },
       ],
       relatedGuides: [
@@ -2958,7 +2958,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Big Tower Tiny Square 2 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展页面。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展页面。',
         },
       ],
       relatedGuides: [
@@ -3017,7 +3017,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Blumgi Rocket require a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APK, installer, or extension pages.',
+            'No. Play in the browser on the publisher’s site and avoid APK, installer, or extension pages.',
         },
       ],
       relatedGuides: [
@@ -3071,7 +3071,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Blumgi Rocket 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展页面。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展页面。',
         },
       ],
       relatedGuides: [
@@ -3097,8 +3097,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go turns the point-and-click series into a simple side-scrolling puzzle platformer. Instead of only clicking scene objects, you move Adam through short levels, collect useful items, avoid hazards, and work out the safest route to Eve.',
       overview: [
-        'The best runs come from reading the whole stage before moving too far. Check where the fruit, keys, ladders, doors, creatures, and traps sit, then decide which item must be collected first.',
-        'This page focuses on practical browser play. Use it when a level feels blocked, when mobile controls feel cramped, or when you want clear no-download guidance instead of installer or APK prompts.',
+        'Before dropping onto a lower path, trace a route back to your current ledge. If you cannot see one, collect anything you need on this side first.',
+        'Imagine a flower on the ledge and a clear drop to the exit. Take the flower first if you want a collection run. For a route rehearsal, test just the landing.',
       ],
       howToPlay: [
         'Move Adam through each level while collecting fruit, keys, or other required objects.',
@@ -3130,7 +3130,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve Go need a download?',
           answer:
-            'No. Play it in the browser on Luma and avoid pages that ask for APKs, installers, or browser extensions.',
+            'No. Play it in the browser on the publisher’s site and avoid pages that ask for APKs, installers, or browser extensions.',
         },
       ],
       relatedGuides: [
@@ -3154,8 +3154,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go 把系列从传统点击解谜变成更直接的横版关卡玩法。你需要控制 Adam 穿过短关卡，收集水果、钥匙或其他关键物品，避开危险，并找到通向 Eve 的安全路线。',
       overview: [
-        '想稳定过关，先不要急着往前跑。进入关卡后先观察水果、钥匙、梯子、门、动物和陷阱的位置，再判断哪个物品必须先拿。',
-        '这个页面关注实际浏览器游玩。当某一关像是被挡住、手机操作显得拥挤，或你想确认不需要下载时，可以把这里当成快速参考。',
+        '跳到低处前，先沿画面找一条能回到当前平台的路。如果找不到，先拿齐这一侧需要的物品。',
+        '假设平台边有朵花，跳下去就到出口。想全收集就先拿花，如果只练路线，可以单独练落点。',
       ],
       howToPlay: [
         '控制 Adam 在关卡中移动，并收集水果、钥匙或其他必要物品。',
@@ -3184,7 +3184,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Go 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩即可，避开要求 APK、安装器或浏览器扩展的页面。',
+          answer: '不需要。在原作网站浏览器里直接玩即可，避开要求 APK、安装器或浏览器扩展的页面。',
         },
       ],
       relatedGuides: [
@@ -3210,8 +3210,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go 2 keeps the side-scrolling puzzle format and adds new level layouts that reward cleaner routing. The goal is still simple: collect what the stage asks for, avoid hazards, and guide Adam safely to Eve.',
       overview: [
-        'Compared with the first Go game, the sequel puts more pressure on route order. A missed key, fruit, or ladder path can make the end of the level feel blocked even when the solution is only a few steps behind you.',
-        'Use this guide to make each attempt more deliberate. It covers controls, route reading, mobile notes, and safe browser play without directing players toward downloads or unofficial clients.',
+        'At a split path, use a locked obstacle as a landmark. Explore just one branch, then return to the landmark to see what changed before climbing the other side.',
+        'If the left branch opens a gate on the right, note the return path before going through. A route sketch needs only three marks for the fork, switch and gate.',
       ],
       howToPlay: [
         'Scan the level before moving and identify the required collectibles or route unlocks.',
@@ -3243,7 +3243,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Adam and Eve Go 2 without installing anything?',
           answer:
-            'Yes. Use the browser player on Luma and avoid third-party download prompts.',
+            'Yes. Use the publisher’s browser version and avoid third-party download prompts.',
         },
       ],
       relatedGuides: [
@@ -3267,8 +3267,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go 2 延续横版解谜关卡玩法，并加入更需要路线判断的新布局。目标依然清晰：收集关卡要求的物品，避开危险，把 Adam 安全带到 Eve 身边。',
       overview: [
-        '相比第一作，续作更考验路线顺序。漏掉钥匙、水果或某条梯子路线后，关卡末尾可能看似被挡住，但真正答案往往在前面几步。',
-        '这个指南帮助你把每次尝试变得更有目的：先读路线，再移动，遇到卡点时检查物品顺序；全程浏览器游玩，不引导下载或第三方客户端。',
+        '岔路口可以用上锁的障碍当路标。只探索一条支路，回到路标确认变化后，再爬另一侧。',
+        '如果左路开启右侧的门，进门前先记住回程路线。画草图只需标出岔路、开关和门三个位置。',
       ],
       howToPlay: [
         '移动前先扫一遍关卡，确认必须收集的物品和打开路线的条件。',
@@ -3297,7 +3297,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Go 2 不安装可以玩吗？',
-          answer: '可以。在 Luma 使用浏览器播放器即可，避开第三方下载提示。',
+          answer: '可以。在原作网站使用浏览器播放器即可，避开第三方下载提示。',
         },
       ],
       relatedGuides: [
@@ -3323,8 +3323,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go 3 is a compact route-planning platform puzzle. Each level asks you to move Adam through a small scene, collect the right objects, avoid simple hazards, and keep the path open long enough to reach Eve.',
       overview: [
-        'The third Go entry is useful for short sessions because levels are readable, but it still punishes careless movement. If you run straight ahead, you may miss a key item or enter a hazard at the wrong time.',
-        'Use this page as a practical checklist: read the route, collect deliberately, time hazards, and keep the experience in the browser rather than chasing downloads elsewhere.',
+        'If you land safely but miss the next jump, test a stop on the first platform. Take the next jump from its edge instead of carrying the previous approach straight through.',
+        'Compare where the character lands after a running jump and a jump from rest. If both fall short, check the takeoff edge before changing direction in midair.',
       ],
       howToPlay: [
         'Identify the exit route, then note which collectibles or doors are required before you can finish.',
@@ -3356,7 +3356,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Is Adam and Eve Go 3 safe to play online?',
           answer:
-            'Use the browser player on Luma and avoid pages that request downloads, installers, or extensions.',
+            'Use the publisher’s browser version and avoid pages that request downloads, installers, or extensions.',
         },
       ],
       relatedGuides: [
@@ -3380,8 +3380,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go 3 是短小的路线规划平台解谜。每关都要控制 Adam 穿过小场景，收集正确物品，避开简单危险，并保持路线通畅直到见到 Eve。',
       overview: [
-        '第三部 Go 适合短时间游玩，因为关卡容易读懂，但它仍然会惩罚粗心移动。一路往前冲，可能会漏掉关键物品，或在错误时机进入危险区域。',
-        '这个页面可以当作实用检查表：先读路线，有目的地收集，看清危险节奏，并坚持使用浏览器版本，不去追逐其他站点的下载提示。',
+        '如果第一跳能落稳，第二跳总落空，试着在第一块平台停下。走到边缘再起跳，别把上一跳的节奏直接带过去。',
+        '对比助跑跳和原地起跳的落点。两次都差一点才够到时，先检查起跳位置，再考虑空中变向。',
       ],
       howToPlay: [
         '先确认出口路线，再判断通关前需要哪些收集物或门。',
@@ -3410,7 +3410,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Go 3 在线玩安全吗？',
-          answer: '使用 Luma 浏览器播放器即可，避开要求下载、安装器或扩展的页面。',
+          answer: '使用原作网站的播放器即可，避开要求下载、安装器或扩展的页面。',
         },
       ],
       relatedGuides: [
@@ -3436,8 +3436,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go Xmas is the seasonal version of the Go-style Adam and Eve levels. It keeps the same short route-planning structure, but wraps it in holiday scenes where gifts, platforms, and obstacles still need the right order.',
       overview: [
-        'Do not let the festive theme make you rush. The level logic is still about reading paths, checking collectibles, and timing movement through hazards before Adam reaches Eve.',
-        'This guide is for players who want a quick browser session with clear controls and safe play notes. It avoids download framing and focuses on what actually helps during a stuck holiday level.',
+        'For a winter route with several pickups, divide the screen by height. Clear the upper detour before a long descent so you can avoid an extra climb.',
+        'Before leaving the top row, look straight down. A gift on a narrow shelf directly below may be easier to reach by dropping beside it than by jumping back up.',
       ],
       howToPlay: [
         'Move Adam through the Xmas-themed stage and collect the required items.',
@@ -3469,7 +3469,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve Go Xmas require a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APK, installer, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -3493,8 +3493,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Go Xmas 是 Go 风格关卡的节日版本。它保留短路线规划结构，只是把场景换成圣诞主题；礼物、平台和障碍依然需要按正确顺序处理。',
       overview: [
-        '不要因为节日主题看起来轻松就一路冲。关卡逻辑仍然是先读路线、检查收集物、看清危险节奏，再让 Adam 到达 Eve。',
-        '这个指南适合想快速玩一局浏览器节日关卡的玩家，重点放在操作、路线和安全游玩说明，不引导下载或安装。',
+        '冬季路线有多个收集点时，按高度划分画面。长距离下落前先走完高处支线，少爬一次回头路。',
+        '离开高处前垂直向下看。正下方窄台上的礼物，从侧边落下去可能比回头往上跳更容易拿到。',
       ],
       howToPlay: [
         '控制 Adam 穿过圣诞主题关卡，并收集必要物品。',
@@ -3523,7 +3523,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Go Xmas 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -3549,8 +3549,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Night is a darker seasonal point-and-click entry in the Adam and Eve series. The tone changes, but the useful solving habit stays familiar: inspect the blocker, test nearby objects, watch what changes, then continue the chain.',
       overview: [
-        'The night theme can make objects harder to notice, so slow scanning matters more than fast clicking. Small background details, creatures, or props may become the next step after another action changes the scene.',
-        'Use this page as a safe browser-play companion. It gives enough structure for stuck scenes without pushing downloads, horror bait, or unrelated installers.',
+        'On a dark screen, look for an outline that crosses a bright patch. Follow that edge back into shadow to spot where a movable object begins.',
+        'Try a silhouette test. A dark shape that changes outline after a tap deserves a second look. Compare its new edge with the exit to see whether they line up.',
       ],
       howToPlay: [
         'Inspect the whole scene and identify what keeps Adam from moving forward.',
@@ -3582,7 +3582,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Adam and Eve Night safely online?',
           answer:
-            'Yes. Use the browser player on Luma and avoid APK, installer, or extension prompts.',
+            'Yes. Use the publisher’s browser version and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -3606,8 +3606,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Night 是 Adam and Eve 系列里氛围更暗的季节点击解谜作品。画面风格变了，但有效思路仍然熟悉：先看挡路点，测试附近物体，观察变化，再沿着连锁反应继续。',
       overview: [
-        '夜间主题会让某些物体不那么显眼，所以慢慢扫描比快速乱点更重要。小背景细节、动物或道具，可能要在前一个动作改变场景后才会变得有用。',
-        '这个页面可以作为安全浏览器游玩的参考：帮你理解卡关场景，但不引导下载、恐怖噱头或无关安装器。',
+        '暗处难分辨时，找一条经过亮区的轮廓线。沿轮廓反向追到阴影里，判断哪里是可移动物体的起点。',
+        '试一次剪影判断。轻触后轮廓发生变化的黑影值得再看一眼，对比它的新边缘和出口是否对齐。',
       ],
       howToPlay: [
         '先检查整个场景，找出阻止 Adam 前进的原因。',
@@ -3636,7 +3636,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Night 可以安全在线玩吗？',
-          answer: '可以。使用 Luma 浏览器播放器即可，避开 APK、安装器或扩展提示。',
+          answer: '可以。使用原作网站的播放器即可，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -3662,8 +3662,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Sleepwalker is a point-and-click puzzle adventure where Adam keeps moving through cold, dreamlike scenes while you prepare a safe path back home. The useful habit is to solve the environment before asking Adam to move.',
       overview: [
-        'Because Adam is sleepwalking, the scene often asks you to protect him from obvious mistakes. Move animals, shift objects, open small paths, and wait for each reaction before clicking Adam forward.',
-        'Use this page when a scene feels stuck. It focuses on browser play, scene-reading, and no-download safety instead of walkthrough spoilers or installer links.',
+        'Treat the path as a queue. Prepare the nearest gap first. While Adam crosses the safe stretch, look one obstacle ahead instead of clicking him repeatedly.',
+        'If two hazards are close together, identify the last safe stretch before them. Use that stretch to prepare both moves so the second one is ready before he arrives.',
       ],
       howToPlay: [
         'Inspect the whole scene and identify what would stop Adam from walking safely.',
@@ -3695,7 +3695,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Adam and Eve Sleepwalker require a download?',
           answer:
-            'No. Use the browser player on Luma and avoid APK, installer, or unknown extension prompts.',
+            'No. Use the publisher’s browser version and avoid APK, installer, or unknown extension prompts.',
         },
       ],
       relatedGuides: [
@@ -3719,8 +3719,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Sleepwalker 是点击解谜冒险，Adam 会在寒冷、梦境般的场景里梦游前进，你要先把路准备安全，再让他继续走。核心习惯是先解决环境，再点击 Adam。',
       overview: [
-        '因为 Adam 正在梦游，关卡经常要求你替他避免明显危险。移动动物、改变物体、打开小路径，并在每次反应结束后再决定下一步。',
-        '这个页面适合卡关时参考，重点是浏览器玩法、场景观察和免下载安全说明，不提供大段剧透或安装器链接。',
+        '把路线当成队列。先处理脚边最近的缺口。Adam 走过安全路段时，把目光移到下一个障碍，不要反复点他。',
+        '两个危险点靠得很近时，找出它们前面最后一段安全路。趁走这段路的时间连续准备两步。',
       ],
       howToPlay: [
         '先检查整个场景，找出会阻止 Adam 安全前进的因素。',
@@ -3749,7 +3749,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Sleepwalker 需要下载吗？',
-          answer: '不需要。使用 Luma 浏览器播放器即可，避开 APK、安装器或未知扩展提示。',
+          answer: '不需要。使用原作网站的播放器即可，避开 APK、安装器或未知扩展提示。',
         },
       ],
       relatedGuides: [
@@ -3775,8 +3775,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Snow is a Christmas-themed point-and-click puzzle about helping Adam solve snowy scene chains and find a tree for Eve. It is still an Adam and Eve puzzle at heart: observe, click one object, watch the reaction, then continue the chain.',
       overview: [
-        'Snowy scenes can hide small switches, tools, and creature reactions, so fast random clicking is less useful than careful scanning. The answer is usually near the object blocking Adam or the item needed for the tree route.',
-        'This guide keeps the page useful for real players: controls, scene logic, holiday-version tips, and browser safety without pushing downloads.',
+        'Compare the snow line before and after a click. A small dent, newly exposed edge or shifted pile can be a better clue than the largest decoration.',
+        'A new outline in the snow can mark either a buried prop or the start of a slope. Test its edge once. Watch whether the object moves or the walking surface changes.',
       ],
       howToPlay: [
         'Find the current blocker, then inspect nearby objects that could change it.',
@@ -3792,7 +3792,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         'Seasonal props may be part of the puzzle, so treat gifts, trees, snow, and decorations as possible clues.',
         'If a guard or creature blocks Adam, solve what changes its attention before clicking Adam.',
         'Scan the top and corners of the scene; small clickable items can be easy to miss.',
-        'Use the browser player and avoid Christmas-edition APK or installer pages.',
+        'Use the publisher’s browser version and avoid Christmas-edition APK or installer pages.',
       ],
       faqs: [
         {
@@ -3808,7 +3808,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Adam and Eve Snow without installing anything?',
           answer:
-            'Yes. Play in the browser on Luma and avoid APK, installer, or extension prompts.',
+            'Yes. Play in the browser on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -3832,8 +3832,8 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
       summary:
         'Adam and Eve Snow 是圣诞主题点击解谜，目标是帮助 Adam 解开雪地场景链条，并为 Eve 找到圣诞树。它本质上仍是 Adam and Eve 谜题：观察、点击一个对象、看反应，再继续下一步。',
       overview: [
-        '雪地场景会让小开关、工具和动物反应不太明显，所以随机快速点击不如仔细扫描。答案通常就在挡住 Adam 的对象附近，或与圣诞树路线有关的物品附近。',
-        '这个指南关注真实玩家需要的操作、场景逻辑、节日版本技巧和浏览器安全说明，不引导下载。',
+        '比较点击前后的积雪边缘。小凹口、刚露出的边角或移位的雪堆，都可能比最大的节日装饰更有用。',
+        '雪里新出现的轮廓可能是埋着的道具，也可能是斜坡起点。点一次边缘，看移动的是物体还是脚下的路面。',
       ],
       howToPlay: [
         '先找当前挡路点，再检查附近可能改变它的对象。',
@@ -3862,7 +3862,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Adam and Eve Snow 不安装可以玩吗？',
-          answer: '可以。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '可以。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -3921,7 +3921,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Beat Line need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -3975,7 +3975,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Beat Line 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4034,7 +4034,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Castle Pals require a download?',
           answer:
-            'No. Play in the browser on Luma and avoid APK, installer, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4088,7 +4088,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Castle Pals 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4147,7 +4147,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Catch the Candy need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4201,7 +4201,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Catch the Candy 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4260,7 +4260,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Cats Love Cake need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4314,7 +4314,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Cats Love Cake 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4486,7 +4486,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Cover Orange need a download?',
           answer:
-            'No. Play the browser version on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play the browser version on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4540,7 +4540,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Cover Orange 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4599,7 +4599,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Cover Orange: Journey in the browser?',
           answer:
-            'Yes. Use the browser player on Luma and avoid pages that require APKs, installers, or extensions.',
+            'Yes. Use the publisher’s browser version and avoid pages that require APKs, installers, or extensions.',
         },
       ],
       relatedGuides: [
@@ -4653,7 +4653,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Cover Orange: Journey 可以浏览器玩吗？',
-          answer: '可以。在 Luma 使用浏览器播放器即可，避开要求 APK、安装器或扩展的页面。',
+          answer: '可以。在原作网站使用浏览器播放器即可，避开要求 APK、安装器或扩展的页面。',
         },
       ],
       relatedGuides: [
@@ -4826,7 +4826,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can City Bike Stunt be played without a download?',
           answer:
-            'Yes. Use the browser version on Luma and avoid APKs, installers, or extension prompts.',
+            'Yes. Use the browser version on the publisher’s site and avoid APKs, installers, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4881,7 +4881,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'City Bike Stunt 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -4940,7 +4940,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Crazy Kick require an app install?',
           answer:
-            'No. Play the browser version on Luma and avoid APK, installer, or extension prompts.',
+            'No. Play the browser version on the publisher’s site and avoid APK, installer, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -4994,7 +4994,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Crazy Kick 需要安装 App 吗？',
-          answer: '不需要。在 Luma 使用浏览器版即可，避开 APK、安装器或扩展提示。',
+          answer: '不需要。在原作网站使用浏览器版即可，避开 APK、安装器或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -5053,7 +5053,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Dadish 3 without downloading it?',
           answer:
-            'Yes. Play the browser version on Luma and avoid installers, APKs, or extension prompts.',
+            'Yes. Play the browser version on the publisher’s site and avoid installers, APKs, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -5107,7 +5107,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Dadish 3 需要下载吗？',
-          answer: '不需要。在 Luma 使用浏览器版即可，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站使用浏览器版即可，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -5167,7 +5167,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Does Duo Vikings need a download?',
           answer:
-            'No. Play in the browser on Luma and avoid installer, APK, or extension prompts.',
+            'No. Play in the browser on the publisher’s site and avoid installer, APK, or extension prompts.',
         },
       ],
       relatedGuides: [
@@ -5222,7 +5222,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Duo Vikings 需要下载吗？',
-          answer: '不需要。在 Luma 浏览器里直接玩，避开安装器、APK 或扩展提示。',
+          answer: '不需要。在原作网站浏览器里直接玩，避开安装器、APK 或扩展提示。',
         },
       ],
       relatedGuides: [
@@ -5282,7 +5282,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         {
           question: 'Can I play Duo Vikings 2 in the browser?',
           answer:
-            'Yes. Play on Luma without installing an APK, extension, or desktop client.',
+            'Yes. Play on the publisher’s site without installing an APK, extension, or desktop client.',
         },
       ],
       relatedGuides: [
@@ -5337,7 +5337,7 @@ const GAME_EDITORIAL_CONTENT: Record<string, GameEditorialEntry> = {
         },
         {
           question: 'Duo Vikings 2 可以浏览器玩吗？',
-          answer: '可以。在 Luma 直接玩，不需要安装 APK、扩展或桌面客户端。',
+          answer: '可以。在原作网站直接玩，不需要安装 APK、扩展或桌面客户端。',
         },
       ],
       relatedGuides: [

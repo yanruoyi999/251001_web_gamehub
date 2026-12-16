@@ -13,6 +13,7 @@ describe('pageview', () => {
     const gtag = vi.fn();
     vi.stubGlobal('window', {
       gtag,
+      localStorage: { getItem: vi.fn().mockReturnValueOnce(null).mockReturnValue('yes') },
       location: {
         hostname: 'www.lumagamehub.com',
         href: 'https://www.lumagamehub.com/en/games?tag=arcade',
@@ -21,6 +22,8 @@ describe('pageview', () => {
     vi.stubGlobal('document', { title: 'Free Browser Games' });
 
     const { pageview } = await import('@/lib/gtag');
+    pageview('/en/games?tag=arcade');
+    expect(gtag).not.toHaveBeenCalled();
     pageview('/en/games?tag=arcade');
 
     expect(gtag).toHaveBeenCalledOnce();

@@ -31,7 +31,8 @@ describe('category and tag guide links', () => {
         expect.objectContaining({ url: buildAbsoluteUrl(href) }),
       );
       expect(links.some((link) => link[1].startsWith(`${prefix}/games/`) &&
-        link[2].includes(locale === 'en' ? 'Open game details' : '打开游戏详情'))).toBe(true);
+        link[2].includes(locale === 'en' ? 'Read the guide' : '查看攻略'))).toBe(true);
+      expect(html).not.toContain(locale === 'en' ? 'Open game details' : '打开游戏详情');
     });
   }
 });
