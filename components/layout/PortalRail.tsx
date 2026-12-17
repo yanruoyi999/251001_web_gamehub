@@ -40,7 +40,7 @@ export function PortalRail({ locale, active }: PortalRailProps) {
           const Icon = item.icon;
           const isActive = item.key === active;
           return (
-            <Link
+            <Link prefetch={false}
               key={item.key}
               href={getLocalizedPath(locale, item.href)}
               aria-label={item.label[locale]}
@@ -62,7 +62,7 @@ export function PortalRail({ locale, active }: PortalRailProps) {
         {categoryItems.map(item => {
           const Icon = item.icon;
           return (
-            <Link
+            <Link prefetch={false}
               key={item.href}
               href={getLocalizedPath(locale, item.href)}
               aria-label={item.label[locale]}

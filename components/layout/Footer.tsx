@@ -59,12 +59,12 @@ export function Footer({ locale }: FooterProps) {
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href={localizedPath()} className="hover:text-primary">
+                <Link prefetch={false} href={localizedPath()} className="hover:text-primary">
                   {isZh ? '首页' : 'Home'}
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/games')}
                   className="hover:text-primary"
                 >
@@ -72,7 +72,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/guides')}
                   className="hover:text-primary"
                 >
@@ -80,7 +80,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/search')}
                   className="hover:text-primary"
                 >
@@ -88,7 +88,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/guides/free-games-no-ads')}
                   className="hover:text-primary"
                 >
@@ -96,7 +96,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/guides/games-to-play-when-bored')}
                   className="hover:text-primary"
                 >
@@ -104,7 +104,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/about')}
                   className="hover:text-primary"
                 >
@@ -112,7 +112,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/contact')}
                   className="hover:text-primary"
                 >
@@ -120,7 +120,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/privacy')}
                   className="hover:text-primary"
                 >
@@ -136,7 +136,7 @@ export function Footer({ locale }: FooterProps) {
             </h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/games/category/action')}
                   className="hover:text-primary"
                 >
@@ -144,7 +144,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/games/category/puzzle')}
                   className="hover:text-primary"
                 >
@@ -152,7 +152,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/games/category/adventure')}
                   className="hover:text-primary"
                 >
@@ -160,7 +160,7 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={localizedPath('/games/category/casual')}
                   className="hover:text-primary"
                 >
@@ -185,7 +185,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               {trustLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-primary">
+                  <Link prefetch={false} href={link.href} className="hover:text-primary">
                     {link.label}
                   </Link>
                 </li>

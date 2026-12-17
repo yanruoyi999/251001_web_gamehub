@@ -14,7 +14,7 @@ interface HomeGameLinkProps {
 
 export function HomeGameLink({ href, gameSlug, locale, className, children }: HomeGameLinkProps) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className={className}
       data-shelf-card
