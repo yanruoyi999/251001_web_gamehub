@@ -167,7 +167,7 @@ export function GamesCatalogue({
             {t('desc')}
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href={getLocalizedPath(locale)}
           className="inline-flex min-h-9 items-center text-sm font-bold text-emerald-800 hover:text-emerald-950 dark:text-emerald-400"
         >
@@ -312,7 +312,7 @@ export function GamesCatalogue({
               <Button type="submit" className="min-h-10 rounded-md bg-emerald-700 px-4 text-sm font-bold hover:bg-emerald-800">
                 {t('filters.submit')}
               </Button>
-              <Link
+              <Link prefetch={false}
                 href={gamesPath}
                 className="inline-flex min-h-10 items-center rounded-md border border-[#cfdad4] bg-white px-4 py-2 text-sm font-bold text-emerald-800 shadow-sm transition hover:bg-[#edf3ef] dark:border-input dark:bg-background dark:text-foreground"
               >
@@ -341,7 +341,7 @@ export function GamesCatalogue({
             label: locale === 'zh' ? '热门' : 'Hot',
           },
         ].map(item => (
-          <Link
+          <Link prefetch={false}
             key={item.href}
             href={item.href}
             className="inline-flex min-h-9 shrink-0 items-center rounded-full border border-[#d5e0da] bg-white px-3 text-xs font-bold text-[#30483a] transition hover:border-emerald-700/50 hover:bg-[#edf3ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border dark:bg-card dark:text-foreground"
@@ -370,7 +370,7 @@ export function GamesCatalogue({
           {GOVERNED_ORIGINAL_EXPERIMENTS.map((experiment) => {
             const cover = getGameCover(experiment.slug);
             return (
-              <Link
+              <Link prefetch={false}
                 key={experiment.slug}
                 href={getLocalizedPath(locale, `/games/${experiment.slug}`)}
                 className="overflow-hidden rounded-lg border border-cyan-900/15 bg-cyan-50/70 transition hover:border-cyan-700/40 hover:bg-cyan-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-cyan-200/15 dark:bg-cyan-950/20"
@@ -541,7 +541,7 @@ export function GamesCatalogue({
               {lumaOriginalCopy.description}
             </p>
           </div>
-          <Link
+          <Link prefetch={false}
             href={getLocalizedPath(locale, '/games/spend-bill-gates-money')}
             className="inline-flex min-h-10 flex-shrink-0 items-center justify-center rounded-md bg-amber-300 px-3 py-2 text-xs font-black text-slate-950 transition hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-100 sm:text-sm"
           >
@@ -553,7 +553,7 @@ export function GamesCatalogue({
       {!state && totalPages > 1 ? (
         <nav className="mt-8 flex items-center justify-center gap-4 text-sm">
           {prevPageHref ? (
-            <Link
+            <Link prefetch={false}
               href={prevPageHref}
               className="rounded-md border border-input px-3 py-1.5 font-medium text-foreground transition hover:bg-accent"
             >
@@ -571,7 +571,7 @@ export function GamesCatalogue({
             })}
           </span>
           {nextPageHref ? (
-            <Link
+            <Link prefetch={false}
               href={nextPageHref}
               className="rounded-md border border-input px-3 py-1.5 font-medium text-foreground transition hover:bg-accent"
             >
