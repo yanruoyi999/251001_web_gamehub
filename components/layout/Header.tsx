@@ -41,7 +41,7 @@ function LanguageSwitcher() {
   return (
     <div className="flex items-center gap-2">
       {options.map(item => (
-        <Link
+        <Link prefetch={false}
           key={item.code}
           href={getLocalizedPath(item.code, item.code === 'zh' && pathWithoutLocale === '/games/pitty-pat'
             ? '/games'
@@ -93,7 +93,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 px-4 md:h-16 md:px-6">
         {/* Logo */}
-        <Link
+        <Link prefetch={false}
           href={getLocalizedPath(currentLocaleSegment)}
           className="group flex min-w-0 items-center gap-2 transition-transform hover:scale-105"
           onClick={() =>
@@ -122,7 +122,7 @@ export function Header() {
             const itemHref = getLocalizedPath(currentLocaleSegment, item.href);
             const isActive = publicPathname === itemHref;
             return (
-              <Link
+              <Link prefetch={false}
                 key={item.href}
                 href={itemHref}
                 className={clsx(
@@ -157,7 +157,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1.5 md:hidden">
-          <Link
+          <Link prefetch={false}
             href={getLocalizedPath(currentLocaleSegment, '/games/saved')}
             className="inline-flex size-11 items-center justify-center rounded-md text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             aria-label={
@@ -232,7 +232,7 @@ export function Header() {
                   const isActive = publicPathname === itemHref;
 
                   return (
-                    <Link
+                    <Link prefetch={false}
                       key={item.href}
                       href={itemHref}
                       className={clsx(

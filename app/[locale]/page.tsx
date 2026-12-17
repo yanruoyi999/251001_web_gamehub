@@ -85,7 +85,7 @@ function ShelfSection({
             {description}
           </p>
         </div>
-        <Link
+        <Link prefetch={false}
           href={browseHref}
           className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 sm:mt-0 sm:text-sm dark:text-emerald-400 dark:hover:text-emerald-300"
         >
@@ -138,7 +138,7 @@ function ShelfSection({
               {content}
             </HomeGameLink>
           ) : (
-            <Link key={entry.href} href={entry.href} data-shelf-card className={className}>
+            <Link prefetch={false} key={entry.href} href={entry.href} data-shelf-card className={className}>
               {content}
             </Link>
           );
@@ -369,14 +369,14 @@ export default async function HomePage({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 md:flex-none md:justify-end">
-              <Link
+              <Link prefetch={false}
                 href={getLocalizedPath(locale, '/games')}
                 className="hidden min-h-8 items-center gap-1 text-xs font-bold text-emerald-800 transition hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:inline-flex dark:text-emerald-400 dark:hover:text-emerald-300"
               >
                 {locale === 'zh' ? '热门游戏' : 'Popular games'}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href={getLocalizedPath(locale, '/guides')}
                 className="hidden min-h-8 items-center gap-1 text-xs font-bold text-emerald-800 transition hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:inline-flex dark:text-emerald-400 dark:hover:text-emerald-300"
               >
@@ -405,7 +405,7 @@ export default async function HomePage({
               { href: '/games/category/racing', zh: '竞速', en: 'Racing' },
               { href: '/games/saved', zh: '我的收藏', en: 'Saved games' },
             ].map(item => (
-              <Link
+              <Link prefetch={false}
                 key={item.href}
                 href={getLocalizedPath(locale, item.href)}
                 className="inline-flex min-h-8 shrink-0 items-center rounded-full border border-[#d5e0da] bg-white px-3 text-[11px] font-bold text-[#30483a] transition hover:border-emerald-700/60 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border dark:bg-card dark:text-foreground"
@@ -491,7 +491,7 @@ export default async function HomePage({
             </ul>
             {seoSection.cta ? (
               <div className="pt-1">
-                <Link
+                <Link prefetch={false}
                   href={getLocalizedPath(locale, '/guides/free-games-no-ads')}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-emerald-700 px-5 py-2.5 font-medium text-emerald-700 transition hover:bg-emerald-700/10 dark:border-emerald-400 dark:text-emerald-400"
                 >
@@ -524,7 +524,7 @@ export default async function HomePage({
               </div>
               {evilSection.cta ? (
                 <div className="pt-1">
-                  <Link
+                  <Link prefetch={false}
                     href={getLocalizedPath(
                       locale,
                       '/guides/games-to-play-when-bored'
