@@ -98,7 +98,7 @@ export function DailyRecommendation({
               {locale === 'zh' ? '今日推荐' : "Today's picks"}
             </p>
             {surface === 'home' ? (
-              <Link
+              <Link prefetch={false}
                 href={getLocalizedPath(locale, '/games/saved')}
                 className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:text-emerald-300"
               >
@@ -143,7 +143,7 @@ export function DailyRecommendation({
             data-recommendation-card={recommendation.slug}
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-[#102033]">
-              <Link
+              <Link prefetch={false}
                 href={getGameDestination(locale, recommendation.slug).href}
                 onClick={() => handleClick(recommendation)}
                 aria-label={recommendation.title[locale]}
@@ -199,7 +199,7 @@ export function DailyRecommendation({
                     : 'mt-1 line-clamp-1 text-base font-black text-foreground sm:text-lg'
                 }
               >
-                <Link
+                <Link prefetch={false}
                   href={getGameDestination(locale, recommendation.slug).href}
                   onClick={() => handleClick(recommendation)}
                   className="hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 dark:hover:text-emerald-400"
@@ -217,7 +217,7 @@ export function DailyRecommendation({
                 {recommendation.description[locale]}
               </p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <Link
+                <Link prefetch={false}
                   href={getGameDestination(locale, recommendation.slug).href}
                   onClick={() => handleClick(recommendation)}
                   className={
