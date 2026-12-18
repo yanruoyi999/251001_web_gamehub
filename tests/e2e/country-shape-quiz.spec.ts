@@ -30,6 +30,10 @@ for (const locale of ['en', 'zh'] as const) {
     await game.getByRole('button', { name: /Papua New Guinea|巴布亚新几内亚/ }).click();
     await game.getByRole('button', { name: /See score|查看得分/ }).click();
     await expect(game.getByRole('status')).toContainText('2/3');
+    await game.getByText(/Review missed countries|查看漏答/).click();
+    await expect(game.locator('details li')).toContainText(/Australia|澳大利亚/);
+    await game.getByRole('button', { name: /Copy challenge|复制好友挑战/ }).click();
+    await expect(game.locator('textarea')).toHaveValue(/#challenge=oceania-0$/);
     await game.getByRole('button', { name: /Practice missed outlines|重练错题/ }).click();
     await expect(image).toHaveAttribute('src', '/images/country-shapes/AUS.png');
     const answer = game.getByRole('button', { name: /Australia|澳大利亚/ });

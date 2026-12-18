@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { trackInteraction } from '@/lib/analytics/events';
@@ -35,8 +35,43 @@ export function CountryShapeQuiz({ locale }: { locale: Locale }) {
   const replayOffset = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const shape = round[question];
+  const [shareText, setShareText] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    function loadChallenge() {
+      const match = /^#challenge=([a-z]+)-(\d{1,6})$/.exec(window.location.hash);
+      const area = shapeRegions.find(value => value === match?.[1]);
+      if (!match || !area) return;
+      replayOffset.current = Number(match[2]);
+      setRegion(area);
+      reset(makeShapeRound(area, replayOffset.current));
+    }
+    loadChallenge();
+    window.addEventListener('hashchange', loadChallenge);
+    return () => window.removeEventListener('hashchange', loadChallenge);
+  }, []);
+
+  async function shareRound() {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.hash = `challenge=${region}-${replayOffset.current}`;
+    const message = locale === 'zh'
+      ? `看轮廓猜国家，我答对了 ${score}/${round.length}。同一组题，试试你能答对几道？`
+      : `I got ${score}/${round.length} on Country Shape Quiz. Can you beat me on the same outlines?`;
+    const value = message + ' ' + url.href;
+    setShareText(value);
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      trackInteraction('country_shape_challenge_copied', { locale, region });
+    } catch {
+      setCopied(false);
+    }
+  }
 
   function reset(nextRound: CountryShape[], isReview = false) {
+    setShareText('');
+    setCopied(false);
     setRound(nextRound);
     setQuestion(0);
     setSelected(undefined);
@@ -91,6 +126,9 @@ export function CountryShapeQuiz({ locale }: { locale: Locale }) {
         <>
           <p id="shape-quiz-progress" role="status" className="text-lg">{review ? text.reviewScore : text.score} {score}/{round.length}</p>
           <div className="flex flex-wrap gap-2">
+            {!review && <Button type="button" variant="outline" onClick={shareRound}>
+              {locale === 'zh' ? '复制好友挑战' : 'Copy challenge'}
+            </Button>}
             <Button type="button" onClick={playAgain}>{text.replay}</Button>
             {missed.length > 0 && <Button type="button" variant="outline" onClick={() => {
               reset(missed, true);
@@ -98,6 +136,16 @@ export function CountryShapeQuiz({ locale }: { locale: Locale }) {
               heading.current?.focus();
             }}>{text.missed}</Button>}
           </div>
+          {shareText && <label className="block text-sm">
+            {copied ? (locale === 'zh' ? '挑战已复制' : 'Challenge copied') : (locale === 'zh' ? '选中并复制挑战' : 'Select and copy your challenge')}
+            <textarea readOnly className="mt-1 w-full rounded-md border bg-background p-2" value={shareText} onFocus={e => e.target.select()} />
+          </label>}
+          {missed.length > 0 && <details>
+            <summary className="cursor-pointer py-2 font-medium">{locale === 'zh' ? '查看漏答的国家和提示' : 'Review missed countries and clues'}</summary>
+            <ul className="space-y-2">{missed.map(country => <li key={country.id}>
+              <strong>{country[locale]}</strong> · {country.tip[locale]}
+            </li>)}</ul>
+          </details>}
         </>
       ) : (
         <>
