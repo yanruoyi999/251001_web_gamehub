@@ -15,6 +15,7 @@ const publicPages = new Set([
   '/games/chinese-checkers',
   '/games/connect-the-dots',
   '/games/country-shape-quiz',
+  '/games/color-matching-game',
   '/games/daily-solitaire',
   '/games/draw-a-perfect-circle',
   '/games/mahjong-connect',
