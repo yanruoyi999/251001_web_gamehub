@@ -23,6 +23,8 @@ const wordLadderPage = {
   qualityScore: 83,
 } as const;
 
+const colorPage = {slug: 'color-matching-game', path: '/games/color-matching-game', keyword: 'color matching game', pageType: 'game', indexable: true, qualityScore: 82} as const;
+
 const countryShapePage = {
   slug: 'country-shape-quiz',
   path: '/games/country-shape-quiz',
@@ -71,6 +73,7 @@ export const ORIGINAL_EXPERIMENT_PAGE_SUMMARIES = [
   ...NEW_EXPERIMENT_PAGE_SUMMARIES,
   wordLadderPage,
   countryShapePage,
+  colorPage,
   arrowPage,
 ] as const;
 
@@ -1059,6 +1062,35 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       },
     },
   },
+  'color-matching-game': {
+    ...colorPage,
+    locales: {
+      en: {
+        metaTitle:'Color Matching Game – Five Daily Memory Rounds | Luma',
+        metaDescription:'Study a color for three seconds, mix it from memory and compare your match with the target. Play five daily colors and share a spoiler-free score.',
+        keywords:['color matching game','color memory game','hue challenge'],
+        eyebrow:'Daily visual challenge', title:'Color Matching Game',
+        intro:'Remember the shade, then mix it back. Compare all five pairs and challenge a friend to beat your score.',
+        originalNote:'Luma generates five colors each UTC day. The score measures slider accuracy, not eyesight or perceptual color difference.',
+        sections:[
+          {title:'Start with the hue',body:'Picture the color wheel. Red sits at 0°, green at 120° and blue at 240°. For turquoise, try the space halfway between green and blue. Then adjust the strength and brightness.'},
+          {title:'Read your corrections',body:'If your hue is 350° and the target is 10°, the shortest move is +20°. A saturation correction of −8 means move eight points left. A positive lightness correction means your mix was too dark.'},
+          {title:'How the 500 points work',body:'Start each round at 100. Add the absolute hue gap divided by 3.6 and scaled by the target saturation (60% means ×0.6), saturation gap divided by 5 and lightness gap multiplied by 0.6. Round this penalty up and subtract it, stopping at zero.'}],
+        faqTitle:'Playing together',faqs:[
+          {question:'Can I take longer to mix?',answer:'Yes. Only the three-second preview is timed. You can use the arrow keys for single steps.'},
+          {question:'What does a friend see?',answer:'Copy sends nothing automatically. Paste the date, score and link to a friend. Start on the same UTC day to get the same colors. A replay repeats that day’s palette.'}],
+        relatedTitle:'More memory and logic games',related:[{href:'/games/country-shape-quiz',title:'Country Shape Quiz',description:'Recognize a place by its silhouette.'},{href:'/games/word-ladder',title:'Word Ladder',description:'Reach the target one letter at a time.'}],
+        home:'Home',games:'Games',backToGames:'Browse games',
+      },
+      zh:{
+        metaTitle:'颜色匹配游戏｜每日五轮记忆调色挑战 – Luma',metaDescription:'看三秒颜色，凭记忆调节色相、饱和度和亮度。五轮结束后对照色块与偏差，复制成绩邀请朋友挑战。',keywords:['颜色匹配游戏','调色挑战','颜色记忆'],
+        eyebrow:'每日视觉挑战',title:'颜色匹配游戏',intro:'看一眼色块，凭记忆调回原色。五轮后看看你最容易把哪种颜色调偏。',originalNote:'Luma 每天按 UTC 日期生成五种颜色。分数衡量滑杆偏差，不能用来判断视力或辨色能力。',
+        sections:[{title:'先想颜色，再调深浅',body:'把色相想成圆盘。红色在 0°，绿色在 120°，蓝色在 240°。想还原青色，可以从绿和蓝的中点开始，再调整饱和度和亮度。'},{title:'怎样看懂偏差',body:'你调到 350°，目标为 10°，最近的方向是再加 20°。饱和度 −8 表示往左调八格，亮度为正说明你调得偏暗。'},{title:'五轮怎样计分',body:'每轮起点 100 分。将色相的最短角度差除以 3.6 再乘以目标饱和度（60% 即乘 0.6）、饱和度差除以 5、亮度差乘以 0.6。三项取绝对值相加后向上取整，扣到零分为止。'}],
+        faqTitle:'挑战说明',faqs:[{question:'调色有时间限制吗？',answer:'只有看色时限三秒。调色时可以慢慢试，也能用方向键逐格调整。'},{question:'好友会看到答案吗？',answer:'复制内容只有日期、总分与链接，需要自己粘贴发送。同一个 UTC 日期开局的色卡相同，北京时间每天早上八点更新。'}],
+        relatedTitle:'更多小游戏',related:[{href:'/games/country-shape-quiz',title:'看轮廓猜国家',description:'根据地图轮廓辨认国家。'},{href:'/games/word-ladder',title:'单词阶梯',description:'每步只换一个字母。'}],home:'首页',games:'游戏',backToGames:'浏览游戏',
+      },
+    },
+  },
   'country-shape-quiz': {
     ...countryShapePage,
     locales: {
@@ -1081,7 +1113,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
           { question: 'Can I play without a timer?', answer: 'Yes. You can take as long as you like and start another round when ready.' },
         ],
         relatedTitle: 'More short puzzles',
-        related: [{href:'/games/arrow-puzzle',title:'Arrow Puzzle',description:'Clear six boards by tracing paths to the edge.'}, { href: '/games/word-ladder', title: 'Word Ladder', description: 'Change one letter at a time to reach the target word.' }],
+        related: [{href:'/games/color-matching-game',title:'Color Matching Game',description:'Mix five shades from memory.'}, {href:'/games/arrow-puzzle',title:'Arrow Puzzle',description:'Clear six boards by tracing paths to the edge.'}, { href: '/games/word-ladder', title: 'Word Ladder', description: 'Change one letter at a time to reach the target word.' }],
         home: 'Home', games: 'Games', backToGames: 'Browse games',
       },
       zh: {
@@ -1103,7 +1135,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
           { question: '答题有时间限制吗？', answer: '没有。你可以慢慢观察，在准备好后开始下一轮。' },
         ],
         relatedTitle: '更多短谜题',
-        related: [{href:'/games/arrow-puzzle',title:'箭头消除',description:'找出阻挡箭头，挑战六关。'}, { href: '/games/word-ladder', title: '英文单词字梯', description: '每步换一个字母，走到目标词。' }],
+        related: [{href:'/games/color-matching-game',title:'颜色匹配游戏',description:'凭记忆调出五种颜色。'}, {href:'/games/arrow-puzzle',title:'箭头消除',description:'找出阻挡箭头，挑战六关。'}, { href: '/games/word-ladder', title: '英文单词字梯', description: '每步换一个字母，走到目标词。' }],
         home: '首页', games: '游戏', backToGames: '浏览游戏',
       },
     },
