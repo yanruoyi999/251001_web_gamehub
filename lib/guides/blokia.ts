@@ -36,8 +36,8 @@ export const blokiaGuide = {
       [
         ['2. Build a working faceplate', '2. 九键机怎么摆'],
         [
-          'We kept the Classic plastic body, switched the case to a dark shade and enabled T9. Drag nine keys from Buttons into three rows below the screen. Put the earpiece above it. A second speaker near the bottom still left the No mic warning in our test.',
-          '我们保留 Classic 塑料机身，换成深色并勾选 T9。从 Buttons 拖出九个按键，在屏幕下排成三行，听筒放在屏幕上方。我们在下方又放了一个扬声器，检查器仍然提示 No mic。',
+          'We kept the Classic plastic body, chose a dark shade and selected Hard shell (+$6). We left T9 unchecked despite the preference. Drag nine keys from Buttons into three rows below the screen. Put the earpiece above it. A second speaker near the bottom still left the No mic warning in our test.',
+          '我们保留 Classic 塑料机身，选用深色并勾选 Hard shell（成本增加 6）。客户偏好的 T9 在最终交付时没有勾选。从 Buttons 拖出九个按键，在屏幕下排成三行，听筒放在屏幕上方。我们在下方又放了一个扬声器，检查器仍然提示 No mic。',
         ],
       ],
       [
@@ -83,8 +83,8 @@ export const blokiaGuide = {
       [
         ['Does a clean checker guarantee 10/10?', '检查全绿就能满分吗？'],
         [
-          'Our checker showed no problems and the client still scored the phone 7/10. Check the customer preferences as well as the red rule.',
-          '这台手机检查全绿，客户仍只打了 7 分。除了红字规则，也要看顾客偏好。',
+          'Our checker showed no problems and the client still scored the phone 7/10. The dark case met the red rule, but T9 was missing. The result does not isolate how many points T9 was worth.',
+          '这台手机检查全绿，客户仍只打了 7 分。深色机身满足了红字规则，没勾 T9 仍拿到全额报酬。单次结果不能反推出 T9 对分数的影响。',
         ],
       ],
     ],
