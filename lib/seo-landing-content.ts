@@ -3648,7 +3648,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'How to Beat OvO Level 46 in the Common Browser Layout',
+            title: 'How to Beat OvO Level 46 in the Common Browser Layout', jump: { action: 'jump_level46', label: 'Level 46 · Portal route' },
             body: 'If your Level 46 starts with spikes, a spring, and portals, slide-jump over the first spikes and hit the spring. Enter the next portal, move carefully through the spike section, and use the walls as cover from the rockets.',
             bullets: [
               'At the first wall of three portals, take the bottom green portal.',
@@ -3731,7 +3731,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '常见浏览器版 OvO Level 46 怎么过',
+            title: '常见浏览器版 OvO Level 46 怎么过', jump: { action: 'jump_level46', label: '第 46 关 · 传送门路线' },
             body: '如果 Level 46 开场是尖刺、弹簧和传送门,先滑跳越过第一组尖刺并踩到弹簧。穿过传送门后慢慢处理下一段尖刺,把墙当作躲火箭的掩体。',
             bullets: [
               '第一面三个传送门的墙,走底部绿色门。',

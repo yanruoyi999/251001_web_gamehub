@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures';
 
 const guides = [
+  ['ovo-walkthrough', ['jump_level46']],
   ['google-snake-mods', ['jump_menu', 'jump_loader', 'jump_fix']],
   ['google-snake-level-editor', ['jump_preset', 'jump_save', 'jump_mobile']],
   ['big-tower-tiny-square-walkthrough', ['jump_hazards', 'jump_sequel', 'jump_ending']],
@@ -47,4 +48,36 @@ for (const [slug, actions] of guides) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     });
   }
+}
+
+for (const locale of ['en','zh']) {
+  test('OvO 46 route ' + locale, async ({page}) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto((locale === 'en' ? '/en' : '') + '/guides/ovo-walkthrough');
+    const demo = page.locator('#jump_level46 [data-portal-route]');
+    await page.evaluate(() => {
+      const target = window as typeof window & { routeEvents: string[]; clarity?: (...args: unknown[]) => void };
+      target.routeEvents = [];
+      target.clarity = (cmd, name) => {
+        if (cmd === 'event' && name === 'guide_topic_open') target.routeEvents.push(name);
+      };
+    });
+    const eventCount = () => page.evaluate(() =>
+      (window as typeof window & { routeEvents: string[] }).routeEvents.length);
+    const toggle = demo.getByRole('button').last();
+    await expect(demo).toBeVisible();
+    await toggle.click();
+    await expect(demo.locator('circle')).toHaveCSS('animation-name','none');
+    await demo.getByRole('button').nth(1).click();
+    await expect(demo.locator('button[aria-pressed=true]')).toContainText('2.');
+    await toggle.click();
+    await expect(toggle).toHaveText(locale === 'en' ? 'Replay route' : '再看一次', {timeout:11000});
+    await expect(demo.locator('button[aria-pressed=true]')).toContainText('3.');
+    expect(await eventCount()).toBe(4); // play, manual step, play, finish
+    await toggle.click();
+    await toggle.click();
+    expect(await eventCount()).toBe(5); // replay, then stop without finishing
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  });
 }

@@ -6,6 +6,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
   ['best-browser-games-5-minute-break', new Set(['play_country_shape'])],
   ['brainrot-games', new Set(['play_brainrot_reflex'])],
   ['quick-play-guide', new Set(['open_gaming_era_quiz'])],
+  ['ovo-walkthrough', new Set(['jump_level46', 'route_play', 'route_finish', 'route_step'])],
   ['google-snake-mods', new Set([...SNAKE_ACTIONS, 'jump_menu', 'jump_loader', 'jump_fix'])],
   ['google-snake-level-editor', new Set([...SNAKE_ACTIONS, 'jump_preset', 'jump_save', 'jump_mobile'])],
   ['monster-survivors', PUBLISHER_PLAY_ACTIONS],

@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .marker {
+    animation: enterGate 1.9s ease-in-out both;
+  }
+}
+@keyframes enterGate {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  82%,
+  100% {
+    transform: translateX(68px);
+  }
+}
