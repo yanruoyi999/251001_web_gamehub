@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { GamePlayerFacade } from '@/components/game/game-player-facade';
 import { GuideIntentLink } from '@/components/seo/guide-intent-link';
 import { cn } from '@/lib/utils/cn';
+import { PortalRoute } from '@/components/seo/portal-route';
 import { TowerWallHint } from '@/components/seo/tower-wall-hint';
 import { WallJumpDiagram } from '@/components/seo/wall-jump-diagram';
 import { GuideQuickPicks } from '@/components/seo/guide-quick-picks';
@@ -716,6 +717,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <p className="mt-2 text-sm leading-6 text-foreground/90 sm:text-base">
               {section.body}
             </p>
+            {section.jump?.action === 'jump_level46' && <PortalRoute locale={locale} />}
             {section.bullets ? (
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
                 {section.bullets.map((item, bulletIndex) => (

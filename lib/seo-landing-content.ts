@@ -3648,12 +3648,12 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'How to Beat OvO Level 46 in the Common Browser Layout',
-            body: 'If your Level 46 starts with spikes, a spring, and portals, slide-jump over the first spikes and hit the spring. Enter the next portal, move carefully through the spike section, and use the walls as cover from the rockets.',
+            title: 'How to Beat OvO Level 46 in the Common Browser Layout', jump: { action: 'jump_level46', label: 'Level 46 · Portal route' },
+            body: 'Look for “46” and “Recursion” in the starting room. Count each wall of portals from the start, even when the next room looks familiar. Read top and bottom as they appear on your screen.',
             bullets: [
-              'At the first wall of three portals, take the bottom green portal.',
-              'At the next three-portal wall, take the middle red portal.',
-              'In the final room, use the blue portal and the right-side wall to arrive just above the flag.',
+              'Jump the spikes and time your approach between shots. Take the middle green portal twice. The first two walls have the same exit.',
+              'On the third wall, stay low for the bottom green portal. In the next room, jump for the top green portal. Watch for the upside-down 46.',
+              'Take the top blue portal. In the small room with the cannon, head right through the only blue portal to reach the flag.',
             ],
           },
           {
@@ -3685,7 +3685,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         faqs: [
           { question: 'How many levels does OvO have?', answer: 'Dedra Games says the official mobile release has more than 50 levels. Browser and community versions can use a different total or order, so check the level selector in the build you are playing.' },
-          { question: 'How do you beat Level 46 in OvO?', answer: 'For the common portal layout: slide-jump to the spring, use walls as rocket cover, choose the bottom green portal at the first three-portal wall, the middle red portal at the second, then use the blue portal and right wall to reach the flag. If your obstacles differ, your version has a different level order.' },
+          { question: 'How do you beat Level 46 in OvO?', answer: 'In the Recursion layout, take green in the middle twice, then bottom green and top green. Take top blue, then the single blue portal on the right in the small cannon room. If the doors differ, check your level name before using this route.' },
           { question: 'How do you jump higher in OvO?', answer: 'Use a dive-jump: press down to dive while running, then jump the moment you land. This carries your speed and gives you far more height and distance than a standing jump.' },
           { question: 'Why does an OvO walkthrough not match my level?', answer: 'Different browser hosts and game versions can renumber or add levels. Match the obstacles and section name, not only the number, before following a route.' },
           { question: 'Can I play OvO on mobile?', answer: 'Yes. Dedra Games publishes a mobile version, and some browser builds provide touch controls. Precise movement may still feel easier with a keyboard.' },
@@ -3731,12 +3731,12 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '常见浏览器版 OvO Level 46 怎么过',
-            body: '如果 Level 46 开场是尖刺、弹簧和传送门,先滑跳越过第一组尖刺并踩到弹簧。穿过传送门后慢慢处理下一段尖刺,把墙当作躲火箭的掩体。',
+            title: '常见浏览器版 OvO Level 46 怎么过', jump: { action: 'jump_level46', label: '第 46 关 · 传送门路线' },
+            body: '先看出生点是否写着「46」和「Recursion」。从起点开始数，每次经过一面传送门墙都算一步，即使房间看起来相同。上下方向以当前屏幕为准。',
             bullets: [
-              '第一面三个传送门的墙,走底部绿色门。',
-              '第二面三个传送门的墙,走中间红色门。',
-              '最后房间走蓝色门,借右侧墙到达旗帜上方。',
+              '跳过尖刺，趁炮弹的间隙靠近右墙。前两面墙都选中间的绿色门，连续走两次。',
+              '第三面墙贴着下方走底部绿门。下一个房间跳进顶部绿门，接着会看到倒过来的 46。',
+              '进入顶部蓝门后会来到有炮台的小房间。向右进入唯一的蓝门，到达旗帜。',
             ],
           },
           {
@@ -3756,7 +3756,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         faqs: [
           { question: 'OvO 有多少关?', answer: 'Dedra Games 表示官方移动版有超过 50 关。浏览器版和社区版可能使用不同总数或顺序,请以当前版本选关界面为准。' },
-          { question: 'OvO Level 46 怎么过?', answer: '常见传送门布局的路线是:滑跳到弹簧,用墙躲火箭,第一面三门墙走底部绿色门,第二面走中间红色门,最后走蓝色门并借右墙到旗帜。如果障碍不同,说明你的版本关卡顺序不同。' },
+          { question: 'OvO Level 46 怎么过?', answer: 'Recursion 布局先连续两次走中间绿门，再走底部绿门、顶部绿门。接着进顶部蓝门，最后走炮台小房间右侧唯一的蓝门。如果门的位置不同，先核对关卡名称。' },
           { question: 'OvO 怎么跳得更高?', answer: '用俯冲跳:奔跑时按下俯冲,落地瞬间立刻跳。这样能带着速度,获得比站立跳高得多、远得多的跳跃。' },
           { question: '为什么 OvO 攻略和我的关卡对不上?', answer: '不同承载站点和游戏版本可能重排或新增关卡。先匹配障碍和章节名,不要只按数字套路线。' },
           { question: 'OvO 能在手机上玩吗?', answer: '可以。Dedra Games 发布了移动版,部分浏览器版本也有触屏操作;精准动作在键盘上通常更容易。' },

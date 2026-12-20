@@ -153,3 +153,12 @@ it.each([
     }, { waitForInitialization: true });
   }
 });
+
+it('bounds OvO route signals and keeps demo completion separate from game completion', () => {
+  for (const action of ['jump_level46', 'route_play', 'route_step', 'route_finish']) {
+    expect(getGuideIntentProperties('ovo-walkthrough', action, 'en')).toEqual({
+      guide_slug: 'ovo-walkthrough', action, locale: 'en', schema_version: 2,
+    });
+  }
+  expect(getGuideIntentProperties('ovo-walkthrough', 'level_complete', 'en')).toBeNull();
+});
