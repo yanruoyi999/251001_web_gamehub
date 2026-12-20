@@ -1,6 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .marker {
-    animation: enterGate 1.9s ease-in-out both;
+    animation: enterGate 1.35s ease-in-out both;
   }
 }
 @keyframes enterGate {

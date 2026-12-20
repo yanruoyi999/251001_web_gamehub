@@ -5,10 +5,15 @@ import { trackInteraction } from '@/lib/analytics/events';
 import { getGuideIntentProperties } from '@/lib/guide-intent';
 import styles from './portal-route.module.css';
 
+const green = '#58e8ac';
+const blue = '#7ecaff';
 const gates = [
-  ['#58e8ac', 103, 'Bottom green', '底部绿门'],
-  ['#ff8985', 69, 'Middle red', '中间红门'],
-  ['#7ecaff', 69, 'Blue → right wall', '蓝门 → 右墙'],
+  [green, 69, 'Middle green', '中间绿门'],
+  [green, 69, 'Middle green', '中间绿门'],
+  [green, 103, 'Bottom green', '底部绿门'],
+  [green, 35, 'Top green', '顶部绿门'],
+  [blue, 35, 'Top blue', '顶部蓝门'],
+  [blue, 69, 'Only blue', '唯一蓝门'],
 ] as const;
 
 export function PortalRoute({ locale }: { locale: string }) {
@@ -36,7 +41,7 @@ export function PortalRoute({ locale }: { locale: string }) {
         setDone(true);
         record('route_finish');
       }
-    }, 2200);
+    }, 1500);
     return () => window.clearTimeout(timer);
   }, [running, step, record]);
 
@@ -53,76 +58,11 @@ export function PortalRoute({ locale }: { locale: string }) {
           {zh ? '路线示意' : 'Route diagram'}
         </span>
       </figcaption>
-      <svg viewBox="0 0 360 144" aria-hidden="true" className="w-full">
-        {gates.map(([color, y], i) => (
-          <g key={color} transform={`translate(${120 * i},0)`}>
-            <rect
-              x="3"
-              y="10"
-              width="114"
-              height="125"
-              rx="12"
-              fill="#192f49"
-              stroke={step === i ? color : '#334b62'}
-            />
-            {[35, 69, 103].map(h =>
-              i === 2 && h !== y ? null : (
-                <g key={h}>
-                  <rect
-                    x="78"
-                    y={h - 13}
-                    width="18"
-                    height="26"
-                    rx="8"
-                    fill="#09182b"
-                    stroke={h === y ? color : '#61758c'}
-                    strokeWidth="3"
-                  />
-                  {h === y && (
-                    <rect
-                      x="84"
-                      y={h - 7}
-                      width="6"
-                      height="14"
-                      rx="3"
-                      fill={color}
-                    />
-                  )}
-                </g>
-              )
-            )}
-            {i === 2 && (
-              <path
-                d="M107 25V117"
-                stroke="#a5bbce"
-                strokeWidth="4"
-                strokeDasharray="8 2"
-              />
-            )}
-            <path
-              d={`M19 ${y} H69 m-9 -7 9 7 -9 7`}
-              fill="none"
-              stroke={color}
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            {running && step === i && (
-              <circle
-                cx="19"
-                cy={y}
-                r="5"
-                fill="white"
-                className={styles.marker}
-              />
-            )}
-          </g>
-        ))}
-      </svg>
       <div className="grid grid-cols-3 gap-1">
-        {gates.map(([color, , en, cn], i) => (
+        {gates.map(([color, y, en, cn], i) => (
           <button
             type="button"
-            key={color}
+            key={en + i}
             aria-pressed={step === i}
             className="min-h-12 rounded-lg text-sm font-bold focus-visible:ring-2"
             style={{
@@ -136,7 +76,66 @@ export function PortalRoute({ locale }: { locale: string }) {
               record('route_step');
             }}
           >
-            {i + 1}. {zh ? cn : en}
+            <svg
+              viewBox="0 0 120 144"
+              aria-hidden="true"
+              className="mx-auto w-full max-w-28"
+            >
+              <rect
+                x="3"
+                y="10"
+                width="114"
+                height="125"
+                rx="12"
+                fill="#192f49"
+                stroke={step === i ? color : '#334b62'}
+              />
+              {[35, 69, 103].map(h =>
+                i === gates.length - 1 && h !== y ? null : (
+                  <g key={h}>
+                    <rect
+                      x="78"
+                      y={h - 13}
+                      width="18"
+                      height="26"
+                      rx="8"
+                      fill="#09182b"
+                      stroke={h === y ? color : '#61758c'}
+                      strokeWidth="3"
+                    />
+                    {h === y && (
+                      <rect
+                        x="84"
+                        y={h - 7}
+                        width="6"
+                        height="14"
+                        rx="3"
+                        fill={color}
+                      />
+                    )}
+                  </g>
+                )
+              )}
+              <path
+                d={`M19 ${y} H69 m-9 -7 9 7 -9 7`}
+                fill="none"
+                stroke={color}
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              {running && step === i && (
+                <circle
+                  cx="19"
+                  cy={y}
+                  r="5"
+                  fill="white"
+                  className={styles.marker}
+                />
+              )}
+            </svg>
+            <span className="block py-2">
+              {i + 1}. {zh ? cn : en}
+            </span>
           </button>
         ))}
       </div>

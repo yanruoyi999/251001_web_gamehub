@@ -67,13 +67,17 @@ for (const locale of ['en','zh']) {
       (window as typeof window & { routeEvents: string[] }).routeEvents.length);
     const toggle = demo.getByRole('button').last();
     await expect(demo).toBeVisible();
+    await expect(demo.locator('button span')).toHaveText(locale === 'en'
+      ? ['1. Middle green','2. Middle green','3. Bottom green','4. Top green','5. Top blue','6. Only blue']
+      : ['1. 中间绿门','2. 中间绿门','3. 底部绿门','4. 顶部绿门','5. 顶部蓝门','6. 唯一蓝门']);
+    await expect(page.locator('#jump_level46')).toContainText('Recursion');
     await toggle.click();
     await expect(demo.locator('circle')).toHaveCSS('animation-name','none');
     await demo.getByRole('button').nth(1).click();
     await expect(demo.locator('button[aria-pressed=true]')).toContainText('2.');
     await toggle.click();
-    await expect(toggle).toHaveText(locale === 'en' ? 'Replay route' : '再看一次', {timeout:11000});
-    await expect(demo.locator('button[aria-pressed=true]')).toContainText('3.');
+    await expect(toggle).toHaveText(locale === 'en' ? 'Replay route' : '再看一次', {timeout:16000});
+    await expect(demo.locator('button[aria-pressed=true]')).toContainText('6.');
     expect(await eventCount()).toBe(4); // play, manual step, play, finish
     await toggle.click();
     await toggle.click();
