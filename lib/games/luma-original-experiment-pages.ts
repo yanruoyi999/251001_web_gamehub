@@ -23,6 +23,7 @@ const wordLadderPage = {
   qualityScore: 83,
 } as const;
 
+const mixPage = {slug:'color-mixing-game',path:'/games/color-mixing-game',keyword:'color mixing game',pageType:'game',indexable:true,qualityScore:82} as const;
 const colorPage = {slug: 'color-matching-game', path: '/games/color-matching-game', keyword: 'color matching game', pageType: 'game', indexable: true, qualityScore: 82} as const;
 
 const countryShapePage = {
@@ -74,6 +75,7 @@ export const ORIGINAL_EXPERIMENT_PAGE_SUMMARIES = [
   wordLadderPage,
   countryShapePage,
   colorPage,
+  mixPage,
   arrowPage,
 ] as const;
 
@@ -1062,6 +1064,35 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       },
     },
   },
+  'color-mixing-game':{
+    ...mixPage,locales:{
+    en:{
+      metaTitle:'Color Mixing Game – Solve Three Paint Recipes | Luma',
+      metaDescription:'Mix four digital colors to match a visible swatch in three, four and five drops. Undo a drop, check RGB differences and share a spoiler-free challenge.',
+      keywords:['color mixing game','mix colors online','paint puzzle'],
+      eyebrow:'The drop studio',title:'Color Mixing Game',
+      intro:'Match the swatch in exactly the drops shown. The target stays in sight, and you can take as long as you like.',
+      originalNote:'These are digital color averages. Real pigments can behave differently. All three puzzles have an exact solution.',
+      sections:[
+        {title:'Read the three numbers',body:'The numbers under each swatch are red, green and blue, in that order. A positive gap means that channel needs to rise. Look for a drop stronger in that channel than your current mix.'},
+        {title:'Work backwards',body:'For example, a two-drop target with red 150 needs a total of 300. If the first drop has red 210, the next needs red 90. Check the green and blue channels too. The studio rounds each average to the nearest whole number.'},
+        {title:'Rescue a near miss',body:'Undo removes only the most recent drop. If the mix is too dark, try replacing it with Cream. To change an earlier drop, undo until you reach it. Restart keeps your place in the set.'}],
+      faqTitle:'Playing with friends',faqs:[
+      {question:'Does the order matter?',answer:'No. Only the count of each color matters. Try repeating a color instead of using every bottle.'},
+      {question:'What gets copied?',answer:'After the last recipe, copy a challenge with the public link. Everyone plays the same three recipes. Your choices stay off the clipboard.'}],
+      relatedTitle:'Try a memory challenge',related:[{href:'/games/color-matching-game',title:'Color Matching Game',description:'See a color for three seconds and reconstruct it with sliders.'}],home:'Home',games:'Games',backToGames:'Browse games'},
+    zh:{
+      metaTitle:'颜色混合游戏｜三关滴色配方挑战 | Luma',metaDescription:'用四种数字颜料配出目标色，三关依次限定三滴、四滴和五滴。参考 RGB 差值调整配方，可撤销、重试和分享同题挑战。',
+      keywords:['颜色混合游戏','调色游戏','滴色配方'],eyebrow:'滴色工作室',title:'颜色混合游戏',
+      intro:'看着目标色，用指定滴数调出相同的颜色。不限时间，三关依次增加一滴。',
+      originalNote:'游戏使用数字颜色的平均值，与实体颜料混合的效果有差别。每一关都能精确调出目标色。',
+      sections:[{title:'读懂色块下面的数字',body:'三个数字依次表示红、绿、蓝。如果绿色差值为正，下一滴就选绿色分量高于当前平均值的颜色。'},
+      {title:'倒推还缺什么',body:'假设两滴的目标红色值为 150，总和就要接近 300。第一滴的红色值若为 210，第二滴就试试 90。绿色和蓝色也要核对。每个通道取平均后四舍五入。'},
+      {title:'还差一点怎么办',body:'撤销只移除最后一滴。颜色太暗，可以撤销后换成奶白。要替换更早的一滴，就连续撤销。重调本关会保留之前的通关进度。'}],
+      faqTitle:'好友挑战',faqs:[{question:'顺序有影响吗？',answer:'结果只看每种颜色用了几滴。可以重复滴同一种颜色，不必用完四种。'},{question:'分享会泄露答案吗？',answer:'三关完成后可以复制挑战语和公开网址。朋友会玩到相同的三关，剪贴板里没有配方。'}],
+      relatedTitle:'再试试记忆挑战',related:[{href:'/games/color-matching-game',title:'颜色匹配游戏',description:'看三秒色卡，用滑杆凭记忆复原。'}],home:'首页',games:'游戏',backToGames:'浏览游戏'}
+    }
+  },
   'color-matching-game': {
     ...colorPage,
     locales: {
@@ -1079,7 +1110,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         faqTitle:'Playing together',faqs:[
           {question:'Can I take longer to mix?',answer:'Yes. Only the three-second preview is timed. You can use the arrow keys for single steps.'},
           {question:'What does a friend see?',answer:'Copy sends nothing automatically. Paste the date, score and link to a friend. Start on the same UTC day to get the same colors. A replay repeats that day’s palette.'}],
-        relatedTitle:'More memory and logic games',related:[{href:'/games/country-shape-quiz',title:'Country Shape Quiz',description:'Recognize a place by its silhouette.'},{href:'/games/word-ladder',title:'Word Ladder',description:'Reach the target one letter at a time.'}],
+        relatedTitle:'More memory and logic games',related:[{href:'/games/color-mixing-game',title:'Color Mixing Game',description:'Keep the target visible and solve exact drop recipes.'},{href:'/games/country-shape-quiz',title:'Country Shape Quiz',description:'Recognize a place by its silhouette.'},{href:'/games/word-ladder',title:'Word Ladder',description:'Reach the target one letter at a time.'}],
         home:'Home',games:'Games',backToGames:'Browse games',
       },
       zh:{
@@ -1087,7 +1118,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
         eyebrow:'每日视觉挑战',title:'颜色匹配游戏',intro:'看一眼色块，凭记忆调回原色。五轮后看看你最容易把哪种颜色调偏。',originalNote:'Luma 每天按 UTC 日期生成五种颜色。分数衡量滑杆偏差，不能用来判断视力或辨色能力。',
         sections:[{title:'先想颜色，再调深浅',body:'把色相想成圆盘。红色在 0°，绿色在 120°，蓝色在 240°。想还原青色，可以从绿和蓝的中点开始，再调整饱和度和亮度。'},{title:'怎样看懂偏差',body:'你调到 350°，目标为 10°，最近的方向是再加 20°。饱和度 −8 表示往左调八格，亮度为正说明你调得偏暗。'},{title:'五轮怎样计分',body:'每轮起点 100 分。将色相的最短角度差除以 3.6 再乘以目标饱和度（60% 即乘 0.6）、饱和度差除以 5、亮度差乘以 0.6。三项取绝对值相加后向上取整，扣到零分为止。'}],
         faqTitle:'挑战说明',faqs:[{question:'调色有时间限制吗？',answer:'只有看色时限三秒。调色时可以慢慢试，也能用方向键逐格调整。'},{question:'好友会看到答案吗？',answer:'复制内容只有日期、总分与链接，需要自己粘贴发送。同一个 UTC 日期开局的色卡相同，北京时间每天早上八点更新。'}],
-        relatedTitle:'更多小游戏',related:[{href:'/games/country-shape-quiz',title:'看轮廓猜国家',description:'根据地图轮廓辨认国家。'},{href:'/games/word-ladder',title:'单词阶梯',description:'每步只换一个字母。'}],home:'首页',games:'游戏',backToGames:'浏览游戏',
+        relatedTitle:'更多小游戏',related:[{href:'/games/color-mixing-game',title:'滴色配方挑战',description:'对照目标，用有限的滴数调出一样的颜色。'},{href:'/games/country-shape-quiz',title:'看轮廓猜国家',description:'根据地图轮廓辨认国家。'},{href:'/games/word-ladder',title:'单词阶梯',description:'每步只换一个字母。'}],home:'首页',games:'游戏',backToGames:'浏览游戏',
       },
     },
   },
