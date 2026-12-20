@@ -1,3 +1,4 @@
+import {mosaicCopy} from './mosaic-copy';
 import type { Metadata } from 'next';
 
 import { getLocalizedPath, type Locale } from '@/i18n/config';
@@ -23,6 +24,7 @@ const wordLadderPage = {
   qualityScore: 83,
 } as const;
 
+const splitPage={slug:'split-mosaic',path:'/games/split-mosaic',keyword:'cut and flip puzzle',pageType:'game',indexable:true,qualityScore:82} as const;
 const mixPage = {slug:'color-mixing-game',path:'/games/color-mixing-game',keyword:'color mixing game',pageType:'game',indexable:true,qualityScore:82} as const;
 const colorPage = {slug: 'color-matching-game', path: '/games/color-matching-game', keyword: 'color matching game', pageType: 'game', indexable: true, qualityScore: 82} as const;
 
@@ -75,6 +77,7 @@ export const ORIGINAL_EXPERIMENT_PAGE_SUMMARIES = [
   wordLadderPage,
   countryShapePage,
   colorPage,
+  splitPage,
   mixPage,
   arrowPage,
 ] as const;
@@ -1064,6 +1067,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       },
     },
   },
+  'split-mosaic':{...splitPage,locales:{en:mosaicCopy(true),zh:mosaicCopy(false)}},
   'color-mixing-game':{
     ...mixPage,locales:{
     en:{
@@ -1080,7 +1084,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       faqTitle:'Playing with friends',faqs:[
       {question:'Does the order matter?',answer:'No. Only the count of each color matters. Try repeating a color instead of using every bottle.'},
       {question:'What gets copied?',answer:'After the last recipe, copy a challenge with the public link. Everyone plays the same three recipes. Your choices stay off the clipboard.'}],
-      relatedTitle:'Try a memory challenge',related:[{href:'/games/color-matching-game',title:'Color Matching Game',description:'See a color for three seconds and reconstruct it with sliders.'}],home:'Home',games:'Games',backToGames:'Browse games'},
+      relatedTitle:'Try another puzzle',related:[{href:'/games/split-mosaic',title:'Split Mosaic',description:'Cut and turn patterned tiles.'},{href:'/games/color-matching-game',title:'Color Matching Game',description:'See a color for three seconds and reconstruct it with sliders.'}],home:'Home',games:'Games',backToGames:'Browse games'},
     zh:{
       metaTitle:'颜色混合游戏｜三关滴色配方挑战 | Luma',metaDescription:'用四种数字颜料配出目标色，三关依次限定三滴、四滴和五滴。参考 RGB 差值调整配方，可撤销、重试和分享同题挑战。',
       keywords:['颜色混合游戏','调色游戏','滴色配方'],eyebrow:'滴色工作室',title:'颜色混合游戏',
@@ -1090,7 +1094,7 @@ const pageDefinitions: Record<OriginalExperimentSlug, OriginalExperimentPageDefi
       {title:'倒推还缺什么',body:'假设两滴的目标红色值为 150，总和就要接近 300。第一滴的红色值若为 210，第二滴就试试 90。绿色和蓝色也要核对。每个通道取平均后四舍五入。'},
       {title:'还差一点怎么办',body:'撤销只移除最后一滴。颜色太暗，可以撤销后换成奶白。要替换更早的一滴，就连续撤销。重调本关会保留之前的通关进度。'}],
       faqTitle:'好友挑战',faqs:[{question:'顺序有影响吗？',answer:'结果只看每种颜色用了几滴。可以重复滴同一种颜色，不必用完四种。'},{question:'分享会泄露答案吗？',answer:'三关完成后可以复制挑战语和公开网址。朋友会玩到相同的三关，剪贴板里没有配方。'}],
-      relatedTitle:'再试试记忆挑战',related:[{href:'/games/color-matching-game',title:'颜色匹配游戏',description:'看三秒色卡，用滑杆凭记忆复原。'}],home:'首页',games:'游戏',backToGames:'浏览游戏'}
+      relatedTitle:'更多拼图挑战',related:[{href:'/games/split-mosaic',title:'切片拼图',description:'切开并旋转地砖。'},{href:'/games/color-matching-game',title:'颜色匹配游戏',description:'看三秒色卡，用滑杆凭记忆复原。'}],home:'首页',games:'游戏',backToGames:'浏览游戏'}
     }
   },
   'color-matching-game': {

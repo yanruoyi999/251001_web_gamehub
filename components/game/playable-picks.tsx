@@ -6,6 +6,7 @@ const games = [
   ['daily-solitaire', 'Daily Solitaire', '每日纸牌接龙', 'klondike solitaire 经典纸牌'],
   ['word-ladder', 'Word Ladder', '单词阶梯', '英语 变词'],
   ['country-shape-quiz', 'Country Shape Quiz', '国家轮廓测验', 'geography 地理'],
+  ['split-mosaic','Split Mosaic','切片拼图','cut flip tile puzzle 切块 拼图'],
   ['color-mixing-game', 'Color Mixing Game', '颜色混合游戏', 'paint drops 滴色 调色'],
   ['color-matching-game', 'Color Matching Game', '颜色匹配游戏', 'hue memory 调色'],
   ['arrow-puzzle', 'Arrow Puzzle', '箭头谜题', 'arrows logic 逻辑'],

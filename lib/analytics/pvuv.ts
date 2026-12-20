@@ -16,6 +16,7 @@ const publicPages = new Set([
   '/games/connect-the-dots',
   '/games/country-shape-quiz',
   '/games/color-matching-game',
+  '/games/split-mosaic',
   '/games/color-mixing-game',
   '/games/daily-solitaire',
   '/games/draw-a-perfect-circle',

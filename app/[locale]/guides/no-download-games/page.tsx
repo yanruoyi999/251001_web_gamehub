@@ -80,6 +80,7 @@ export default async function NoDownloadGamesPage({ params }: { params: Promise<
             : 'Short breaks, commutes, and waiting time do not fit complicated install flows. Browser games let players quickly test controls, layout, and whether a title deserves more time.'}
         </p>
       </section>
+      <Link className="mt-6 inline-block underline" href={getLocalizedPath(locale,'/guides/blokia-designer-freelance')}>{isZh?'Blokia Designer 首单攻略':'Blokia Designer first commission guide'}</Link>
       <footer className="mt-10 flex flex-wrap gap-3">
         <Link href={getLocalizedPath(locale, '/games')} className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90">
           {isZh ? '浏览全部游戏' : 'Browse all games'}
