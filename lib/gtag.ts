@@ -64,5 +64,5 @@ export const trackEvent = (
 };
 
 function hasAnalyticsPermission() {
-  try { return window.localStorage.getItem('luma-ga4-v1') === 'yes'; } catch { return false; }
+  try { return window.localStorage.getItem('luma-ga4-v1') !== 'no'; } catch { return false; }
 }

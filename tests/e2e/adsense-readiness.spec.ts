@@ -25,16 +25,17 @@ for (const prefix of ['', '/en']) {
     }
   });
 }
-test('analytics choices are separate and persist', async ({page}) => {
+test('analytics choices default on, opt out separately, and persist', async ({page}) => {
   await page.goto('/en/privacy');
   const ga = page.getByRole('switch', {name:/Google Analytics/});
   const clarity = page.getByRole('switch', {name:/Microsoft Clarity/});
-  await expect(ga).toHaveAttribute('aria-checked','false');
-  await ga.click();
   await expect(ga).toHaveAttribute('aria-checked','true');
+  await expect(clarity).toHaveAttribute('aria-checked','true');
+  await ga.click();
+  await expect(ga).toHaveAttribute('aria-checked','false');
   await page.reload();
-  await expect(ga).toHaveAttribute('aria-checked','true');
-  await expect(clarity).toHaveAttribute('aria-checked','false');
-  await ga.click();
   await expect(ga).toHaveAttribute('aria-checked','false');
+  await expect(clarity).toHaveAttribute('aria-checked','true');
+  await ga.click();
+  await expect(ga).toHaveAttribute('aria-checked','true');
 });

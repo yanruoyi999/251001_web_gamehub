@@ -38,7 +38,7 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
       <div className="prose prose-indigo max-w-none">
         <p className="text-sm text-gray-500">
-          {isZh ? '最后更新：2026年12月16日' : 'Last updated: December 16, 2026'}
+          {isZh ? '最后更新：2026年12月20日' : 'Last updated: December 20, 2026'}
         </p>
 
         <AnalyticsChoice isZh={isZh} />
