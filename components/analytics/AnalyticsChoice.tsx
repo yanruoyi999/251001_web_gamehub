@@ -6,7 +6,7 @@ type Service = 'ga4' | 'clarity';
 const keys = { ga4: 'luma-ga4-v1', clarity: 'luma-clarity-v1' };
 
 function allowed(service: Service) {
-  try { return localStorage.getItem(keys[service]) === 'yes'; } catch { return false; }
+  try { return localStorage.getItem(keys[service]) !== 'no'; } catch { return false; }
 }
 
 function subscribe(notify: () => void) {
@@ -80,7 +80,7 @@ export function AnalyticsChoice({isZh}: {isZh: boolean}) {
   return (
     <section className="my-6 rounded-xl border p-4" id="analytics-settings">
       <h2 className="text-xl font-semibold">{isZh ? '可选的访问分析' : 'Optional visitor analytics'}</h2>
-      <p className="my-3">{isZh ? '以下两项默认关闭，开启后相应服务才会加载并可能使用 Cookie。选择保存在本浏览器。关闭会刷新本页，其他已打开的页面请刷新。无需开启就能玩游戏。下方的 PVUV 浏览量开关单独管理。' : 'Both services are off until you opt in. Each may use cookies when enabled. Your choice stays in this browser. Turning a service off reloads this page. Refresh other open tabs too. Games work either way. PVUV page counts have a separate setting below.'}</p>
+      <p className="my-3">{isZh ? '以下两项默认开启，可随时点击下方开关一键关闭。选择保存在本浏览器；关闭后会刷新本页，其他已打开的页面请刷新。下方的 PVUV 浏览量开关单独管理。' : 'Both services are on by default and can be turned off here with one click. Your choice stays in this browser. Turning a service off reloads this page; refresh other open tabs too. PVUV page counts have a separate setting below.'}</p>
       <Choice service="ga4" label={isZh ? 'Google Analytics · 页面访问与玩法互动' : 'Google Analytics · visits and gameplay events'} isZh={isZh} />
       <Choice service="clarity" label={isZh ? 'Microsoft Clarity · 热图和会话回放' : 'Microsoft Clarity · heatmaps and session replay'} isZh={isZh} />
     </section>

@@ -6,11 +6,11 @@ afterEach(() => {
   vi.resetModules();
 });
 
-it('queues only opted-in events and flushes each activation once after GA initialization', async () => {
+it('queues allowed events by default, flushes once after GA initialization, and respects opt-out', async () => {
   vi.stubEnv('NEXT_PUBLIC_GA_ID', 'G-CODEXTEST');
   vi.stubEnv('NODE_ENV', 'production');
   const browser = Object.assign(new EventTarget(), {
-    localStorage: { getItem: vi.fn().mockReturnValueOnce(null).mockReturnValueOnce(null).mockReturnValue('yes') },
+    localStorage: { getItem: vi.fn().mockReturnValueOnce('no').mockReturnValueOnce('no').mockReturnValue(null) },
     location: { hostname: 'www.lumagamehub.com' },
     gtag: undefined as ReturnType<typeof vi.fn> | undefined,
   });

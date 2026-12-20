@@ -13,7 +13,7 @@ describe('pageview', () => {
     const gtag = vi.fn();
     vi.stubGlobal('window', {
       gtag,
-      localStorage: { getItem: vi.fn().mockReturnValueOnce(null).mockReturnValue('yes') },
+      localStorage: { getItem: vi.fn().mockReturnValueOnce('no').mockReturnValue(null) },
       location: {
         hostname: 'www.lumagamehub.com',
         href: 'https://www.lumagamehub.com/en/games?tag=arcade',
