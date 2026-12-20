@@ -1,5 +1,6 @@
 "use client";
 
+import { DAILY_RECOMMENDATION_POOL } from '@/lib/retention/daily-recommendation';
 import { matchingGames } from './playable-picks';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -47,6 +48,9 @@ export function SearchInput({
   const router = useRouter();
   const t = useTranslations('nav');
 
+  // Keep the controlled input read-only until hydration can handle keystrokes.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => { setInteractive(true); }, []);
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<SuggestionItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -65,14 +69,22 @@ export function SearchInput({
       return;
     }
 
-    setLoading(true);
     setOpen(true);
 
     const controller = new AbortController();
     abortRef.current?.abort();
     abortRef.current = controller;
 
-    const local = matchingGames(trimmedQuery).slice(0, 5).map(([slug, titleEn, title]) => ({ id: slug, slug, titleEn, title }));
+    const local: SuggestionItem[] = matchingGames(trimmedQuery).slice(0, 5).map(([slug, titleEn, title]) => ({ id: slug, slug, titleEn, title }));
+    const exact = DAILY_RECOMMENDATION_POOL.find(({ title }) =>
+      [title.en, title.zh].some(name => name.toLowerCase() === trimmedQuery.toLowerCase())
+    );
+    if (exact && !local.some(item => item.slug === exact.slug)) {
+      local.unshift({ id: exact.gameId || exact.slug, slug: exact.slug, title: exact.title.zh, titleEn: exact.title.en });
+      local.splice(5);
+    }
+    setSuggestions(local);
+    setLoading(local.length === 0);
     const timer = setTimeout(async () => {
       try {
         const response = await fetch(`/api/search?query=${encodeURIComponent(trimmedQuery)}&limit=5`, {
@@ -198,6 +210,7 @@ export function SearchInput({
       <form onSubmit={handleSubmit}>
         <input
           type="search"
+          readOnly={!interactive}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => {
