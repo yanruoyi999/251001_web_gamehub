@@ -36,6 +36,7 @@ const GAME_COVER_SLUGS = new Set([
   'city-bike-stunt',
   'connect-the-dots',
   'country-shape-quiz',
+  'split-mosaic',
   'color-mixing-game',
   'color-matching-game',
   'cover-orange',

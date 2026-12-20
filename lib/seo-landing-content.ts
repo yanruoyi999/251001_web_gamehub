@@ -1,3 +1,4 @@
+import {blokiaGuide} from './guides/blokia';
 import { moonGuide } from './guides/moon';
 import type { Locale } from '@/i18n/config';
 import { townfallAuxGuide } from '@/lib/guides/townfall-aux';
@@ -141,6 +142,7 @@ const seoContentUpdatedAt = '2026-07-20T00:00:00.000Z';
 const SEO_LANDING_PAGES: SeoLandingPage[] = [
   OKISHIMA_1336_GUIDE,
   THROWING_DISC_GUIDE,
+  blokiaGuide,
   krillionGuide,
   moonGuide,
   townfallAuxGuide,
