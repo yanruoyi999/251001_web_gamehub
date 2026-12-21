@@ -27,4 +27,16 @@ describe('sitemap freshness', () => {
     expect(guide?.updatedAt).toBe('2026-07-21T00:00:00.000Z');
     expect(sitemapEntry?.lastModified).toEqual(new Date(guide!.updatedAt));
   });
+
+  it('publishes the December 2026 timestamp for Spend Bill Gates Money', async () => {
+    const entries = await sitemap();
+    const spendEntry = entries.find(
+      (entry) =>
+        entry.url === buildAbsoluteUrl('/en/games/spend-bill-gates-money'),
+    );
+
+    expect(spendEntry?.lastModified).toEqual(
+      new Date('2026-12-21T00:00:00.000Z'),
+    );
+  });
 });

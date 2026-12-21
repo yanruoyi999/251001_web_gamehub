@@ -19,11 +19,11 @@ const pageCopy = {
   zh: {
     metaTitle: '花光比尔·盖茨的钱 - 亿万富翁模拟器',
     metaDescription:
-      '在线体验花光比尔·盖茨的钱游戏：用加减控制规划固定的1000亿美元，购买私人飞机、球队、学校和太空计划，并生成亿万富翁身份。',
+      '免费在线玩花光比尔·盖茨的钱，免下载免登录：畅花1000亿美元买私人飞机、游艇、NBA球队与太空计划，还能挑战三选一预算对决并下载消费成绩单。',
     pageTitle: '花光比尔·盖茨的钱',
     aboutTitle: '关于这个亿万富翁消费模拟器',
     about:
-      '《花光比尔·盖茨的钱》是一款完全在浏览器中运行的免费互动模拟游戏。你会获得固定的1000亿美元游戏资产，并在私人飞机、超级游艇、职业球队、学校、医院、太空计划和一些荒诞商品之间做选择。商品可以重复购买，也可以减少数量并退回对应的游戏金额；结束时，游戏会根据各类消费金额生成一个亿万富翁身份。这里的重点不是预测真实财富，而是用轻松的方式体验极大金额、选择偏好和消费想象。所有计算都保留在当前页面，不需要登录，也不会进行真实付款。',
+      '《花光比尔·盖茨的钱》是一款完全在浏览器中运行的免费互动模拟游戏。你会获得固定的1000亿美元游戏资产，并在私人飞机、超级游艇、职业球队、学校、医院、太空计划和一些荒诞商品之间做选择。商品可以重复购买，也可以减少数量并退回对应的游戏金额；结束时，游戏会根据各类消费金额生成一个亿万富翁身份，并支持下载消费成绩单图片或发起三选一预算对决链接。这里的重点不是预测真实财富，而是用轻松的方式体验极大金额、选择偏好和消费想象。所有计算都保留在当前页面，不需要登录，也不会进行真实付款。',
     seoTitle: '玩法、手机支持与1000亿美元说明',
     howToTitle: '怎么玩花光比尔盖茨的钱游戏',
     howToBody:
@@ -39,7 +39,7 @@ const pageCopy = {
       '1000亿美元可以买私人飞机、超级游艇、私人岛屿、NBA球队、足球俱乐部、摩天大楼、太空计划、学校、医院和气候研究，也可以买黄金马桶等故意夸张的商品。不同选择让你直观看到百万、十亿和百亿美元之间的数量级差异。',
     fixedBalanceTitle: '为什么游戏使用固定的1000亿美元',
     fixedBalanceBody:
-      '真实净资产会随市场每天变化，不适合让同一局游戏保持一致。本页使用固定的1000亿美元作为玩法基准，使每位用户面对同一预算，也避免把娱乐数值误写成比尔·盖茨当前财富的实时估值。',
+      '真实净资产会随市场每天变化，不适合让同一局游戏保持一致。截至2026年12月更新，本页仍采用固定的1000亿美元作为玩法基准，使每位玩家面对同一预算，也能与好友公平对比消费成绩单和三选一预算对决，同时避免把娱乐数值误写成比尔·盖茨当前财富的实时估值。',
     faqTitle: '常见问题',
     faqs: [
       {
@@ -66,6 +66,11 @@ const pageCopy = {
         question: '购买后可以减少商品数量并退回金额吗？',
         answer:
           '可以。每张商品卡都有加号、数量和减号；点击减号会移除一件商品，并把对应的游戏金额完整退回余额。',
+      },
+      {
+        question: '怎么保存消费成绩单或和朋友挑战预算对决？',
+        answer:
+          '完成至少一次购买并查看结果后，可直接下载你的亿万富翁消费成绩单图片。页面还提供独立的三选一预算对决模式，支持在给定上限内选出 3 件商品并生成可重玩的好友挑战链接。',
       },
     ],
     disclaimerTitle: '非官方娱乐声明',
@@ -95,11 +100,11 @@ const pageCopy = {
   en: {
     metaTitle: 'Spend Bill Gates Money - Billionaire Life Simulator',
     metaDescription:
-      'Play the Spend Bill Gates Money game online. Plan a fixed $100 billion budget with buy and remove controls, then reveal your billionaire identity.',
+      "Play Spend Bill Gates' Money free online, no download. Blow $100 billion on jets, yachts, NBA teams & a space program, then download your scorecard.",
     pageTitle: 'Spend Bill Gates Money',
     aboutTitle: 'About this billionaire spending game',
     about:
-      'Spend Bill Gates Money is a free, browser-only interactive simulator built around a fixed $100 billion gameplay balance. Buy private jets, super yachts, sports teams, schools, hospitals, a space program, and a few deliberately ridiculous luxuries. Every item can be purchased more than once or removed for a full gameplay refund, and the final report assigns a billionaire identity based on where most of the money went. The game does not predict real wealth or process real payments. It is a lightweight way to explore huge numbers, personal priorities, and the fantasy of making decisions without ordinary financial limits. No account is required, and all calculations stay on the page.',
+      'Spend Bill Gates Money is a free, browser-only interactive simulator built around a fixed $100 billion gameplay balance. Buy private jets, super yachts, sports teams, schools, hospitals, a space program, and a few deliberately ridiculous luxuries. Every item can be purchased more than once or removed for a full gameplay refund. When you finish, the game assigns a billionaire identity based on where most of the money went, lets you download a shareable spending scorecard, and includes a separate three-pick budget duel you can send to friends. It is a lightweight way to explore huge numbers without accounts, downloads, or real payments—all calculations stay on the page.',
     seoTitle: 'How to play, mobile support, and the $100 billion scale',
     howToTitle: 'How to play the Spend Bill Gates Money game online',
     howToBody:
@@ -115,7 +120,7 @@ const pageCopy = {
       'The list ranges from private jets, yachts, islands, sports teams, and skyscrapers to schools, hospitals, climate research, and a space program. Deliberately absurd options such as a golden toilet make the scale of millions and billions easier to compare.',
     fixedBalanceTitle: 'Why this billionaire spending simulator uses a fixed balance',
     fixedBalanceBody:
-      'Real net worth changes with markets and asset values. A fixed $100 billion keeps every player on the same budget and prevents an entertainment figure from being presented as a live estimate of Bill Gates’ current wealth.',
+      'Real net worth changes with markets and asset values. Updated December 2026, this billionaire spending simulator keeps a fixed $100 billion benchmark so every player faces the same Bill Gates net worth game rules, can compare scorecards and three-pick budget duels fairly, and never sees an entertainment figure passed off as a live wealth estimate.',
     faqTitle: 'Frequently asked questions',
     faqs: [
       {
@@ -142,6 +147,11 @@ const pageCopy = {
         question: 'Can I remove purchases and get the money back?',
         answer:
           'Yes. Each product card has plus, quantity, and minus controls. Minus removes one unit and refunds the full gameplay price to your balance.',
+      },
+      {
+        question: 'Can I download my spending scorecard or challenge a friend?',
+        answer:
+          'Yes. After at least one purchase, open your results to download a spending scorecard image. You can also switch to the three-pick budget duel to choose 3 items under a spending cap and share a replayable challenge link with friends.',
       },
     ],
     disclaimerTitle: 'Unofficial entertainment notice',
@@ -199,8 +209,12 @@ export async function generateMetadata({
         : 'Spend Bill Gates Money: $100 billion spending simulator',
   };
 
+  const englishSearchTitle =
+    "Spend Bill Gates' Money – Free $100 Billion Game Online";
+  const socialTitle = locale === 'en' ? englishSearchTitle : content.metaTitle;
+
   return {
-    title: locale === 'en' ? { absolute: 'Spend Bill Gates’ Money – Can You Spend $100 Billion?' } : content.metaTitle,
+    title: locale === 'en' ? { absolute: englishSearchTitle } : content.metaTitle,
     description: content.metaDescription,
     keywords:
       locale === 'zh'
@@ -216,7 +230,10 @@ export async function generateMetadata({
             'spend bill gates money',
             'spend bill gates money game online',
             'spend bill gates money simulator',
+            'bill gates simulator',
+            'bill gates net worth game',
             'spend 100 billion dollars game',
+            'billionaire spending simulator',
             'billionaire spending simulator online',
             'spend bill gates money mobile',
             'spend bill gates money no download',
@@ -228,7 +245,7 @@ export async function generateMetadata({
       languages: buildLanguageAlternates(SPEND_BILL_GATES_MONEY_PATH),
     },
     openGraph: {
-      title: content.metaTitle,
+      title: socialTitle,
       description: content.metaDescription,
       url: canonical,
       type: 'website',
@@ -238,7 +255,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: content.metaTitle,
+      title: socialTitle,
       description: content.metaDescription,
       images: [socialImage.url],
     },

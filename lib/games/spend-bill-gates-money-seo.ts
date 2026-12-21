@@ -5,7 +5,7 @@ export const SPEND_BILL_GATES_MONEY_PUBLISHED_AT =
   '2026-08-03T00:00:00.000Z' as const;
 
 export const SPEND_BILL_GATES_MONEY_UPDATED_AT =
-  '2026-08-04T00:00:00.000Z' as const;
+  '2026-12-21T00:00:00.000Z' as const;
 
 export const SPEND_BILL_GATES_MONEY_OG_IMAGE =
   '/og/spend-bill-gates-money' as const;

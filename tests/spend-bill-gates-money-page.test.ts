@@ -18,7 +18,13 @@ describe('Spend Bill Gates Money independent route', () => {
     expect(source).toContain('generateMetadata');
     expect(source).toContain('SpendBillGatesMoneyGame');
     expect(source).toContain('Spend Bill Gates Money - Billionaire Life Simulator');
-    expect(source).toContain("locale === 'en' ? { absolute: 'Spend Bill Gates’ Money – Can You Spend $100 Billion?' } : content.metaTitle");
+    expect(source).toContain("Spend Bill Gates' Money – Free $100 Billion Game Online");
+    expect(source).toContain("title: locale === 'en' ? { absolute: englishSearchTitle } : content.metaTitle");
+    expect(source).toContain('title: socialTitle');
+    expect(source).toContain('no download. Blow $100 billion');
+    expect(source).toContain('download your scorecard');
+    expect(source).toContain('three-pick budget duel');
+    expect(source).toContain('三选一预算对决');
     expect(source).toContain('花光比尔·盖茨的钱 - 亿万富翁模拟器');
     expect(source).toContain('/games/spend-bill-gates-money');
     expect(source).toContain("'@type': 'VideoGame'");
