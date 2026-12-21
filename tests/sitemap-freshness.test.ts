@@ -28,15 +28,17 @@ describe('sitemap freshness', () => {
     expect(sitemapEntry?.lastModified).toEqual(new Date(guide!.updatedAt));
   });
 
-  it('publishes the December 2026 timestamp for Spend Bill Gates Money', async () => {
+  it.each([
+    '/games/spend-bill-gates-money',
+    '/en/games/spend-bill-gates-money',
+  ])('publishes the December 2026 timestamp for %s', async path => {
     const entries = await sitemap();
     const spendEntry = entries.find(
-      (entry) =>
-        entry.url === buildAbsoluteUrl('/en/games/spend-bill-gates-money'),
+      entry => entry.url === buildAbsoluteUrl(path)
     );
 
     expect(spendEntry?.lastModified).toEqual(
-      new Date('2026-12-21T00:00:00.000Z'),
+      new Date('2026-12-21T00:00:00.000Z')
     );
   });
 });
