@@ -55,3 +55,22 @@ test.describe('native navigation without JavaScript', () => {
     await expect(page.getByRole('main')).toContainText('does not contain a working editor');
   });
 });
+
+for (const prefix of ['/en', '']) {
+  test(`Snake choices stay together above the editor on mobile and desktop ${prefix || '/zh'}`, async ({ page }) => {
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto(`${prefix}/guides/google-snake-mods`);
+      const play = page.locator('[data-guide-intent-action="mod_web"]');
+      await expect(play).toContainText(prefix ? 'external' : '站外');
+      await expect(play).toHaveAttribute('rel', 'noopener noreferrer');
+      const topics = page.locator('[data-guide-jumps] a');
+      await expect(topics.nth(0)).toHaveAttribute('href', '#jump_loader');
+      await expect(topics.nth(1)).toHaveAttribute('href', '#jump_menu');
+      for (const link of [play, topics.nth(0), topics.nth(1)]) {
+        await expect(link).toBeInViewport({ ratio: 0.99 });
+      }
+      await expect(page.locator('[data-guide-jumps] + [data-snake-next-step]')).toHaveCount(1);
+    }
+  });
+}

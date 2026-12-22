@@ -2337,7 +2337,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         metaDescription:
           'Google Snake Mods 2 guide to Mod Menu, More Menu, Snake Mod Loader and Level Editor. Compare web and userscript routes, mobile limits, and safe setup.',
         heading: 'Google Snake Mods: Mod Menu, More Menu, Loader & Mods 2',
-        subheading: 'A current guide for Google Snake Mods 2, mod menu, and loader searches: what those terms mean, which route still works, and when to choose no-download standard Snake.',
+        subheading: 'Play in your browser or learn how to add mods to Google Search.',
         overview: [
           'Google Snake mods are community-made changes for the classic Snake game. The useful ones add a menu, extra apple modes, mouse controls, level editing, custom boards, visibility changes, and practice settings that the normal game does not expose.',
           'The old bookmark-import method is no longer the clean first recommendation. The DarkSnakeGang projects now point players toward the modded web version or a userscript loader, so this page is written as a decision guide rather than a download page. Luma does not host the mods here; we explain the options and link to standard Snake on Google for a quick round.',
@@ -2345,7 +2345,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         sections: [
           {
             title: 'Google Snake Mods 2: Mod Menu, More Menu or Loader?',
-            body: 'This is an independent Luma Game Hub guide. DarkSnakeGang runs the community mod website, and Google hosts the standard Snake game separately. Start with the community web version if you want the mod menu in the browser.',
+            body: 'This independent Luma Game Hub guide covers the mod menu and optional loader. Google hosts the standard Snake game separately.',
             bullets: [
               'Want the simplest current route: use the modded web version from the DarkSnakeGang project.',
               'Want mods inside the Google Search game: use the Google Snake Mod Loader userscript.',
@@ -2364,7 +2364,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'What the Menu Mods Actually Add', jump: { action: 'jump_menu', label: 'Mod menu' },
+            title: 'What the Menu Mods Actually Add', jump: { action: 'jump_menu', label: 'Mod menu tips' },
             body: 'The best Google Snake mods are not just cosmetic skins. They change how you practice, route apples, and repeat high-score runs, which is why the menu mod remains the first feature most players look for.',
             bullets: [
               'More Menu: extra count settings, speed settings, board sizes, and practice controls.',
@@ -2395,7 +2395,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: 'Option 2 - Userscript Loader', jump: { action: 'jump_loader', label: 'Loader setup' },
+            title: 'Option 2 - Userscript Loader', jump: { action: 'jump_loader', label: 'Loader setup guide' },
             body: 'The userscript loader is the advanced route. It is useful when you want the mod panel to appear while playing Snake from Google Search or the standalone Google fbx page, but it requires a userscript manager such as Tampermonkey or a platform-specific equivalent.',
             bullets: [
               'Install userscripts only from the DarkSnakeGang loader project or a source it directly links.',
@@ -2484,8 +2484,8 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         quickAnswerLink: {
           href: 'https://googlesnakemods.com/',
-          label: 'Open the DarkSnakeGang community mod site',
-          description: 'Opens the community mod website in a new tab. Google’s standard game is linked separately.',
+          label: 'Play modded Snake on DarkSnakeGang (external)',
+          description: 'Choose Play in the new tab. No installation needed.',
         },
         externalLinks: [
           {
@@ -2507,7 +2507,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         metaDescription:
           '搜索 Google Snake Mods 2、mod menu 或 Snake Mod Loader？对比维护中的网页版、userscript、手机限制和安全备选。',
         heading: 'Google Snake Mods：Mod Menu、Loader 和手机选择',
-        subheading: '面向 Google Snake Mods 2、mod menu 和 loader 搜索的当前指南：这些词各指什么、哪条路线还在维护，以及何时直接玩标准 Snake。',
+        subheading: '直接玩网页版，或了解如何在 Google 搜索里使用模组。',
         overview: [
           'Google Snake mods 是玩家社区为经典贪吃蛇做的浏览器改动。真正有用的模组不只是换皮肤,而是加入菜单、额外苹果模式、鼠标控制、关卡编辑、自定义棋盘、可见性变化和练习设置。',
           '旧的书签导入法已经不适合作为当前首选。DarkSnakeGang 项目现在更推荐模组网页或 userscript loader,所以本页按“怎么选择”来写,而不是诱导你下载文件。Luma 不托管这些模组,这里只解释选项,并提供一个不安装任何东西也能玩的标准 Snake 备选。',
@@ -2515,7 +2515,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         sections: [
           {
             title: '快速结论：用 Mod Menu 还是 Snake Mod Loader？',
-            body: '这里是 Luma Game Hub 的独立攻略。DarkSnakeGang 运营社区模组网页，标准版由 Google 提供。想在浏览器里直接打开模组菜单，可先选社区网页版。',
+            body: '这是 Luma Game Hub 的独立攻略。网页版自带菜单，在 Google 搜索中使用模组才需要加载器。',
             bullets: [
               '想要最简单的当前路径:用 DarkSnakeGang 项目的模组网页。',
               '想在 Google Search 的 Snake 游戏里加模组:用 Google Snake Mod Loader 用户脚本。',
@@ -2534,7 +2534,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '菜单模组到底加了什么', jump: { action: 'jump_menu', label: '菜单功能' },
+            title: '菜单模组到底加了什么', jump: { action: 'jump_menu', label: '菜单教程' },
             body: '最值得用的 Google Snake mods 不只是外观包。它们会改变练习方式、吃苹果路线和高分复盘,这也是玩家最常搜索 menu mod 的原因。',
             bullets: [
               'More Menu:更多数量设置、速度设置、棋盘大小和练习控制。',
@@ -2565,7 +2565,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
             ],
           },
           {
-            title: '方案二 - Userscript Loader', jump: { action: 'jump_loader', label: '加载器说明' },
+            title: '方案二 - Userscript Loader', jump: { action: 'jump_loader', label: '加载器安装说明' },
             body: 'userscript loader 是进阶方案。它适合你想在 Google Search 或 Google fbx 页面打开 Snake 时自动出现模组面板,但需要 Tampermonkey 或对应平台的用户脚本管理器。',
             bullets: [
               '只从 DarkSnakeGang loader 项目或它直接链接的来源安装用户脚本。',
@@ -2654,8 +2654,8 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
         ],
         quickAnswerLink: {
           href: 'https://googlesnakemods.com/',
-          label: '打开 DarkSnakeGang 社区模组网页',
-          description: '由维护者运行、内置模组面板的免下载网页版。',
+          label: '去 DarkSnakeGang 玩模组版（站外）',
+          description: '新标签页打开后，点 Play 开始，无需安装。',
         },
         externalLinks: [
           {
