@@ -279,6 +279,26 @@ export default async function GuidePage({ params }: GuidePageProps) {
     }
   ).format(new Date(page.updatedAt));
 
+  // Promote setup without changing the reading order of the guide itself.
+  const topicLinks = page.slug === 'google-snake-mods'
+    ? [...detailSections].sort((a, b) => Number(b.jump?.action === 'jump_loader') - Number(a.jump?.action === 'jump_loader'))
+    : detailSections;
+  const relatedSnakeGuide = earlyRelatedPage ? (
+    <nav data-snake-next-step aria-label={locale === 'zh' ? '相关 Snake 指南' : 'Related Snake guides'} className="mt-3">
+      <GuideIntentLink
+        guideSlug={page.slug}
+        action={page.slug === 'google-snake-mods' ? 'related_editor' : 'related_mods'}
+        locale={locale}
+        href={getLocalizedPath(locale, `/guides/${earlyRelatedPage.slug}`)}
+        className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {page.slug === 'google-snake-mods'
+          ? (locale === 'zh' ? '自定义棋盘：Level Editor 指南 →' : 'Custom boards: Level Editor guide →')
+          : (locale === 'zh' ? '返回 Google Snake Mods 选择指南 →' : 'Choose a route: Google Snake Mods guide →')}
+      </GuideIntentLink>
+    </nav>
+  ) : null;
+
   const entries = content.externalLinks?.filter(link => link.entryAction) ?? [];
   const quickLinks = entries.length ? entries : content.quickAnswerLink ? [content.quickAnswerLink] : [];
   const primarySourceLink = quickLinks.map(link => (
@@ -439,24 +459,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
         ) : null}
         {content.quickPicks?.length ? <GuideQuickPicks guideSlug={page.slug} locale={locale} picks={content.quickPicks} /> : null}
         {isSnakeGuide ? primarySourceLink : null}
-        {earlyRelatedPage ? (
-          <nav data-snake-next-step aria-label={locale === 'zh' ? '相关 Snake 指南' : 'Related Snake guides'} className="mt-3">
-            <GuideIntentLink
-              guideSlug={page.slug}
-              action={page.slug === 'google-snake-mods' ? 'related_editor' : 'related_mods'}
-              locale={locale}
-              href={getLocalizedPath(locale, `/guides/${earlyRelatedPage.slug}`)}
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {page.slug === 'google-snake-mods'
-                ? (locale === 'zh' ? '自定义棋盘：Level Editor 指南 →' : 'Custom boards: Level Editor guide →')
-                : (locale === 'zh' ? '返回 Google Snake Mods 选择指南 →' : 'Choose a route: Google Snake Mods guide →')}
-            </GuideIntentLink>
-          </nav>
-        ) : null}
+        {page.slug !== 'google-snake-mods' ? relatedSnakeGuide : null}
         {detailSections.some(section => section.jump) ? (
           <nav data-guide-jumps data-instant-scroll aria-label={locale === 'zh' ? '直达章节' : 'Jump to a topic'} className="mt-3 flex flex-wrap gap-2">
-            {detailSections.map(({ jump }) => jump ? (
+            {topicLinks.map(({ jump }) => jump ? (
               <GuideIntentLink
                 key={jump.action}
                 guideSlug={page.slug}
@@ -472,6 +478,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             ) : null)}
           </nav>
         ) : null}
+        {page.slug === 'google-snake-mods' ? relatedSnakeGuide : null}
         {page.slug === 'big-tower-tiny-square-walkthrough' ? (
           <>
             <WallJumpDiagram locale={locale} />
