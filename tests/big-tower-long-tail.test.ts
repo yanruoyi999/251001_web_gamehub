@@ -4,6 +4,15 @@ import { getGameEditorialContent } from '@/lib/games/editorial-content';
 import { getSeoLandingPage } from '@/lib/seo-landing-content';
 
 describe('Big Tower Tiny Square long-tail support', () => {
+  it('points online searches to the developer without dropping the walkthrough', () => {
+    const page = getSeoLandingPage('big-tower-tiny-square-walkthrough')!;
+    expect(page.locales.en.metaTitle).toBe('Big Tower Tiny Square Online: Where to Play & Walkthrough');
+    expect(page.locales.en.metaDescription).toContain('EvilObjective');
+    expect(page.locales.en.metaDescription).toContain('wall jump');
+    expect(page.locales.en.heading).toBe('Big Tower Tiny Square Walkthrough: Save the Pineapple');
+    expect(page.retiredMirrorPlayer).toBe(true);
+  });
+
   it.each(['en', 'zh'] as const)('teaches wall contact in the original guide and controls (%s)', locale => {
     const guide = getSeoLandingPage('big-tower-tiny-square-walkthrough')!.locales[locale];
     const detail = getGameEditorialContent('big-tower-tiny-square', locale)!;

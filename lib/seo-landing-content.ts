@@ -4019,9 +4019,9 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
     retiredMirrorPlayer: true,
     locales: {
       en: {
-        metaTitle: 'Big Tower Tiny Square Walkthrough: Save the Pineapple',
+        metaTitle: 'Big Tower Tiny Square Online: Where to Play & Walkthrough',
         metaDescription:
-          'Learn how to wall jump in Big Tower Tiny Square, get past spikes and moving platforms, and climb from checkpoint to checkpoint to rescue the Pineapple.',
+          'Play Big Tower Tiny Square online on EvilObjective’s itch.io page. Learn when to press Space for a wall jump and how to get past spikes and lasers.',
         heading: 'Big Tower Tiny Square Walkthrough: Save the Pineapple',
         subheading: 'Aim for the wall first. Press Space when the square touches it to spring toward the next ledge.',
         overview: [
