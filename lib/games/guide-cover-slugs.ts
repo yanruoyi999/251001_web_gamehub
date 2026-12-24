@@ -1,4 +1,5 @@
 export const GUIDE_COVER_SLUGS: Readonly<Record<string, string>> = {
+  'the-last-elevator-guide': 'guide-the-last-elevator',
   'blokia-designer-freelance': 'guide-blokia-designer',
   'moon-sweepers-upgrades': 'guide-moon-sweepers',
   '0h-h1-binary-puzzle-guide': 'guide-binary-puzzle',

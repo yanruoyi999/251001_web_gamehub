@@ -1,3 +1,4 @@
+import { ElevatorPractice } from '@/components/seo/elevator-practice';
 import { MoonCycle } from '@/components/game/moon-cycle';
 import { BRAINROT_REFLEX_PATH } from '@/lib/games/brainrot-reflex-seo';
 import { getGameDestination } from '@/lib/games/game-destination';
@@ -564,6 +565,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       {page.slug === 'silent-hill-townfall-aux-valve-puzzle' ? <TownfallAuxPractice key={locale} locale={locale} /> : null}
       {page.slug === 'stuttgarter-meaning' ? <StuttgarterPractice key={locale} locale={locale} /> : null}
+      {page.slug === 'the-last-elevator-guide' && <ElevatorPractice locale={locale} />}
       {page.interactiveWidget === 'dominoes-training' ? (
         <DominoesTraining locale={locale} />
       ) : page.interactiveWidget === 'categories-topics' ? (

@@ -1,3 +1,4 @@
+import { elevatorGuide } from './guides/elevator';
 import {blokiaGuide} from './guides/blokia';
 import { moonGuide } from './guides/moon';
 import type { Locale } from '@/i18n/config';
@@ -142,6 +143,7 @@ const seoContentUpdatedAt = '2026-07-20T00:00:00.000Z';
 const SEO_LANDING_PAGES: SeoLandingPage[] = [
   OKISHIMA_1336_GUIDE,
   THROWING_DISC_GUIDE,
+  elevatorGuide,
   blokiaGuide,
   krillionGuide,
   moonGuide,
@@ -4812,7 +4814,7 @@ const SEO_LANDING_PAGES: SeoLandingPage[] = [
       'free games for a quick break',
     ],
     updatedAt: seoContentUpdatedAt,
-    relatedSlugs: ['categories-game-topics', 'games-to-play-when-bored', 'games-like-ovo', 'browser-games-for-low-end-pc'],
+    relatedSlugs: ['the-last-elevator-guide', 'categories-game-topics', 'games-to-play-when-bored', 'games-like-ovo', 'browser-games-for-low-end-pc'],
     locales: {
       en: {
         metaTitle: '5 Browser Games for a Quick 5-Minute Break',
