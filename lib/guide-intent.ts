@@ -23,6 +23,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
     'first_incorrect_0', 'first_incorrect_1', 'first_incorrect_2',
     'practice_solved_0', 'practice_solved_1', 'practice_solved_2',
   ])],
+  ['the-last-elevator-guide', new Set(['publisher_play', 'source_status'])],
   ['blokia-designer-freelance', new Set(['publisher_play', 'source_status'])],
   ['krillion', new Set(['open_daily', 'open_roblox'])],
   ['mw4', REFERENCE_ACTIONS],
