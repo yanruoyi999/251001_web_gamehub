@@ -38,7 +38,7 @@ describe('bounded guide intent', () => {
     }
   });
 
-  it.each(['open_daily', 'open_roblox'])('keeps early Krillion selection %s until GA is ready', action => {
+  it.each(['open_daily', 'open_roblox', 'prove_practice'])('keeps early Krillion selection %s until GA is ready', action => {
     trackInteraction.mockClear();
     const link = GuideIntentLink({ guideSlug: 'krillion', locale: 'en', action, waitForInitialization: true, children: 'Play' });
     link.props.onClick();
