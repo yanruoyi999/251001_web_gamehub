@@ -25,7 +25,7 @@ const ACTIONS_BY_GUIDE = new Map<string, ReadonlySet<string>>([
   ])],
   ['the-last-elevator-guide', new Set(['publisher_play', 'source_status'])],
   ['blokia-designer-freelance', new Set(['publisher_play', 'source_status'])],
-  ['krillion', new Set(['open_daily', 'open_roblox'])],
+  ['krillion', new Set(['open_daily', 'open_roblox', 'prove_practice'])],
   ['mw4', REFERENCE_ACTIONS],
   ['vicki-gta-6', REFERENCE_ACTIONS],
   ['gta-6-voice-actors', REFERENCE_ACTIONS],

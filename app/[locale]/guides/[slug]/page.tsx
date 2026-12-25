@@ -726,6 +726,32 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <p className="mt-2 text-sm leading-6 text-foreground/90 sm:text-base">
               {section.body}
             </p>
+            {page.slug === 'krillion' && section === detailSections[0] && (
+              <aside className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4">
+                <p className="font-semibold">
+                  {locale === 'zh'
+                    ? '太阳系里，哪颗行星的直径小于地球，且绕太阳一周用时不到 700 个地球日？'
+                    : 'Which planet in our solar system has a smaller diameter than Earth and orbits the Sun in under 700 Earth days?'}
+                </p>
+                <p className="mt-1 text-sm leading-6">
+                  {locale === 'zh'
+                    ? '想好答案，再用英文作答并选出理由。Prove Your Guess 是我们的独立练习站，采用原创题和自定分值，不影响 Krillion 官方成绩。'
+                    : 'Think of an answer, then type it and pick the proof. Our independent practice site, Prove Your Guess, uses original puzzles and its own points. Your Krillion score stays unchanged.'}
+                </p>
+                <GuideIntentLink
+                  guideSlug={page.slug}
+                  locale={locale}
+                  action="prove_practice"
+                  waitForInitialization
+                  href="https://proveyourguess.com/krillion-practice?utm_source=lumagamehub.com&utm_medium=referral&utm_campaign=krillion_warmup"
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  {locale === 'zh' ? '去 Prove Your Guess 做两道独立原创题（非官方，英文，新窗口）' : 'Try two original puzzles at Prove Your Guess — unofficial practice (opens in a new tab)'}
+                </GuideIntentLink>
+              </aside>
+            )}
             {section.jump?.action === 'jump_level46' && <PortalRoute locale={locale} />}
             {section.bullets ? (
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
