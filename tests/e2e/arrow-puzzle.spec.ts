@@ -59,6 +59,13 @@ for (const prefix of ['/en', '']) {
         await expect(art).toHaveAccessibleName(
           (zh ? ['暮色山湖', '灯塔海湾'] : ['Dusk Lake', 'Beacon Bay'])[level]
         );
+        const src = await art.evaluate(async element => {
+          const image = new Image();
+          image.src = getComputedStyle(element).backgroundImage.slice(5, -2);
+          await image.decode();
+          return new URL(image.src).pathname;
+        });
+        expect(src).toBe('/images/arrow-art/' + (level + 1) + '.svg');
         await toggle.click();
         await expect(art).toHaveCount(0);
         await toggle.click();

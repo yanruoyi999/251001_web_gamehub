@@ -60,7 +60,7 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
   }
   function change(i: number) {
     if (i === level) record('arrow_puzzle_reset');
-    if (i !== level || !count) {
+    else {
       revealed.current = false;
       started.current = false;
       helped.current = false;
@@ -176,7 +176,8 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
                 aria-label={count ? undefined : picture}
                 className="pointer-events-none absolute inset-0 -z-10 bg-cover"
                 style={{
-                  backgroundImage: 'url(/arrow-art/' + (level + 1) + '.svg)',
+                  backgroundImage:
+                    'url(/images/arrow-art/' + (level + 1) + '.svg)',
                 }}
               />
             )}
