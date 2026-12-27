@@ -1,9 +1,28 @@
 'use client';
 import { useRef, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Image as Picture } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import { boards, blocker } from '@/lib/games/arrow-puzzle';
 import { trackInteraction } from '@/lib/analytics/events';
+
+const postcards = {
+  en: [
+    'Dusk Lake',
+    'Beacon Bay',
+    'First Flight',
+    'Desert Bloom',
+    'Northern Lights',
+    'Lift-off',
+  ],
+  zh: [
+    '暮色山湖',
+    '灯塔海湾',
+    '热气球之旅',
+    '沙漠花开',
+    '极光小屋',
+    '飞向星空',
+  ],
+};
 
 export function ArrowPuzzle({ locale }: { locale: Locale }) {
   const zh = locale === 'zh';
@@ -11,6 +30,9 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
   const [board, setBoard] = useState(boards[0]);
   const [mark, setMark] = useState<number[]>([]);
   const [message, setMessage] = useState('');
+  const [reveal, setReveal] = useState(true);
+  const revealed = useRef(false);
+  const picture = postcards[zh ? 'zh' : 'en'][level];
   const started = useRef(false),
     helped = useRef(false),
     errors = useRef(0);
@@ -21,7 +43,12 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
   function record(name: string, extra: Record<string, string | number> = {}) {
     trackInteraction(
       name,
-      { locale, level: level + 1, ...extra },
+      {
+        locale,
+        level: level + 1,
+        art_mode: reveal ? 'reveal' : 'classic',
+        ...extra,
+      },
       { waitForInitialization: true }
     );
   }
@@ -33,7 +60,8 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
   }
   function change(i: number) {
     if (i === level) record('arrow_puzzle_reset');
-    else {
+    if (i !== level || !count) {
+      revealed.current = false;
       started.current = false;
       helped.current = false;
       errors.current = 0;
@@ -59,12 +87,17 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
       return;
     }
     setMark([]);
+    if (reveal && !revealed.current) {
+      revealed.current = true;
+      record('arrow_puzzle_reveal');
+    }
     setBoard(board.slice(0, p) + '.' + board.slice(p + 1));
     setMessage(zh ? coord(p) + ' 已移出' : coord(p) + ' cleared');
     if (count === 1)
       record('arrow_puzzle_complete', {
         hint_used: Number(helped.current),
         blocked_moves: errors.current,
+        art_seen: Number(revealed.current),
       });
   }
   function hint() {
@@ -93,6 +126,21 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
         <span>
           {zh ? '关卡' : 'Level'} {level + 1} / {boards.length}
         </span>
+        <button
+          type="button"
+          aria-pressed={reveal}
+          onClick={() => {
+            record('arrow_puzzle_art_toggle', { enabled: Number(!reveal) });
+            setReveal(!reveal);
+          }}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border px-2 text-xs aria-pressed:bg-teal-100 aria-pressed:text-teal-950"
+        >
+          <Picture size={16} aria-hidden="true" />
+          {zh ? '揭画' : 'Reveal art'}
+          <span aria-hidden="true">
+            {zh ? (reveal ? '开' : '关') : reveal ? 'On' : 'Off'}
+          </span>
+        </button>
         <span className="text-sm text-muted-foreground">
           {count}
           {zh ? ' 枚剩余' : ' left'}
@@ -112,56 +160,77 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
                 ? '独立挑战：找一枚前方无障碍的箭头。'
                 : 'Solo challenge: find a clear path to the edge.')}
       </p>
-      {count ? (
-        <div
-          className="grid gap-1 rounded-2xl bg-slate-950 p-2"
-          style={{ gridTemplateColumns: 'repeat(' + n + ',minmax(0,1fr))' }}
-        >
-          {[...board].map((c, i) =>
-            c === '.' ? (
-              <span
-                key={i}
-                className="aspect-square self-center rounded-lg bg-slate-900"
+      {(count > 0 || reveal) && (
+        <div className="rounded-2xl bg-slate-950 p-2">
+          <div
+            className="relative isolate grid aspect-square overflow-hidden rounded-xl"
+            style={{
+              gridTemplateColumns: 'repeat(' + n + ',minmax(0,1fr))',
+              gridTemplateRows: 'repeat(' + n + ',minmax(0,1fr))',
+            }}
+          >
+            {reveal && (
+              <div
+                aria-hidden={count > 0}
+                role={count ? undefined : 'img'}
+                aria-label={count ? undefined : picture}
+                className="pointer-events-none absolute inset-0 -z-10 bg-cover"
+                style={{
+                  backgroundImage: 'url(/arrow-art/' + (level + 1) + '.svg)',
+                }}
               />
-            ) : (
-              <button
-                key={i}
-                type="button"
-                aria-label={
-                  coord(i) +
-                  ' ' +
-                  (zh
-                    ? ['上', '右', '下', '左']
-                    : ['up', 'right', 'down', 'left'])['↑→↓←'.indexOf(c)]
-                }
-                onClick={() => tap(i)}
-                className={
-                  'relative grid aspect-square w-full place-items-center rounded-lg text-slate-950 transition-colors focus-visible:ring-2 focus-visible:ring-white ' +
-                  (mark[1] === i
-                    ? 'bg-amber-300'
-                    : mark[0] === i
-                      ? 'bg-teal-300'
-                      : 'bg-slate-100 hover:bg-teal-100')
-                }
-              >
-                <span className="absolute left-0.5 top-0 text-[9px] font-semibold">
-                  {coord(i)}
-                </span>
-                <ArrowUp
+            )}
+            {[...board].map((c, i) =>
+              c === '.' ? (
+                <span
+                  key={i}
                   aria-hidden="true"
-                  className="mt-1 h-1/2 w-1/2"
-                  strokeWidth={3}
-                  style={{
-                    transform: 'rotate(' + 90 * '↑→↓←'.indexOf(c) + 'deg)',
-                  }}
+                  className={
+                    reveal ? 'aspect-square' : 'm-0.5 rounded-lg bg-slate-900'
+                  }
                 />
-              </button>
-            )
-          )}
+              ) : (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={
+                    coord(i) +
+                    ' ' +
+                    (zh
+                      ? ['上', '右', '下', '左']
+                      : ['up', 'right', 'down', 'left'])['↑→↓←'.indexOf(c)]
+                  }
+                  onClick={() => tap(i)}
+                  className={
+                    'relative m-0.5 grid place-items-center rounded-lg text-slate-950 transition-colors focus-visible:ring-2 focus-visible:ring-white ' +
+                    (mark[1] === i
+                      ? 'bg-amber-300'
+                      : mark[0] === i
+                        ? 'bg-teal-300'
+                        : 'bg-slate-100 hover:bg-teal-100')
+                  }
+                >
+                  <span className="absolute left-0.5 top-0 text-[9px] font-semibold">
+                    {coord(i)}
+                  </span>
+                  <ArrowUp
+                    aria-hidden="true"
+                    className="mt-1 h-1/2 w-1/2"
+                    strokeWidth={3}
+                    style={{
+                      transform: 'rotate(' + 90 * '↑→↓←'.indexOf(c) + 'deg)',
+                    }}
+                  />
+                </button>
+              )
+            )}
+          </div>
         </div>
-      ) : (
-        <div className="rounded-2xl bg-slate-950 p-6 text-center text-white">
-          <p className="mb-4">
+      )}
+      {!count && (
+        <div className="mt-2 rounded-2xl bg-slate-950 px-3 py-3 text-center text-white">
+          {reveal && <p className="mb-1 font-bold text-teal-200">{picture}</p>}
+          <p className="mb-3 text-sm">
             {helped.current
               ? zh
                 ? '使用过提示'
@@ -173,7 +242,14 @@ export function ArrowPuzzle({ locale }: { locale: Locale }) {
           <button
             type="button"
             className="min-h-12 rounded-xl bg-teal-300 px-5 font-bold text-slate-950"
-            onClick={() => change((level + 1) % boards.length)}
+            onClick={() => {
+              record(
+                level === boards.length - 1
+                  ? 'arrow_puzzle_replay'
+                  : 'arrow_puzzle_next'
+              );
+              change((level + 1) % boards.length);
+            }}
           >
             {level === boards.length - 1
               ? zh
