@@ -25,8 +25,18 @@ for (const prefix of ['/en', '']) {
           }),
         })
         .last();
+      const toggle = game.getByRole('button', {
+        name: zh ? '揭画' : 'Reveal art',
+      });
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
       await game.getByRole('button', { name: /^A1 / }).click();
       await expect(game.getByRole('status')).toContainText('C1');
+      await expect(game.getByRole('img')).toHaveCount(0);
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+      await game.getByRole('button', { name: /^D1 / }).click();
+      await toggle.click();
+      await expect(game.getByRole('button', { name: /^D1 / })).toHaveCount(0);
       await game.getByRole('button', { name: zh ? '提示' : 'Hint' }).click();
       await game
         .getByRole('button', { name: zh ? '重置棋盘' : 'Reset board' })
@@ -45,6 +55,21 @@ for (const prefix of ['/en', '']) {
             .click();
           board = board.slice(0, i) + '.' + board.slice(i + 1);
         }
+        const art = game.getByRole('img');
+        await expect(art).toHaveAccessibleName(
+          (zh ? ['暮色山湖', '灯塔海湾'] : ['Dusk Lake', 'Beacon Bay'])[level]
+        );
+        const src = await art.evaluate(async element => {
+          const image = new Image();
+          image.src = getComputedStyle(element).backgroundImage.slice(5, -2);
+          await image.decode();
+          return new URL(image.src).pathname;
+        });
+        expect(src).toBe('/images/arrow-art/' + (level + 1) + '.svg');
+        await toggle.click();
+        await expect(art).toHaveCount(0);
+        await toggle.click();
+        await expect(art).toBeVisible();
         await expect(game).toContainText(
           level
             ? zh
